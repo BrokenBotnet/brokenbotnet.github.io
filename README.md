@@ -20,11 +20,11 @@ git submodule update --init --recursive
 hugo server --baseURL http://127.0.0.1:1313/ --environment production --disableFastRender --disableLiveReload
 ```
 
-Open [localhost:1313](http://127.0.0.1:1313/), or visit `/nojs/` for the version without JavaScript. Live reload is disabled so it won't inject scripts into No-JS pages; refresh manually after edits.
+Open `http://127.0.0.1:1313/`, or visit `/nojs/` for the version without JavaScript. Live reload is disabled so it won't inject scripts into No-JS pages; refresh manually after edits.
 
 ## Themes
 
-Choose **BrokenBotnet**, **Gruvbox Dark**, or **Daylight** from the footer. To change the site's default, set `params.theme.palette` in `hugo.toml` to `brokenbotnet`, `gruvbox-dark`, or `daylight`.
+Choose **BrokenBotnet**, **Gruvbox Dark**, or **Daylight** using the theme icon near the top of the page. To change the site's default, set `params.theme.palette` in `hugo.toml` to `brokenbotnet`, `gruvbox-dark`, or `daylight`.
 
 Theme choices are saved separately for each domain when browser storage is available. On No-JS pages, choices apply to the current page and require CSS `:has()` support. The relay background toggle is available on supported desktop pages.
 
@@ -42,11 +42,13 @@ git diff --check
 
 Before publishing, check a few pages on desktop and mobile, including an article, `/nojs/`, and `/404.html`. Try the theme selector with a keyboard. GitHub Actions also runs HTML, SEO, Lighthouse, and link checks.
 
+The link workflow checks the Tor 0.4.9.14 changelog separately with curl because Tor GitLab rejects Lychee requests with HTTP 403. It verifies both the linked page and the raw changelog's version header; only that exact page is excluded from Lychee.
+
 ## Project statistics
 
 GitHub Pages and Web2Onion use the same committed [`data/project_stats.json`](data/project_stats.json). The [statistics workflow](.github/workflows/stats.yml) handles refreshes; local previews use the existing data.
 
-CI validates the snapshot without fetching or writing data. Leave `--refresh` to the dedicated workflow.
+CI validates the snapshot without fetching or writing data. Leave `--refresh` to the dedicated workflow. Relay counts come from Shinobi Relays' structured inventory, including planned entries; they are configured counts, not live network status. Country, ASN and platform totals cover public relays, and the IPv6 count follows the dashboard's convention of including bridges.
 
 ## Projects
 

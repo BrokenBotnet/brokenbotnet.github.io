@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { summarizeRelayInventory } from "./relay-inventory.mjs";
 
 const statsPath = new URL("../data/project_stats.json", import.meta.url);
 const number = new Intl.NumberFormat("en-US");
@@ -111,32 +112,6 @@ async function fetchText(url, headers = {}, attempts = 3) {
   throw lastError;
 }
 
-function extractCount(html, id) {
-  const escapedID = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = html.match(
-    new RegExp(
-      `id=["']${escapedID}["'][^>]*data-count=["']([^"']+)["']`,
-      "i"
-    )
-  );
-
-  if (!match) throw new Error(`Missing ${id} data-count in Shinobi Relays`);
-  return Number.parseInt(match[1], 10);
-}
-
-function extractPillCount(html, id) {
-  const escapedID = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = html.match(
-    new RegExp(
-      `id=["']${escapedID}["'][^>]*>[\\s\\S]*?(\\d+)\\s+[A-Za-z]+`,
-      "i"
-    )
-  );
-
-  if (!match) throw new Error(`Missing ${id} count in Shinobi Relays`);
-  return Number.parseInt(match[1], 10);
-}
-
 async function main() {
   const current = JSON.parse(await readFile(statsPath, "utf8"));
   validateStats(current);
@@ -196,26 +171,14 @@ async function main() {
       return `${number.format(repository.pull_count)} Docker pulls`;
     }),
     fetchText(
-      "https://raw.githubusercontent.com/r3bo0tbx1/shinobi-relays/main/index.html",
+      "https://raw.githubusercontent.com/r3bo0tbx1/shinobi-relays/main/src/data/relays.json",
       {
-        Accept: "text/html",
+        Accept: "application/json",
         "User-Agent": requestHeaders["User-Agent"]
       }
-    ).then(html => {
-      const nodes = extractCount(html, "totalRelayStat");
-      const bridges = extractPillCount(html, "bridgeCount");
-      const exits = extractPillCount(html, "exitCount");
-
-      next.shinobi_relays = {
-        nodes,
-        public_relays: nodes - bridges,
-        bridges,
-        exits,
-        countries: extractCount(html, "countryStat"),
-        autonomous_systems: extractCount(html, "asnStat"),
-        platforms: extractCount(html, "platformStat"),
-        ipv6_enabled: extractCount(html, "ipv6Stat")
-      };
+    ).then(body => {
+      next.shinobi_relays = summarizeRelayInventory(JSON.parse(body));
+      const { nodes } = next.shinobi_relays;
 
       return `${nodes} relay entries across ${next.shinobi_relays.countries} countries`;
     })
