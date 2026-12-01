@@ -2,7 +2,7 @@
 title: "Operating Tor Relays on Linux, BSD, and SunOS"
 seo_title: "Operating Tor Relays Across Linux, BSD, and SunOS"
 date: 2026-04-07
-lastmod: 2026-10-30
+lastmod: 2026-11-25
 slug: "linux-bsd-sunos"
 aliases:
   - "/2026/07/08/tor-relays-linux-bsd-sunos/"
@@ -25,6 +25,8 @@ Tor's configuration is portable. Relay operations are not.
 The same basic `torrc` concepts apply across Linux, FreeBSD, OpenBSD, NetBSD, DragonFlyBSD, and OmniOS: an ORPort, a dedicated user, a persistent data directory, contact information, and bandwidth policy. Family metadata is also required when one operator controls multiple relays; a standalone relay does not need to declare a family. The surrounding system changes almost everything about how those requirements are installed, started, verified, backed up, and recovered.
 
 That difference is one reason I wanted non-Linux relays in Shinobi Relays. Platform diversity reduces shared risk, but only when the runbooks respect each system instead of treating every Unix-like host as Linux with another package manager.
+
+I have since got Tor running on **Haiku** too, with **ShinobiKondoru** in Santiago, Chile. I wrote about that work in [Getting Tor Running on Haiku]({{< ref "posts/shinobi-kondoru.md" >}}).
 
 {{< post-figure src="images/posts/linux-bsd-sunos/linux-bsd-sunos.jpg" alt="Illustrated Linux, BSD, and SunOS systems growing from distinct technical foundations" class="post-figure--wide" >}}
 Different operating systems can strengthen a relay fleet, but each one brings its own service manager, paths, privilege model, and recovery work.

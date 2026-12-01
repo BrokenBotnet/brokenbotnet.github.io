@@ -35,6 +35,21 @@ jobs:
       - name: Build production site
         run: hugo --gc --minify --panicOnWarning
 
+      - name: Verify Tor changelog with curl
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --location \
+            --retry 3 --connect-timeout 10 --max-time 30 \
+            'https://gitlab.torproject.org/tpo/core/tor/-/blob/tor-0.4.9.14/ChangeLog' \
+            --output "$RUNNER_TEMP/tor-changelog.html"
+          grep -Fq 'ChangeLog · tor-0.4.9.14' "$RUNNER_TEMP/tor-changelog.html"
+          curl --fail --show-error --silent --location \
+            --retry 3 --connect-timeout 10 --max-time 30 \
+            'https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.14/ChangeLog' \
+            --output "$RUNNER_TEMP/tor-changelog.txt"
+          grep -Fxq 'Changes in version 0.4.9.14 - 2026-10-07' "$RUNNER_TEMP/tor-changelog.txt"
+
       - name: Check source and generated links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
@@ -56,6 +71,7 @@ jobs:
             --exclude '^https://check\.spamhaus\.org/results\?query=172\.234\.92\.148$'
             --exclude '^https://www\.reddit\.com/user/r3bo0tbx1/?$'
             --exclude '^https://gitlab\.torproject\.org/r3bo0tbx1\.gpg$'
+            --exclude '^https://gitlab\.torproject\.org/tpo/core/tor/-/blob/tor-0\.4\.9\.14/ChangeLog$'
             --exclude '^https://supreme\.justia\.com/cases/federal/us/514/334/$'
             --exclude '^https://www\.chronicle\.com/article/why-privacy-matters-even-if-you-have-nothing-to-hide/$'
             './README.md'
@@ -64,4 +80,3 @@ jobs:
             './public/**/*.html'
           fail: true
           jobSummary: true
-          
