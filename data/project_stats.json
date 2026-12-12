@@ -1,9 +1,9 @@
 {
-  "verified_at": "2026-12-11T08:11:07.874Z",
+  "verified_at": "2026-12-12T08:23:51.442Z",
   "tor_guard_relay": {
     "release": "v2.2.1",
-    "docker_pulls": 38409,
-    "docker_pulls_formatted": "38,409"
+    "docker_pulls": 38547,
+    "docker_pulls_formatted": "38,547"
   },
   "shinobi_relays": {
     "nodes": 25,
@@ -12,7 +12,7 @@
     "exits": 1,
     "countries": 16,
     "autonomous_systems": 11,
-    "platforms": 8,
+    "platforms": 9,
     "ipv6_enabled": 25
   }
 }
