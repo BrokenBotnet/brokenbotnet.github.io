@@ -19,7 +19,8 @@
         {{ partial "project-feature.html" (dict "project" . "stats" $stats) }}
       {{ end }}
     </div>
-    <p class="project-stats-verified">Project statistics last verified <time datetime="{{ $stats.verified_at }}">{{ time.Format "2 January 2006" (time.In "Asia/Tokyo" (time.AsTime $stats.verified_at)) }}</time>.</p>
+    {{ $verified := partial "site-time.html" $stats.verified_at }}
+    <p class="project-stats-verified">Project statistics last verified <time datetime="{{ partial "timestamp.html" $verified }}">{{ $verified.Format "2 January 2006" }}</time>.</p>
   </section>
 
   <section class="recent-writing home-section-reveal home-section-reveal--writing" aria-labelledby="recent-writing-title">

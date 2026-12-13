@@ -18,7 +18,7 @@ toc: true
 draft: false
 ---
 
-{{< release-update page="posts/v2.2.1" label="Tor Guard Relay v2.2.1 is released" >}}with Tor 0.4.9.15 directory-request defenses and identity-preserving Compose upgrade instructions. Accounting/IPv6 options, current-run diagnostics and encrypted recovery remain available. The policy and historical screenshots below retain their original context; provider consent and independent reachability checks still matter.{{< /release-update >}}
+{{< release-update page="posts/v2.2.1" label="Tor Guard Relay v2.2.1 is released" >}}with Tor 0.4.9.15+ and its directory-request defenses. The upgrade guide covers keeping your exit’s identity when you recreate the container. The policy and screenshots below are from the original deployment.{{< /release-update >}}
 
 A middle relay forwards encrypted Tor traffic between other relays. An Exit is different: it is the final hop from the Tor network to a destination on the public Internet.
 

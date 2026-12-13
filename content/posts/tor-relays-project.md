@@ -2,7 +2,7 @@
 title: "Returning the Favor: Building the Tor Relay Stack I Always Wanted"
 seo_title: "Why I Built Tor Guard Relay"
 date: 2025-11-01
-lastmod: 2026-10-30
+lastmod: 2026-12-13
 slug: "tor-relays-project"
 aliases:
   - "/2025/12/13/tor-relays-project/"
@@ -20,7 +20,7 @@ toc: true
 pinned: true
 ---
 
-{{< release-update page="posts/v2.2.1" label="Tor Guard Relay v2.2.1 is released" >}}with Tor 0.4.9.15 directory-request defenses and verified upstream source builds. The upgrade guide covers preserving relay identity, existing configuration and encrypted recovery.{{< /release-update >}}
+{{< release-update page="posts/v2.2.1" label="Tor Guard Relay v2.2.1 is released" >}}with Tor 0.4.9.15+ and verified upstream source builds. The guide explains how to keep your relay identity and configuration through the upgrade.{{< /release-update >}}
 
 I knew Tor as a user long before I understood it as infrastructure.
 
@@ -129,6 +129,8 @@ The same stable release is available as `ghcr.io/r3bo0tbx1/onion-relay:latest`. 
 
 The runtime image is Alpine-based. Since v2.2.1, Tor is built from the authenticated upstream release and packaged for the matching Alpine base; Lyrebird is compiled in a separate Go builder stage. Compilers and build dependencies stay out of the final image. Tor runs as the unprivileged `tor` user under `tini`, with restrictive permissions on its data and key directories. Compressed image size varies by architecture, variant and rebuild.
 
+In December I wrote up [how Tor Source Update checks each release]({{< relref "posts/tor-source-update.md" >}}), using the 0.4.9.18 update as an example.
+
 ## What happens before Tor starts
 
 The entrypoint follows six visible phases:
@@ -217,7 +219,7 @@ Before sending a signal, it discovers the active configuration and runs `tor --v
 The JSON report includes process state, uptime, bootstrap percentage, Tor's log-derived ORPort self-test state, error count, nickname, fingerprint, Tor version, relay mode, image build version, and configuration source. It is local operational evidence, not a fresh external probe of the advertised ORPort. The final two fields matter because “which image is this?” and “where did this configuration come from?” are incident-response questions, not cosmetic metadata.
 
 {{< post-figure src="images/posts/tor-relays-project/onion-relay-operations.png" alt="Nyx showing ShinobiKenshin bandwidth and consensus flags above JSON health output and a human-readable status summary" class="post-figure--wide" >}}
-ShinobiKenshin through three operator views: Nyx shows live bandwidth and consensus flags, while `health` and `status` provide machine-readable and operator-friendly relay state.
+[ShinobiKenshin](https://metrics.1aeo.com/relay/64CE119D87F0A28F31D74280FB9675D880CA4BFA/) through three operator views: Nyx shows live bandwidth and consensus flags, while `health` and `status` provide machine-readable and operator-friendly relay state.
 {{< /post-figure >}}
 
 For obfs4 bridges, `bridge-line` reads the generated transport state and produces the client line along with sharing guidance. It turns a collection of address, port, fingerprint, certificate, and transport values into something the operator can verify and distribute privately.

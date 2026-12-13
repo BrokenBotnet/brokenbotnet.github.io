@@ -18,7 +18,7 @@ toc: true
 draft: false
 ---
 
-{{< release-update page="posts/v2.2.1" label="Tor Guard Relay v2.2.1 is released" >}}with Tor 0.4.9.15 and bridge/exit diagnostics resolved from effective configuration, including includes. Exact-process liveness, current-run readiness, configuration validity and freshness remain separate signals; public reachability needs its own check.{{< /release-update >}}
+{{< release-update page="posts/v2.2.1" label="Tor Guard Relay v2.2.1 is released" >}}with Tor 0.4.9.15+. The bridge and exit checks now read the effective configuration, including files pulled in by %include. I still test reachability from outside the network.{{< /release-update >}}
 
 “Healthy” is one of the most overloaded words in container operations.
 

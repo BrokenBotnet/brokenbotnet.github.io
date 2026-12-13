@@ -2,6 +2,10 @@
 {{- $map := dict -}}
 {{- range $pages -}}
   {{- $key := .Slug | default .File.ContentBaseName -}}
-  {{- $map = merge $map (dict $key .Permalink) -}}
+  {{- $url := .Permalink -}}
+  {{- $map = merge $map (dict $key $url) -}}
+  {{- range .Params.legacy_slugs -}}
+    {{- $map = merge $map (dict . $url) -}}
+  {{- end -}}
 {{- end -}}
 {{ jsonify (dict "indent" "  ") $map }}

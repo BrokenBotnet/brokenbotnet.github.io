@@ -5,11 +5,13 @@
       <p class="eyebrow">{{ if eq .Section "posts" }}Field Note{{ else }}Identity File{{ end }}</p>
       <h1 class="p-name">{{ .Title }}</h1>
       {{ if eq .Section "posts" }}
+      {{ $published := partial "site-time.html" .Date }}
+      {{ $modified := partial "site-time.html" .Lastmod }}
       <p class="post__meta">
-        <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2 January 2006" }}</time>
-        {{ if .Lastmod.After .Date }}
+        <time class="dt-published" datetime="{{ partial "timestamp.html" .Date }}">{{ $published.Format "2 January 2006" }}</time>
+        {{ if $modified.After $published }}
         <span aria-hidden="true">·</span>
-        <span>Updated <time class="dt-updated" datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Lastmod.Format "2 January 2006" }}</time></span>
+        <span>Updated <time class="dt-updated" datetime="{{ partial "timestamp.html" .Lastmod }}">{{ $modified.Format "2 January 2006" }}</time></span>
         {{ end }}
         <span aria-hidden="true">·</span>
         <span>{{ .ReadingTime }} Min Read</span>

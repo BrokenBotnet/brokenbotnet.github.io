@@ -144,8 +144,8 @@
 <meta name="twitter:image:alt" content="{{ $socialImageAlt }}">
 
 {{ if $isArticle }}
-  {{ with .Date }}<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
-  {{ with .Lastmod }}<meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+  {{ with .Date }}<meta property="article:published_time" content="{{ partial "timestamp.html" . }}">{{ end }}
+  {{ with .Lastmod }}<meta property="article:modified_time" content="{{ partial "timestamp.html" . }}">{{ end }}
   <meta property="article:author" content="{{ "whoami/" | absURL }}">
   <meta property="article:section" content="Writing">
   {{ range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end }}

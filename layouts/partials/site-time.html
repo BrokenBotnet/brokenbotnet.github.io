@@ -1,0 +1,3 @@
+{{- $date := time.AsTime . -}}
+{{- $day := time.AsTime ($date.Format "2006-01-02") -}}
+{{- return (time.In $day.Location.String $date) -}}

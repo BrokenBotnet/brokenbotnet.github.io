@@ -13,9 +13,6 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  TZ: Asia/Tokyo
-
 jobs:
   build:
     name: Build and inspect
@@ -35,7 +32,9 @@ jobs:
           extended: true
 
       - name: Validate configuration
-        run: hugo config > /dev/null
+        run: |
+          zone=$(hugo config --format json | jq -er '.timezone')
+          echo "TZ=$zone" >> "$GITHUB_ENV"
 
       - name: Validate committed project statistics
         run: |
@@ -252,6 +251,23 @@ jobs:
           } from './scripts/html-tokenizer.mjs';
 
           const read = file => fs.readFileSync(file, 'utf8');
+
+          const checkDate = (value, path) => {
+            const date = new Date(value);
+            const offset = date.toTimeString().match(/GMT([+-]\d{4})/)?.[1];
+            assert(offset && value.replaceAll(':', '').endsWith(offset), path + ' has an inconsistent date');
+          };
+
+          for (const path of fs.readdirSync('public', { recursive: true })) {
+            if (!/\.(html|xml)$/.test(path)) continue;
+            const output = read('public/' + path).replaceAll('&#43;', '+');
+            for (const [date] of output.matchAll(/\b\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:?\d\d)/g)) {
+              checkDate(date, path);
+            }
+            for (const [, date] of output.matchAll(/<(?:pubDate|lastBuildDate)>([^<]+)</g)) {
+              checkDate(date, path);
+            }
+          }
 
           const structuredTypes = html => {
             const document = tokenizeHtml(html);
