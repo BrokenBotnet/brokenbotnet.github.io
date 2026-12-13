@@ -6,7 +6,7 @@
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- with .Lastmod }}
-    <lastmod>{{ .Format "2006-01-02T15:04:05Z07:00" }}</lastmod>
+    <lastmod>{{ partial "timestamp.html" . }}</lastmod>
     {{- end }}
   </url>
     {{- end }}

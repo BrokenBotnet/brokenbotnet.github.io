@@ -40,7 +40,7 @@
     "name" .Title
     "description" (.Description | default .Site.Params.description)
     "url" .Permalink
-    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (partial "timestamp.html" .Lastmod)
     "inLanguage" .Site.Language.Lang
     "isPartOf" (dict "@id" $websiteID)
     "mainEntity" (dict "@id" $personID)
@@ -64,8 +64,8 @@
     "@id" (printf "%s#article" .Permalink)
     "headline" .Title
     "description" (.Description | default .Site.Params.description)
-    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
-    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "datePublished" (partial "timestamp.html" .Date)
+    "dateModified" (partial "timestamp.html" .Lastmod)
     "inLanguage" .Site.Language.Lang
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
     "url" .Permalink

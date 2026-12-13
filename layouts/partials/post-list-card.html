@@ -1,10 +1,11 @@
 {{- $post := .page -}}
+{{- $date := (partial "site-time.html" $post.Date).Format "2006-01-02" -}}
 {{- $showTags := .showTags -}}
 {{- $showPinned := .showPinned -}}
 {{- $isNoJS := .nojs | default false -}}
 <a class="post-list__card{{ if $showTags }} post-list__card--with-tags{{ end }}" href="{{ partial "page-url.html" (dict "page" $post "nojs" $isNoJS) }}" aria-label="Read {{ $post.Title }}">
   <span class="post-list__meta">
-    <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "2006-01-02" }}</time>
+    <time datetime="{{ $date }}">{{ $date }}</time>
     {{ if and $showPinned $post.Params.pinned }}
     <span class="post-list__pin" role="img" aria-label="Pinned article" title="Pinned article"><i data-lucide="pin" aria-hidden="true"></i></span>
     {{ end }}

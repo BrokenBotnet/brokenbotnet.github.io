@@ -276,6 +276,10 @@
   border-top: 1px solid var(--panel-border);
 }
 
+.project-card--shinobi-relays .project-card__metrics {
+  grid-template-columns: 0.85fr 1.15fr 1fr;
+}
+
 .project-card__metrics div { display: flex; min-width: 0; flex-direction: column; }
 .project-card__metrics dt { color: var(--base04); font-size: 0.75rem; }
 .project-card__metrics dd {
