@@ -58,8 +58,13 @@ const inventory = [
 test("inventory counts match dashboard semantics without depending on HTML", () => {
   assert.deepEqual(summarizeRelayInventory(inventory), {
     nodes: 4, public_relays: 3, bridges: 1, exits: 1,
-    countries: 2, autonomous_systems: 2, platforms: 2, ipv6_enabled: 2
+    countries: 2, autonomous_systems: 2, platforms: 2, tor_platforms: 2, ipv6_enabled: 2
   });
+});
+
+test("Tor platform names can differ from the host OS", () => {
+  const relays = inventory.map((item, i) => i === 2 ? { ...item, torPlatform: "ShinobiUtsusemi" } : item);
+  assert.deepEqual(summarizeRelayInventory(relays), { ...summarizeRelayInventory(inventory), tor_platforms: 3 });
 });
 
 test("malformed or duplicate inventory entries fail instead of publishing partial counts", () => {
@@ -69,6 +74,7 @@ test("malformed or duplicate inventory entries fail instead of publishing partia
     [inventory[0], { ...inventory[0], fingerprint: "a".repeat(40) }],
     [{ ...inventory[1], country: undefined }],
     [{ ...inventory[1], asn: "" }],
+    [{ ...inventory[1], torPlatform: " " }],
     [{ ...inventory[1], os: null }],
     [{ ...inventory[1], type: "unknown" }],
     [{ ...inventory[1], ipv6: true }]

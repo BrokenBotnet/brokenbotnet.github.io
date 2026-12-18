@@ -43,7 +43,7 @@
       {{ if $isNetwork }}
         <div><dt>Countries</dt><dd>{{ $stats.shinobi_relays.countries }}</dd></div>
         <div><dt>Autonomous systems</dt><dd>{{ $stats.shinobi_relays.autonomous_systems }}</dd></div>
-        <div><dt>Operating systems</dt><dd>{{ $stats.shinobi_relays.platforms }}</dd></div>
+        <div><dt>Tor platform names</dt><dd>{{ $stats.shinobi_relays.tor_platforms }}</dd></div>
       {{ else }}
         <div><dt>Registry pulls</dt><dd>{{ $stats.tor_guard_relay.docker_pulls_formatted }}</dd></div>
         <div><dt>Latest release</dt><dd class="project-card__version">{{ $stats.tor_guard_relay.release }}</dd></div>

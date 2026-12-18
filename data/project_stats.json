@@ -13,6 +13,7 @@
     "countries": 16,
     "autonomous_systems": 12,
     "platforms": 10,
+    "tor_platforms": 15,
     "ipv6_enabled": 25
   }
 }

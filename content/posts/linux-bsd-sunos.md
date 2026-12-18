@@ -2,7 +2,7 @@
 title: "Operating Tor Relays on Linux, BSD, and SunOS"
 seo_title: "Operating Tor Relays Across Linux, BSD, and SunOS"
 date: 2026-04-07
-lastmod: 2026-12-13
+lastmod: 2026-12-18T22:13:00+09:00
 slug: "linux-bsd-sunos"
 aliases:
   - "/2026/07/08/tor-relays-linux-bsd-sunos/"
@@ -130,16 +130,18 @@ The OS Polyglots ranking places relays.brokenbotnet.com first for platform bread
 
 By 13 December the [1AEO operator page](https://web.archive.org/web/20261213062956/https://metrics.1aeo.com/relays.brokenbotnet.com/) counted ten operating systems. I wrote up [how I got Tor running on Haiku, GNU/Hurd and SerenityOS]({{< relref "posts/haiku-hurd-serenity.md" >}}), including the time Tor finished a test while I was locked out of the guest.
 
-{{< post-figure src="images/posts/linux-bsd-sunos/champion-rankings-2026-12-13.png" alt="December 2026 operator rankings showing first place in Diversity All-Rounder and OS Polyglot and second in Jurisdiction Globetrotter and Frontier Builder" class="post-figure--terminal" >}}
-The December snapshot shows all eight placements, including second place for Jurisdiction Globetrotter and Frontier Builder.
+On 18 December 2026, [1AEO’s tables](https://metrics.1aeo.com/misc/aroi-leaderboards#platform_breadth) counted 15 Tor platform names. The difference is in [the five names on the relay cards]({{< relref "posts/shinobi-platforms.md" >}}#the-other-four-icons). For upgrades I still keep notes for ten operating systems.
+
+{{< post-figure src="images/posts/linux-bsd-sunos/os-polyglots-2026-12-18.png" alt="OS Polyglots on 18 December 2026. Shinobi Relays ranks first with 15 platform names and 236.8 Mbit/s of bandwidth capacity." class="post-figure--terminal" >}}
+OS Polyglots, 18 December 2026. Three of the 17 public relays reported Linux. Each of the other 14 reported a different platform name.
 {{< /post-figure >}}
 
-{{< post-figure src="images/posts/linux-bsd-sunos/os-polyglots-2026-12-13.png" alt="December OS Polyglots top ten with relays.brokenbotnet.com first on ten operating systems" class="post-figure--terminal" >}}
-[OS Polyglots, 13 December 2026](https://web.archive.org/web/20261213062826/https://metrics.1aeo.com/misc/aroi-leaderboards#platform_breadth). Eight relays ran Linux. The other nine ran one each of DragonFlyBSD, FreeBSD, GNU/Hurd, Haiku, MidnightBSD, NetBSD, OpenBSD, SerenityOS and SunOS.
+{{< post-figure src="images/posts/linux-bsd-sunos/non-linux-powerhouses-2026-12-18.png" alt="Non-Linux Powerhouses on 18 December 2026. Shinobi Relays places third with 14 entries classified as non-Linux." class="post-figure--terminal" >}}
+The third and fourth rows both show 14. This table counts relays, whereas the one above counts distinct names.
 {{< /post-figure >}}
 
-{{< post-figure src="images/posts/linux-bsd-sunos/diversity-2026-12-13.png" alt="December Diversity All-Rounders top ten with relays.brokenbotnet.com first, scoring 88 out of 100" class="post-figure--terminal" >}}
-Diversity All-Rounders, 13 December 2026. 1AEO counted 17 public relays across 16 countries, ten operating systems and 12 autonomous systems.
+{{< post-figure src="images/posts/linux-bsd-sunos/diversity-2026-12-18.png" alt="Diversity All-Rounders on 18 December 2026. First place with 88 points, 16 countries, 15 platform names, 12 autonomous systems and 17 relays." class="post-figure--terminal" >}}
+The [diversity score]({{< relref "posts/diversity-first.md" >}}) stayed at 88 out of 100. The relays were still spread across the same 16 countries and 12 autonomous systems.
 {{< /post-figure >}}
 
 ## References
