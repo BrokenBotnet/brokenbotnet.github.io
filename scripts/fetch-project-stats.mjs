@@ -63,6 +63,7 @@ function validateStats(stats) {
     "countries",
     "autonomous_systems",
     "platforms",
+    "tor_platforms",
     "ipv6_enabled"
   ]) {
     requireNonNegativeInteger(

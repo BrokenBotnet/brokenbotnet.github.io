@@ -2,6 +2,7 @@
 title: "Running Tor relays on Haiku, GNU/Hurd and SerenityOS"
 seo_title: "Running Tor relays on Haiku, GNU/Hurd and SerenityOS"
 date: 2026-12-13T15:15:00+09:00
+lastmod: 2026-12-18T22:13:00+09:00
 slug: "haiku-hurd-serenity"
 legacy_slugs: ["shinobi-kondoru"]
 aliases:
@@ -119,11 +120,15 @@ Midori showed up in the consensus again later. The timeout looked familiar after
 Saboten and Midori kept their fingerprints through both moves. [Kaimon](https://metrics.1aeo.com/relay/0EEE0B1EED5E35E1E3F2575CD0AFF160925FA63F/) still runs FreeBSD and [Okami](https://metrics.1aeo.com/relay/38FF19F5014E110F196D4AEB81189B375EDA4530/) still runs DragonFlyBSD, so the fleet grew from eight operating systems to ten on the same machines.
 
 {{< post-figure src="images/posts/haiku-hurd-serenity/os-polyglots-top-three-2026-12-13.png" alt="First in 1AEO's OS Polyglots with ten operating systems and nine non-Linux relays" class="post-figure--terminal" >}}
-[1AEO](https://web.archive.org/web/20261213062826/https://metrics.1aeo.com/misc/aroi-leaderboards#platform_breadth) calls me a *Polyglot Legend* now. I still check my notes before restarting Tor.
+[1AEO](https://web.archive.org/web/20261213062826/https://metrics.1aeo.com/misc/aroi-leaderboards#platform_breadth) called me a *Polyglot Legend* on 13 December 2026. I still check my notes before restarting Tor.
 {{< /post-figure >}}
 
 {{< post-figure src="images/posts/haiku-hurd-serenity/diversity-top-three-2026-12-13.png" alt="First in Diversity All-Rounders with a score of 88 out of 100 and the Diversity Legend title" class="post-figure--terminal" >}}
-On [13 December 2026](https://web.archive.org/web/20261213062956/https://metrics.1aeo.com/relays.brokenbotnet.com/) 1AEO counted 17 public relays across 16 countries and 12 autonomous systems. I kept the [full tables alongside July's rankings]({{< relref "posts/linux-bsd-sunos.md" >}}#how-the-fleet-has-changed).
+On [13 December 2026](https://web.archive.org/web/20261213062956/https://metrics.1aeo.com/relays.brokenbotnet.com/) 1AEO counted 17 public relays across 16 countries and 12 autonomous systems. I kept the [18 December tables alongside July’s rankings]({{< relref "posts/linux-bsd-sunos.md" >}}#how-the-fleet-has-changed).
+{{< /post-figure >}}
+
+{{< post-figure src="images/posts/haiku-hurd-serenity/non-linux-top-three-2026-12-18.png" alt="1AEO Non-Linux Powerhouses on 18 December 2026, with Shinobi Relays third and 14 relays classified as non-Linux." class="post-figure--terminal" >}}
+Five days later, 1AEO put us third in Non-Linux Powerhouses. I wrote about [why the count went from nine to fourteen]({{< relref "posts/shinobi-platforms.md" >}}#where-the-cicada-turned-up-next) when Kaede got its cicada.
 {{< /post-figure >}}
 
 I'm keeping that 512 KiB file around for the next relay I move. If I'd stopped at the port checks, I'd have missed the IPv6 stall entirely.

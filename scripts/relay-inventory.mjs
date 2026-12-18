@@ -26,6 +26,9 @@ export function summarizeRelayInventory(relays) {
           throw new Error(`Shinobi Relays public relay is missing ${key}`);
         }
       }
+      if (relay.torPlatform !== undefined && (typeof relay.torPlatform !== "string" || !relay.torPlatform.trim())) {
+        throw new Error("Shinobi Relays public relay has an invalid Tor platform name");
+      }
       if (!["middle", "exit"].includes(relay.type)) {
         throw new Error("Shinobi Relays public relay has an unknown type");
       }
@@ -38,6 +41,8 @@ export function summarizeRelayInventory(relays) {
   const publicRelays = relays.filter(relay => relay.kind === "public");
   const unique = values => new Set(values).size;
 
+  const osName = relay => relay.os.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+
   return {
     nodes: relays.length,
     public_relays: publicRelays.length,
@@ -45,7 +50,8 @@ export function summarizeRelayInventory(relays) {
     exits: publicRelays.filter(relay => relay.type === "exit").length,
     countries: unique(publicRelays.map(relay => relay.country)),
     autonomous_systems: unique(publicRelays.map(relay => relay.asn)),
-    platforms: unique(publicRelays.map(relay => relay.os.replace(/^[^\p{L}\p{N}]+/u, "").trim())),
+    platforms: unique(publicRelays.map(osName)),
+    tor_platforms: unique(publicRelays.map(relay => relay.torPlatform?.trim() || osName(relay))),
     ipv6_enabled: relays.filter(relay => relay.kind === "bridge" || relay.ipv6).length
   };
 }

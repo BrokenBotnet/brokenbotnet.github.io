@@ -1,6 +1,13 @@
 {{- $destination := .Destination -}}
 {{- $external := or (strings.HasPrefix $destination "https://") (strings.HasPrefix $destination "http://") -}}
 {{- $isNoJS := strings.HasPrefix .Page.RelPermalink "/nojs/" -}}
+{{- if findRE "^https://relays[.]brokenbotnet[.]com/#[0-9A-Fa-f]{8}$" $destination -}}
+  {{- $dashboard := "https://relays.brokenbotnet.com" -}}
+  {{- if and hugo.IsServer (in (slice "127.0.0.1" "localhost" "::1") (urls.Parse .Page.Site.BaseURL).Hostname) -}}
+    {{- $dashboard = "http://127.0.0.1:8080" -}}
+  {{- end -}}
+  {{- $destination = printf "%s%s#%s" $dashboard (cond $isNoJS "/nojs/" "/") (urls.Parse $destination).Fragment -}}
+{{- end -}}
 {{- $isStaticFile := and (strings.HasPrefix $destination "/") (os.FileExists (printf "static%s" $destination)) -}}
 {{- $isInternalPage := and
   (strings.HasPrefix $destination "/")

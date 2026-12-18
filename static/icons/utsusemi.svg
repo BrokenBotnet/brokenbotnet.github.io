@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M8 5Q12-1 16 5l-1 2H9ZM10 8h4l-2 12Z"/>
+  <circle cx="7.5" cy="4.5" r="1.5"/><circle cx="16.5" cy="4.5" r="1.5"/>
+  <g fill="none" stroke="black" stroke-width="1.7" stroke-linejoin="round">
+    <path id="wing" d="M8 7C2 9 1 16 2 22c6-1 9-6 6-15ZM8 8l-3 9m1-4 3 1"/>
+    <use href="#wing" transform="translate(24) scale(-1 1)"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 title: "Why Relay Diversity Matters More Than Raw Node Count"
 seo_title: "Why Tor Relay Diversity Matters More Than Node Count"
 date: 2026-05-22
-lastmod: 2026-07-17
+lastmod: 2026-12-18T22:13:00+09:00
 slug: "diversity-first"
 aliases:
   - "/2025/11/19/relay-diversity-over-node-count/"
@@ -99,6 +99,12 @@ A useful diversity report should answer:
 {{< post-figure src="images/posts/diversity-first/aroi-diversity-all-rounders.png" alt="AROI Diversity All-Rounders table ranking relays.brokenbotnet.com first with coverage across fifteen countries, six operating systems, and eleven autonomous systems" class="post-figure--wide" >}}
 A mid-July 2026 [AROI snapshot](https://web.archive.org/web/20260717142108/https://metrics.1aeo.com/misc/aroi-leaderboards.html#most_diverse) lists Shinobi Relays first overall for combined geographic, platform, network, and fleet breadth. Rankings change, but the dimensions being measured are more useful than raw relay count alone.
 {{< /post-figure >}}
+
+{{< post-figure src="images/posts/diversity-first/diversity-top-three-2026-12-18.png" alt="1AEO Diversity All-Rounders, 18 December 2026. Shinobi Relays ranks first at 88 out of 100 across 16 countries, 15 platform names, 12 autonomous systems and 17 public relays." class="post-figure--terminal" >}}
+18 December 2026. The [full table]({{< relref "posts/linux-bsd-sunos.md" >}}#how-the-fleet-has-changed) shows how different the networks behind the top three scores are.
+{{< /post-figure >}}
+
+Between 13 and 18 December, the number of [Tor platform names]({{< relref "posts/shinobi-platforms.md" >}}) went from ten to fifteen. My score stayed at 88. If an upstream network went down on Friday, it would still take out the same relays it would have taken out on Sunday. That’s the question I care about when I’m looking for the next host.
 
 Tor's operator expectations add a network-wide boundary: one operator should avoid controlling more than 20 percent of total Exit capacity or 10 percent of total consensus weight.[^operator-expectations] Shinobi Relays is far below those thresholds, but they are useful reminders that operator concentration matters alongside provider and platform concentration.
 

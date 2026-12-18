@@ -2394,6 +2394,133 @@ html.lightbox-open {
   max-width: 100%;
 }
 
+.boot-sketch {
+  --trace: var(--base04);
+  --ink: var(--base0C);
+  --gold: var(--base0A);
+  container-type: inline-size;
+  padding: clamp(0.75rem, 3vw, 1.75rem);
+  background: linear-gradient(var(--panel-highlight) 1px, transparent 1px) 50% 50% / 20px 20px,
+    linear-gradient(90deg, var(--panel-highlight) 1px, transparent 1px) 50% 50% / 20px 20px,
+    var(--code-surface);
+  border: 1px solid var(--panel-border-strong);
+  border-radius: 0.75rem;
+  color: var(--base05);
+  font: 400 0.94rem/1.45 var(--font-body);
+}
+
+.boot-sketch__title, .boot-sketch b, .boot-sketch strong {
+  font: 600 0.9rem/1.4 var(--font-monospace);
+}
+
+.boot-sketch__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.boot-sketch__title::before {
+  content: "";
+  width: 1.8rem;
+  height: 1.8rem;
+  background: currentColor;
+  mask: url("/icons/utsusemi.svg") center / contain no-repeat;
+}
+
+.boot-sketch__title span, .boot-sketch__account b, .boot-sketch__check span {
+  font: 600 0.74rem/1.4 var(--font-monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.boot-sketch__title span { margin-left: auto; color: var(--trace); }
+
+.boot-sketch__slots, .boot-sketch__account {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+}
+
+.boot-sketch__slots { column-gap: 4%; }
+.boot-sketch__slots > div, .boot-sketch__check, .boot-sketch__account {
+  background: var(--code-surface);
+  border: 1px solid var(--panel-border-strong);
+  border-radius: 0.5rem;
+  padding: 0.9rem 0.5rem;
+}
+
+.boot-sketch__slots b {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 auto 0.5rem;
+  color: var(--ink);
+  background: var(--panel-highlight);
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+.boot-sketch__slots > div + div b { color: var(--gold); background: none; }
+.boot-sketch__account b, .boot-sketch strong { display: block; }
+.boot-sketch strong { color: var(--base06); margin-bottom: 0.25rem; }
+
+.boot-sketch__slots::after {
+  content: "";
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 52%;
+  height: 1rem;
+  border: solid var(--trace);
+  border-width: 0 1px 1px;
+}
+
+.boot-sketch__check {
+  position: relative;
+  text-align: center;
+  max-width: 24rem;
+  margin: 1rem auto 1.65rem;
+  padding-inline: 1rem;
+  border-color: var(--trace);
+}
+
+.boot-sketch__check::before, .boot-sketch__check::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: calc(1rem + 1px);
+  border-left: 1px solid var(--trace);
+}
+
+.boot-sketch__check::after { top: 100%; height: calc(1.65rem + 1px); }
+.boot-sketch__check span { display: block; margin-top: 0.55rem; color: var(--base08); }
+.boot-sketch__account { padding: 0; }
+.boot-sketch__account strong {
+  grid-column: 1 / -1;
+  background: var(--panel-highlight);
+  padding: 0.75rem;
+  margin: 0;
+  border-bottom: 1px solid var(--panel-border);
+}
+.boot-sketch__account div { padding: 0.8rem 0.5rem; }
+.boot-sketch__account b { color: var(--ink); margin-bottom: 0.25rem; }
+.boot-sketch__account div + div { border-left: 1px solid var(--panel-border); }
+.boot-sketch__account div + div b { color: var(--gold); }
+
+@container (max-width: 24rem) {
+  .boot-sketch__title { justify-content: center; }
+  .boot-sketch__title span { width: 100%; text-align: center; }
+  .boot-sketch__slots > div { font-size: 0.8rem; text-wrap: balance; }
+  .boot-sketch__slots strong { font-size: 0.82rem; text-wrap: balance; }
+  .boot-sketch__account { grid-template-columns: 1fr; }
+  .boot-sketch__account div + div { border-left: 0; border-top: 1px solid var(--panel-border); }
+}
+
 .post-figure-pair {
   display: grid;
   grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
