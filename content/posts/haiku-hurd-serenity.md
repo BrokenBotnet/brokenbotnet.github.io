@@ -128,7 +128,7 @@ On [13 December 2026](https://web.archive.org/web/20261213062956/https://metrics
 {{< /post-figure >}}
 
 {{< post-figure src="images/posts/haiku-hurd-serenity/non-linux-top-three-2026-12-18.png" alt="1AEO Non-Linux Powerhouses on 18 December 2026, with Shinobi Relays third and 14 relays classified as non-Linux." class="post-figure--terminal" >}}
-Five days later, 1AEO put us third in Non-Linux Powerhouses. I wrote about [why the count went from nine to fourteen]({{< relref "posts/shinobi-platforms.md" >}}#where-the-cicada-turned-up-next) when Kaede got its cicada.
+Five days later, 1AEO put us third in Non-Linux Powerhouses. I wrote about [why the count went from nine to fourteen]({{< relref "posts/shinobi-utsusemi.md" >}}#where-the-cicada-turned-up-next) when Kaede got its cicada.
 {{< /post-figure >}}
 
 I'm keeping that 512 KiB file around for the next relay I move. If I'd stopped at the port checks, I'd have missed the IPv6 stall entirely.

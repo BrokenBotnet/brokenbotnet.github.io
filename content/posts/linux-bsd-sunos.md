@@ -130,7 +130,7 @@ The OS Polyglots ranking places relays.brokenbotnet.com first for platform bread
 
 By 13 December the [1AEO operator page](https://web.archive.org/web/20261213062956/https://metrics.1aeo.com/relays.brokenbotnet.com/) counted ten operating systems. I wrote up [how I got Tor running on Haiku, GNU/Hurd and SerenityOS]({{< relref "posts/haiku-hurd-serenity.md" >}}), including the time Tor finished a test while I was locked out of the guest.
 
-On 18 December 2026, [1AEO’s tables](https://metrics.1aeo.com/misc/aroi-leaderboards#platform_breadth) counted 15 Tor platform names. The difference is in [the five names on the relay cards]({{< relref "posts/shinobi-platforms.md" >}}#the-other-four-icons). For upgrades I still keep notes for ten operating systems.
+On 18 December 2026, [1AEO’s tables](https://metrics.1aeo.com/misc/aroi-leaderboards#platform_breadth) counted 15 Tor platform names. The difference is in [the five names on the relay cards]({{< relref "posts/shinobi-utsusemi.md" >}}#the-other-four-icons). For upgrades I still keep notes for ten operating systems.
 
 {{< post-figure src="images/posts/linux-bsd-sunos/os-polyglots-2026-12-18.png" alt="OS Polyglots on 18 December 2026. Shinobi Relays ranks first with 15 platform names and 236.8 Mbit/s of bandwidth capacity." class="post-figure--terminal" >}}
 OS Polyglots, 18 December 2026. Three of the 17 public relays reported Linux. Each of the other 14 reported a different platform name.

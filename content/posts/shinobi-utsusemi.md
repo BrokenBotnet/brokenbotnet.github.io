@@ -2,8 +2,11 @@
 title: "ShinobiUtsusemi and the cicada on the maple tree"
 seo_title: "ShinobiUtsusemi, a cicada shell and a Tor relay"
 date: 2026-12-18T17:35:00+09:00
-lastmod: 2026-12-18T22:44:28+09:00
-slug: "shinobi-platforms"
+lastmod: 2026-12-19T09:49:23+09:00
+slug: "shinobi-utsusemi"
+legacy_slugs: ["shinobi-platforms"]
+aliases:
+  - "/2026/12/18/shinobi-platforms/"
 description: "The story behind ShinobiUtsusemi, from a summer robe in The Tale of Genji to a small golden cicada on ShinobiKaede’s relay card."
 summary: "A thousand years ago, Utsusemi left a summer robe behind. On Friday morning her name turned up in a Tor descriptor."
 image: "images/posts/shinobi-platforms/cover.png"
