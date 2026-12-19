@@ -104,7 +104,7 @@ A mid-July 2026 [AROI snapshot](https://web.archive.org/web/20260717142108/https
 18 December 2026. The [full table]({{< relref "posts/linux-bsd-sunos.md" >}}#how-the-fleet-has-changed) shows how different the networks behind the top three scores are.
 {{< /post-figure >}}
 
-Between 13 and 18 December, the number of [Tor platform names]({{< relref "posts/shinobi-platforms.md" >}}) went from ten to fifteen. My score stayed at 88. If an upstream network went down on Friday, it would still take out the same relays it would have taken out on Sunday. That’s the question I care about when I’m looking for the next host.
+Between 13 and 18 December, the number of [Tor platform names]({{< relref "posts/shinobi-utsusemi.md" >}}) went from ten to fifteen. My score stayed at 88. If an upstream network went down on Friday, it would still take out the same relays it would have taken out on Sunday. That’s the question I care about when I’m looking for the next host.
 
 Tor's operator expectations add a network-wide boundary: one operator should avoid controlling more than 20 percent of total Exit capacity or 10 percent of total consensus weight.[^operator-expectations] Shinobi Relays is far below those thresholds, but they are useful reminders that operator concentration matters alongside provider and platform concentration.
 
