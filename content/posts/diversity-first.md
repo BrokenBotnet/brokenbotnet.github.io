@@ -9,10 +9,10 @@ aliases:
   - "/2026/07/13/relay-diversity-over-node-count/"
 description: "Why providers, autonomous systems, jurisdictions, operating systems, and address families matter more than an impressive relay total."
 summary: "Twenty relays that share one failure domain do not provide the same resilience as a smaller fleet distributed across genuinely independent networks and platforms."
-image: "images/posts/diversity-first/diversity-first.jpg"
-image_alt: "A concentrated server fleet facing one failure compared with diverse independent relay locations"
-thumbnail: "images/posts/diversity-first/diversity-first.jpg"
-thumbnail_anchor: "Right"
+image: "images/posts/diversity-first/cover.jpg"
+image_alt: "Three lighthouses on separate islands shine through a storm"
+thumbnail: "images/posts/diversity-first/cover.jpg"
+thumbnail_fit: "cover-art"
 tags: ["tor", "relay", "diversity", "networking", "infrastructure"]
 toc: true
 draft: false
@@ -24,7 +24,7 @@ A dashboard showing twenty-four relays and bridges looks stronger than one showi
 
 Capacity and diversity are separate properties. A relay in an underrepresented network can improve resilience only if it is stable, secure, reachable, and able to carry useful traffic. A novel location does not compensate for an unreliable relay.
 
-{{< post-figure src="images/posts/diversity-first/diversity-first.jpg" alt="A concentrated server fleet facing one failure compared with diverse independent relay locations" class="post-figure--wide" >}}
+{{< post-figure src="images/posts/diversity-first/cover.jpg" alt="Three lighthouses on separate islands shine through a storm" class="post-figure--wide" >}}
 Raw node count can hide concentration. Diversity spreads relays across independent networks, locations, systems, and operators.
 {{< /post-figure >}}
 

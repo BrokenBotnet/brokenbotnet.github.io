@@ -9,12 +9,10 @@ aliases:
   - "/2026/05/13/tor-relays-project/"
 description: "How Tor helped me through Internet restrictions when I was young, and why that experience eventually became tor-guard-relay and the Shinobi Relays network."
 summary: "Tor once connected me when ordinary access could not. Years later, I built tor-guard-relay to return that favor with bridges, public relays, and transparent infrastructure."
-image: "/images/posts/tor-relays-project/shinobi-relays-social.jpg"
-image_alt: "Shinobi Relays network artwork with a Tor onion connecting bridge, relay, and exit nodes"
-image_width: 1200
-image_height: 628
-thumbnail: "images/posts/tor-relays-project/tor-guard-relay-logo.png"
-thumbnail_anchor: "Center"
+image: "images/posts/tor-relays-project/cover.jpg"
+image_alt: "A reader at a CRT watches a glowing cable wind from an onion on the screen through the city at sunset"
+thumbnail: "images/posts/tor-relays-project/cover.jpg"
+thumbnail_fit: "cover-art"
 tags: ["tor", "relay", "privacy", "open-source", "docker", "self-hosting"]
 toc: true
 pinned: true
@@ -23,6 +21,9 @@ pinned: true
 {{< release-update page="posts/v2.2.1" label="Tor Guard Relay v2.2.1 is released" >}}with Tor 0.4.9.15+ and verified upstream source builds. The guide explains how to keep your relay identity and configuration through the upgrade.{{< /release-update >}}
 
 I knew Tor as a user long before I understood it as infrastructure.
+
+{{< post-figure src="images/posts/tor-relays-project/cover.jpg" alt="A reader at a CRT watches a glowing cable wind from an onion on the screen through the city at sunset" class="post-figure--wide" >}}
+{{< /post-figure >}}
 
 I still use Tor Browser every day. Running relays has not replaced my relationship with Tor as a user; it has made me more aware of the people and systems behind every circuit I open.
 

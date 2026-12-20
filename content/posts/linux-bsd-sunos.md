@@ -9,10 +9,9 @@ aliases:
   - "/2026/07/13/tor-relays-linux-bsd-sunos/"
 description: "How I build, restart and recover Tor on Debian, Alpine, FreeBSD, OpenBSD, NetBSD, DragonFlyBSD, MidnightBSD and OmniOS."
 summary: "A NetBSD chroot, two routing tables on MidnightBSD and a FreeBSD permissions check that failed because I was root."
-image: "images/posts/linux-bsd-sunos/linux-bsd-sunos.jpg"
-image_alt: "A black cat sleeps above three monitors showing a penguin, the BSD daemon and a rising sun"
-thumbnail: "images/posts/linux-bsd-sunos/linux-bsd-sunos.jpg"
-thumbnail_anchor: "Center"
+image: "images/posts/linux-bsd-sunos/cover.jpg"
+image_alt: "A black cat sleeps on three monitors showing a penguin, the BSD daemon and a rising sun"
+thumbnail: "images/posts/linux-bsd-sunos/cover.jpg"
 thumbnail_fit: "cover-art"
 tags: ["tor", "linux", "BSD", "MidnightBSD", "SunOS", "operations", "self-hosting"]
 toc: true
@@ -25,7 +24,7 @@ On NetBSD, three startup settings gave me two different answers. The last settin
 
 Those are the sorts of things I write down now. When a new Tor release turns up, I need to know which binary is running, which one will start after a reboot and where that particular relay keeps its keys.
 
-{{< post-figure src="images/posts/linux-bsd-sunos/linux-bsd-sunos.jpg" alt="Three CRTs showing a penguin, the BSD daemon and a rising sun under a sleeping black cat" class="post-figure--wide" >}}
+{{< post-figure src="images/posts/linux-bsd-sunos/cover.jpg" alt="A black cat sleeps on three monitors showing a penguin, the BSD daemon and a rising sun" class="post-figure--wide" >}}
 MidnightBSD gets the cat.
 {{< /post-figure >}}
 

@@ -9,10 +9,10 @@ aliases:
   - "/2026/07/13/responsibilities-running-tor-exit/"
 description: "What changes when a relay becomes the final hop to the public Internet, from provider consent and exit policy to abuse handling and DNS."
 summary: "An Exit contributes uniquely valuable capacity, but it also becomes the address destinations see. Running one requires transparency, provider support, deliberate policy, and an abuse process."
-image: "images/posts/running-tor-exit/running-tor-exit.jpg"
-image_alt: "A Tor Exit connecting anonymous users to public services while enforcing policy and operational safeguards"
-thumbnail: "images/posts/running-tor-exit/running-tor-exit.jpg"
-thumbnail_anchor: "Center"
+image: "images/posts/running-tor-exit/cover.jpg"
+image_alt: "A turquoise train emerges from a tunnel onto a sunlit coastal viaduct"
+thumbnail: "images/posts/running-tor-exit/cover.jpg"
+thumbnail_fit: "cover-art"
 tags: ["tor", "exit-relay", "operations", "abuse-handling", "privacy"]
 toc: true
 draft: false
@@ -26,7 +26,7 @@ The destination sees the Exit's address, not the user's address. That is the pri
 
 Running an Exit is not only a configuration change.
 
-{{< post-figure src="images/posts/running-tor-exit/running-tor-exit.jpg" alt="A Tor Exit connecting anonymous users to public services while enforcing policy and operational safeguards" class="post-figure--wide" >}}
+{{< post-figure src="images/posts/running-tor-exit/cover.jpg" alt="A turquoise train emerges from a tunnel onto a sunlit coastal viaduct" class="post-figure--wide" >}}
 An Exit sits at the boundary between Tor users and the public Internet, where technical policy, provider relationships, abuse handling, and reliability meet.
 {{< /post-figure >}}
 
