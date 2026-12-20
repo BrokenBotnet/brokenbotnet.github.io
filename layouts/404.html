@@ -1,60 +1,48 @@
 {{ define "main" }}
+  {{- $posts := where (where site.RegularPages.ByDate.Reverse "Section" "posts") "Params.unlisted" "ne" true -}}
+  {{- $archive := site.GetPage "/posts" -}}
   <article class="error-page" aria-labelledby="error-title">
-    <header class="error-console__bar">
-      <span class="error-console__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    <header class="error-bar">
+      <span class="error-lights" aria-hidden="true"><i></i><i></i><i></i></span>
       <span>route-trace.log</span>
-      <span class="error-console__state"><span class="error-native-icon" aria-hidden="true">×</span> HTTP 404</span>
+      <a data-script-free="false" href="{{ partial "page-url.html" (dict "page" site.Home "nojs" true) }}">No-JS site <span aria-hidden="true">→</span></a>
+      <a data-script-free="true" href="{{ "index.xml" | relURL }}">RSS feed <span aria-hidden="true">→</span></a>
     </header>
 
-    <div class="error-console__body">
-      <section class="error-console__message">
-        <p class="error-kicker"><span class="error-status-dot" aria-hidden="true"></span> Route Not Found</p>
-        <p class="error-code" aria-hidden="true">404</p>
-        <h1 id="error-title">This path leads nowhere.</h1>
-        <p class="error-summary">The requested page may have moved, been retired, or never existed. The site and relay network are still operational.</p>
-
-        <div class="error-actions" aria-label="Recovery options">
-          <a class="button-link" href="{{ .Site.Home.RelPermalink }}"><span class="error-native-icon" aria-hidden="true">⌂</span> Return Home</a>
-          <a class="button-link button-link--secondary" href="{{ "posts/" | relURL }}"><span class="error-native-icon" aria-hidden="true">#</span> Browse Writing</a>
-          <a class="button-link button-link--secondary" href="{{ partial "page-url.html" (dict "page" .Site.Home "nojs" true) }}"><span class="error-native-icon" aria-hidden="true">∅</span> No-JavaScript Site</a>
-          <a class="button-link button-link--secondary external-link" href="https://relays.brokenbotnet.com/" target="_blank" rel="noopener noreferrer"><span class="error-native-icon" aria-hidden="true">↗</span> View Relays</a>
-        </div>
-      </section>
-
-      <section class="error-trace" aria-labelledby="error-trace-title">
-        <div class="error-trace__heading">
-          <h2 id="error-trace-title">Site Route Trace</h2>
-          <span>3 checks</span>
-        </div>
-
-        <ol class="error-route" aria-label="The site responded, but the requested page was not found">
-          <li class="error-route__node error-route__node--ok">
-            <span class="error-route__icon"><span class="error-native-icon" aria-hidden="true">▤</span></span>
-            <span><strong>Origin</strong><small>brokenbotnet.com</small></span>
-          </li>
-          <li class="error-route__node error-route__node--ok">
-            <span class="error-route__icon"><span class="error-native-icon" aria-hidden="true">⌘</span></span>
-            <span><strong>Site Router</strong><small>request received</small></span>
-          </li>
-          <li class="error-route__node error-route__node--failed">
-            <span class="error-route__icon"><span class="error-native-icon" aria-hidden="true">×</span></span>
-            <span><strong>Destination</strong><small>page not found</small></span>
-          </li>
-        </ol>
-
-        <div class="error-log" aria-label="Route diagnostics">
-          <p><span>[OK]</span> origin responded</p>
-          <p><span>[OK]</span> site navigation available</p>
-          <p class="error-log__warn"><span>[WARN]</span> requested path unresolved</p>
-          <p class="error-log__fail"><span>[404]</span> destination page missing</p>
-          <p><span>[NEXT]</span> choose a known route<span class="error-log__cursor" aria-hidden="true">_</span></p>
-        </div>
-      </section>
+    <div class="error-hero">
+      <div class="error-message">
+        <h1 id="error-title"><span class="error-code">404</span> Page not found</h1>
+        <p>Looks like a broken link. If you came here for a post, try browsing the archive by tag.</p>
+        {{ range $nojs := slice false true }}
+          <div class="error-actions" data-script-free="{{ $nojs }}">
+            <a class="button-link" href="{{ partial "page-url.html" (dict "page" $archive "nojs" $nojs) }}">Browse writing <span aria-hidden="true">→</span></a>
+            <a class="button-link button-link--secondary" href="{{ partial "page-url.html" (dict "page" site.Home "nojs" $nojs) }}">Back home</a>
+          </div>
+        {{ end }}
+      </div>
+      {{ partial "lost-bot.html" . }}
     </div>
 
-    <footer class="error-console__footer">
-      <span class="error-native-icon" aria-hidden="true">&gt;_</span>
-      <p>Followed an old link? Try the writing archive, or return home and start from a known path.</p>
-    </footer>
+    <section class="error-recent" aria-labelledby="recent-title">
+      <h2 id="recent-title">Recent writing</h2>
+      <ul>
+        {{ range first 3 $posts }}
+          {{- $post := . -}}
+          <li>
+            {{ range $nojs := slice false true }}
+              <a data-script-free="{{ $nojs }}" href="{{ partial "page-url.html" (dict "page" $post "nojs" $nojs) }}">
+                {{ with $post.Params.image }}
+                  {{ with resources.Get . }}
+                    {{ $thumb := .Fill "144x144 Center webp q82" }}
+                    <img src="{{ $thumb.RelPermalink }}" width="72" height="72" alt="">
+                  {{ end }}
+                {{ end }}
+                <span>{{ $post.Title }}</span>
+              </a>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
   </article>
 {{ end }}

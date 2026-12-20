@@ -1,0 +1,66 @@
+:root:is(
+  .js[data-theme="sakura"],
+  :not(.js)[data-theme="sakura"]:not(:has(input[name="color-theme"]:checked:not([value="sakura"]))),
+  :not(.js):has(#theme-sakura:checked)
+) {
+  color-scheme: dark;
+  --base00: #1c111f;
+  --base01: #2b192b;
+  --base02: #40233d;
+  --base03: #c19bb5;
+  --base04: #e1bdcf;
+  --base05: #f8ddeb;
+  --base06: #ffe4ef;
+  --base07: #fff6fa;
+  --base08: #ff8089;
+  --base09: #ffad88;
+  --base0A: #ffe5a1;
+  --base0B: #ff9fc6;
+  --base0C: #94e2dc;
+  --base0D: #ffacd1;
+  --base0E: #cbb0ff;
+  --base0F: #f3ac89;
+  --theme-canvas: #1c111f;
+  --theme-background-mid: #2b192b;
+  --theme-deep: #1c111f;
+  --theme-panel: #2b192b;
+  --theme-code: #1c111f;
+  --theme-toolbar: #40233d;
+  --theme-muted: #c19bb5;
+  --theme-secondary: #e1bdcf;
+  --theme-text: #f8ddeb;
+  --theme-diagram-muted: #e1bdcf;
+  --theme-small-muted: #e1bdcf;
+  --theme-focus: #94e2dc;
+  --theme-progress-start: #ffacd1;
+  --theme-progress-end: #ff9fc6;
+  --theme-network-bridge: #cbb0ff;
+  --theme-network-middle: #ffacd1;
+  --theme-network-guard: #ff9fc6;
+  --theme-network-exit: #ffad88;
+  --theme-owned-purple: #cbb0ff;
+  --theme-owned-gold: #ffe5a1;
+  --theme-owned-orange: #ffad88;
+  --theme-rgb-green: 255, 159, 198;
+  --theme-rgb-blue: 255, 172, 209;
+  --theme-rgb-purple: 203, 176, 255;
+  --theme-rgb-aqua: 148, 226, 220;
+  --theme-rgb-orange: 255, 173, 136;
+  --theme-rgb-gold: 255, 229, 161;
+  --theme-rgb-neutral: 225, 189, 207;
+  --theme-rgb-tint: 64, 35, 61;
+  --theme-rgb-deep: 28, 17, 31;
+  --theme-rgb-panel: 43, 25, 43;
+  --theme-border: #5a344e;
+  --theme-border-strong: #965778;
+  --theme-ambient-strength: 0.4;
+  --theme-network-opacity: 0.7;
+  --theme-shadow-scale: 0.6;
+  --theme-toc-near: 1;
+  --theme-toc-far: 0.85;
+  --syntax-comment: #c19bb5;
+  --syntax-string: #ff9fc6;
+  --syntax-keyword: #cbb0ff;
+  --syntax-function: #ffacd1;
+  --syntax-number: #ffad88;
+}

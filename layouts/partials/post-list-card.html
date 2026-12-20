@@ -1,14 +1,11 @@
 {{- $post := .page -}}
 {{- $date := (partial "site-time.html" $post.Date).Format "2006-01-02" -}}
 {{- $showTags := .showTags -}}
-{{- $showPinned := .showPinned -}}
 {{- $isNoJS := .nojs | default false -}}
 <a class="post-list__card{{ if $showTags }} post-list__card--with-tags{{ end }}" href="{{ partial "page-url.html" (dict "page" $post "nojs" $isNoJS) }}" aria-label="Read {{ $post.Title }}">
   <span class="post-list__meta">
     <time datetime="{{ $date }}">{{ $date }}</time>
-    {{ if and $showPinned $post.Params.pinned }}
-    <span class="post-list__pin" role="img" aria-label="Pinned article" title="Pinned article"><i data-lucide="pin" aria-hidden="true"></i></span>
-    {{ end }}
+    <span>{{ $post.ReadingTime }} min read</span>
   </span>
   <span class="post-list__title">{{ $post.Title }}</span>
   {{ with $post.Params.thumbnail }}
@@ -18,21 +15,21 @@
       {{ $thumbnail2x := . }}
       {{ $coverArt := eq $post.Params.thumbnail_fit "cover-art" }}
       {{ if $coverArt }}
-        {{ $thumbnail = .Resize "224x webp q86" }}
-        {{ $thumbnail2x = .Resize "448x webp q86" }}
+        {{ $thumbnail = .Resize "480x webp q82" }}
+        {{ $thumbnail2x = .Resize "800x webp q82" }}
       {{ else }}
         {{ $thumbnail = .Fill (printf "112x112 %s webp q82" $anchor) }}
         {{ $thumbnail2x = .Fill (printf "224x224 %s webp q82" $anchor) }}
       {{ end }}
       <span class="post-list__thumbnail{{ if $coverArt }} post-list__thumbnail--cover-art{{ end }}" aria-hidden="true">
         {{ if $coverArt }}<span class="post-list__thumbnail-art">{{ end }}
-        <img src="{{ $thumbnail.RelPermalink }}" srcset="{{ $thumbnail.RelPermalink }} 1x, {{ $thumbnail2x.RelPermalink }} 2x" alt="" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" loading="lazy" decoding="async">
+        <img src="{{ $thumbnail.RelPermalink }}" srcset="{{ $thumbnail.RelPermalink }} {{ $thumbnail.Width }}w, {{ $thumbnail2x.RelPermalink }} {{ $thumbnail2x.Width }}w" sizes="(max-width: 36rem) 94vw, (max-width: 64rem) 46vw, 25rem" alt="" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" loading="lazy" decoding="async">
         {{ if $coverArt }}</span>{{ end }}
         {{ with $post.Params.thumbnail_badge }}<span class="post-list__thumbnail-badge">{{ . }}</span>{{ end }}
       </span>
     {{ end }}
   {{ end }}
-  {{ with $post.Description }}<p>{{ . }}</p>{{ end }}
+  {{ with $post.Summary }}<p>{{ . | plainify }}</p>{{ end }}
   {{ if $showTags }}
     {{ with $post.Params.tags }}
     <span class="post-list__tags" role="group" aria-label="Tags">
@@ -40,5 +37,4 @@
     </span>
     {{ end }}
   {{ end }}
-  <span class="post-list__read">Read Article <i data-lucide="arrow-right" aria-hidden="true"></i></span>
 </a>

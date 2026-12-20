@@ -39,9 +39,10 @@
     return;
   }
   delete document.documentElement.dataset.network;
-  const networkEnabled = () => !phoneViewport.matches && document.documentElement.dataset.background !== "off";
+  const networkEnabled = () => !phoneViewport.matches && !document.documentElement.dataset.focusMode && document.documentElement.dataset.background !== "off";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionLimited = () => reducedMotion.matches || document.documentElement.dataset.reduceMotion === "on";
   const saveData = Boolean(navigator.connection?.saveData);
   const relayTypes = {
     bridge: { color: [192, 153, 255], radius: 1.8 },
@@ -753,7 +754,7 @@
     stopAnimation();
     canvas.hidden = !networkEnabled();
     if (!networkEnabled()) return;
-    if (reducedMotion.matches || saveData || document.hidden) {
+    if (motionLimited() || saveData || document.hidden) {
       draw();
       return;
     }
@@ -793,7 +794,7 @@
     activeCircuit = null;
     hoveredNode = null;
     canvas.classList.remove("is-route-active");
-    if (reducedMotion.matches || saveData || document.hidden) draw();
+    if (motionLimited() || saveData || document.hidden) draw();
   };
 
   const traceTouchCircuit = (event) => {
@@ -818,7 +819,7 @@
 
     if (touchCircuitTimer) window.clearTimeout(touchCircuitTimer);
     touchCircuitTimer = window.setTimeout(clearTouchCircuit, 3200);
-    if (reducedMotion.matches || saveData || document.hidden) draw();
+    if (motionLimited() || saveData || document.hidden) draw();
   };
 
   const updateReadingMode = () => {
@@ -841,7 +842,7 @@
     } else {
       updateActiveCircuit();
     }
-    if (reducedMotion.matches || saveData || document.hidden) draw();
+    if (motionLimited() || saveData || document.hidden) draw();
   };
 
   window.addEventListener("pointermove", (event) => {
@@ -850,7 +851,7 @@
     pointer.y = event.clientY;
     pointer.active = true;
     updateActiveCircuit();
-    if (reducedMotion.matches || saveData || document.hidden) draw();
+    if (motionLimited() || saveData || document.hidden) draw();
   }, { passive: true });
 
   window.addEventListener("pointerdown", (event) => {
@@ -873,7 +874,7 @@
     activeCircuit = null;
     hoveredNode = null;
     canvas.classList.remove("is-route-active");
-    if (reducedMotion.matches || saveData || document.hidden) draw();
+    if (motionLimited() || saveData || document.hidden) draw();
   });
 
   window.addEventListener("scroll", () => {

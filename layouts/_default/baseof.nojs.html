@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="no-js" lang="{{ site.Language.Lang }}" data-theme="{{ site.Params.theme.palette | default "brokenbotnet" }}" data-default-theme="{{ site.Params.theme.palette | default "brokenbotnet" }}">
+<html{{ if ne .Kind "404" }} class="no-js"{{ end }} lang="{{ site.Language.Lang }}" data-theme="{{ site.Params.theme.palette | default "brokenbotnet" }}" data-default-theme="{{ site.Params.theme.palette | default "brokenbotnet" }}">
   <head>
     {{ partial "head.html" . }}
   </head>
@@ -7,9 +7,10 @@
     {{- $isArticle := and .IsPage (eq .Section "posts") -}}
     {{ if $isArticle }}<div class="reading-progress reading-progress--nojs" aria-hidden="true"><span class="reading-progress__fill"></span></div>{{ end }}
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="page page--nojs{{ if eq .Kind "404" }} page--404{{ end }}">
+    {{ if ne .Kind "404" }}{{ partial "dock.html" . }}{{ end }}
+    <div class="page{{ if or .IsHome .IsBranch }} page--browse{{ end }}{{ if $isArticle }} page--article{{ end }}{{ if eq .Kind "404" }} page--404{{ else }} page--nojs{{ end }}">
       <header class="page__header">
-        {{ partial "header-nojs.html" . }}
+        {{ if eq .Kind "404" }}{{ partial "header.html" . }}{{ else }}{{ partial "header-nojs.html" . }}{{ end }}
       </header>
 
       <main id="main-content" class="page__body" tabindex="-1">
@@ -17,7 +18,7 @@
       </main>
 
       {{ if ne .Kind "404" }}
-        <aside class="page__aside" aria-label="About and page navigation">
+        <aside id="sidebar" class="page__aside" aria-label="About and page navigation">
           <div class="aside__panel{{ if $isArticle }} aside__panel--article{{ end }}">
             <div class="aside__about">
               {{ partial "about.html" . }}

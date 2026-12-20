@@ -10,7 +10,7 @@ aliases:
 description: "What a Tor relay health check can prove, what it cannot prove, and how to keep monitoring from hiding operational failures."
 summary: "A green container is not the same as a healthy relay. Useful health checks stay narrow, publish evidence, and leave recovery policy to the system responsible for acting."
 image: "images/posts/health-checks/cover.jpg"
-image_alt: "A mechanical kingfisher listens to a server with a stethoscope beside a glowing oscilloscope"
+image_alt: "A yellow inspection robot spots an unplugged Ethernet cable beside a Tor server with green status lights"
 thumbnail: "images/posts/health-checks/cover.jpg"
 thumbnail_fit: "cover-art"
 tags: ["tor", "docker", "monitoring", "health-checks", "operations"]
@@ -26,7 +26,7 @@ A container can be running while Tor has an invalid configuration. Tor can be ru
 
 One green indicator cannot prove all of those layers.
 
-{{< post-figure src="images/posts/health-checks/cover.jpg" alt="A mechanical kingfisher listens to a server with a stethoscope beside a glowing oscilloscope" class="post-figure--wide" >}}
+{{< post-figure src="images/posts/health-checks/cover.jpg" alt="A yellow inspection robot spots an unplugged Ethernet cable beside a Tor server with green status lights" class="post-figure--wide" >}}
 A useful health model separates local configuration checks from process, bootstrap, reachability, consensus, and monitoring signals.
 {{< /post-figure >}}
 

@@ -80,8 +80,12 @@
   "static/css/custom.css"
   "static/css/palettes/gruvbox-dark.css"
   "static/css/palettes/daylight.css"
+  "static/css/palettes/sakura.css"
+  "static/css/palettes/nord.css"
+  "static/css/palettes/amoled.css"
   "static/css/theme-refinements.css"
   "static/css/theme-switcher.css"
+  "static/css/journal.css"
 -}}
 {{- $styleSource := "body{background-color:var(--bg);color:var(--fg)}" -}}
 {{- range $styleFiles -}}
@@ -110,7 +114,10 @@
 
 {{- if not $isScriptFree -}}
   {{- $noscriptStyle := resources.FromString "css/noscript.css" (os.ReadFile "static/css/pages/noscript.css") | minify | fingerprint "sha384" -}}
-  <noscript><link rel="stylesheet" href="{{ $noscriptStyle.RelPermalink }}" integrity="{{ $noscriptStyle.Data.Integrity }}"></noscript>
+  <noscript>
+    {{ with .OutputFormats.Get "NOJS" }}<meta http-equiv="refresh" content="5; url={{ .RelPermalink }}">{{ end }}
+    <link rel="stylesheet" href="{{ $noscriptStyle.RelPermalink }}" integrity="{{ $noscriptStyle.Data.Integrity }}">
+  </noscript>
 {{- end -}}
 
 <link rel="preload" href="{{ "fonts/ibm-plex/IBMPlexSans-Latin-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
@@ -160,6 +167,7 @@
     "static/js/lucide-subset.js"
     "static/js/site.js"
     "static/js/theme.js"
+    "static/js/journal.js"
   -}}
   {{- $coreScriptSource := "" -}}
   {{- range $coreScriptFiles -}}

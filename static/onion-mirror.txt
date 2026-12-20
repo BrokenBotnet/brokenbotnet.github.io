@@ -1,5 +1,7 @@
 -----BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA256
+Hash: SHA512
+
+Issued: 21 December 2026 04:49:18 JST (UTC+09:00)
 
 I hereby state that I operate and endorse the following Tor onion service addresses for the BrokenBotnet blog:
 
@@ -31,18 +33,18 @@ Messages claiming to be from me that are not signed by this key should be treate
 rE-Bo0t.bx1 (r3bo0tbx1)
 -----BEGIN PGP SIGNATURE-----
 
-iQJPBAEBCAA5FiEEM3J/U3fSlsMgr3BKs71hluHPv7QFAmrexEwbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwxAAoJELO9YZbhz7+0me0QAJbpbYKWDP6toZE7be6X
-eWaA4Y8DoTi82l+wgUb7aPXChWi8jBUS0Iodn9pkjoheCcpxrqUWbOMTvPdvc/z7
-jyIh9x2StE4DNClQTLQdRHdLdblzxSJ3V9F/3qf0sETz2zbvvSMk4oRsHceKGK7u
-m6EECPFWW6wxzSFW5F58ns/giZ4Tuj0quzk0T9bwvhyN1jFUzBYezRTQ157QmVzs
-J/+SYDFCT1ZDkxI2ja+MOmXE8K0A1nzaeg5xzOcfatHuvDrdv4I/Xjf3NErlNy7i
-Z0FlgIOIpkrh3DKV1SHSmzkwfieRNI1mg30UQsKAYdDyskpwJR8j2pSZTiWhSp60
-y/EUrKMufRiLzKZ7B1vXoP+zc6Tjqjtb/BrrgX+i3z2d9kbf62tnAFbafYSfhKhc
-3G06MlHEvPR3iDqp3A3CAr3wfachOxzrGgK5C5iy46lzNiVyMj3k2/LFoI31NQY2
-uojhibXM5LPv7ReO//lXuWdU+ZLO+T/7Hozkj1ju3m7xIrdEolU4fnQXSM/DFI9P
-Y7DVGE9KhC0Hk8fnlYRgxmtuFtT9Lc1M+IiaHDVTiwYsXSeEneUtJLX9Qq7o0bxN
-x0s31z+0gwB9N+3qnRCwyARwvDqu3rxcuavOisLLctGgl9c6YCNTLPith441QVsU
-miy1d0A9v1MHoEAwgnuOG6Lq
-=8MRb
+iQJPBAEBCgA5FiEEM3J/U3fSlsMgr3BKs71hluHPv7QFAmsoMT8bFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwxAAoJELO9YZbhz7+0Ij8QAIuHjsMBfGOg/yOSB/R9
+9C1K+1AIYMqsFZjOLhWiZyiJMrvxycO1Eq0GyafoqDP7BtErbPLt5Md7Eb+w/anX
+ACiNHt7St6te2VESWpzcmKnLnjvVtDfBxp5nBRXGIS18VLKzzIsdY+YpkCkuuzFP
+KcZy3oHnJx7xdWCP2OGDBtcL6P5R30pxJHOfV8EDYFT0RELC8kF9Gr1Nl7KAdz/q
+B9YHwlLN+GulBPDFXmvbubc3BDgO0hQhQUmbJG/NC6GtDevBOUFoStJOqfO2N+ZE
+rVZmWyn4UzWVCplIjaKbT9Qhg85opqPAuy9cbwOnwoerIHHCNtP2VwoF+IRno3VN
+9VmggBGECQRylVGYI060+/DM427HlLrhWHFnmegEM3xED7ORrw+uMs9v8QmHtm38
+/o2Ggzhw8b/tb26racG4/kpPEDl2HAWzkrgBRScNJfkSadLesQbmiKLHjGkbVpyv
+2vQtFdYeaTtC1SX/85dr3yl+UkiKG1tnvJEYESHVDgfkBAQknYGVOAvLN1n/xwTt
+uBTAgPsbOn1KJTdgUCAvP4btcFErSEpT9cB/7nhQCR9wJ2jYRDKd/zjp0LyrUPBK
+X1pMmA0d2xCtiVkqlj3spmOVPbrjCxDUFoecoq0E93OWMX2iqxw6opjc89fYGjkh
+BMfBYWTAadsbqUmlJCq1aTbI
+=iner
 -----END PGP SIGNATURE-----

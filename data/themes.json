@@ -3,7 +3,7 @@
     "id": "brokenbotnet",
     "label": "BrokenBotnet",
     "scheme": "dark",
-    "color": "#181b20"
+    "color": "#111720"
   },
   {
     "id": "gruvbox-dark",
@@ -15,6 +15,24 @@
     "id": "daylight",
     "label": "Daylight",
     "scheme": "light",
-    "color": "#f5f7fb"
+    "color": "#f6f1e7"
+  },
+  {
+    "id": "sakura",
+    "label": "Sakura",
+    "scheme": "dark",
+    "color": "#1c111f"
+  },
+  {
+    "id": "nord",
+    "label": "Nord",
+    "scheme": "dark",
+    "color": "#242c3b"
+  },
+  {
+    "id": "amoled",
+    "label": "AMOLED",
+    "scheme": "dark",
+    "color": "#000000"
   }
 ]

@@ -14,9 +14,19 @@
     {{ end }}
   </span></summary>
   <div class="theme-switcher__choices" role="group" aria-label="Appearance">
+    <strong>Appearance</strong>
+    <div class="palette-options">
     {{ range hugo.Data.themes }}
     <label for="theme-{{ .id }}"><input id="theme-{{ .id }}" type="radio" name="color-theme" value="{{ .id }}"{{ if eq $default .id }} checked{{ end }}><span class="theme-swatch theme-swatch--{{ .id }}" aria-hidden="true"></span>{{ .label }}</label>
     {{ end }}
-    {{ if not $scriptFree }}<label class="theme-switcher__background" for="appearance-network"><input id="appearance-network" type="checkbox" name="background-relays" checked>Background relays</label>{{ end }}
+    </div>
+    {{ if not $scriptFree }}
+    <div class="display-options">
+      <label><input type="checkbox" name="system-theme">Follow system theme</label>
+      <label class="theme-switcher__background" for="appearance-network"><input id="appearance-network" type="checkbox" name="background-relays" checked>Background relays</label>
+      <label><input type="checkbox" name="reduce-motion">Reduce motion</label>
+      <label><input type="checkbox" name="narrow-reading">Narrow reading column</label>
+    </div>
+    {{ end }}
   </div>
 </details>

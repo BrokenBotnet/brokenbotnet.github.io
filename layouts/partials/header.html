@@ -4,6 +4,7 @@
 {{- $isWritingArchive := and (eq .Section "posts") (not .IsPage) -}}
 {{- $isWritingTaxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
 {{- $isWritingContext := or $isArticle $isWritingArchive $isWritingTaxonomy -}}
+{{- $is404 := eq .Kind "404" -}}
 {{- $homeURL := .Site.Home.RelPermalink -}}
 {{- $terminalStartPath := "~" -}}
 {{- $terminalEndPath := "~" -}}
@@ -42,7 +43,7 @@
     <li class="nomarker page__brand">
       <div class="page__logo-inner">
         <span class="terminal-prompt{{ if .IsHome }} terminal-prompt--home{{ end }}{{ if $isWhoami }} terminal-prompt--whoami{{ else }} terminal-prompt--sequence{{ end }}{{ if $isDonate }} terminal-prompt--node-sync{{ end }}"{{ if $isDonate }} data-node-sync data-node-network="bitcoin"{{ else if not $isWhoami }} data-terminal-sequence data-terminal-start-path="{{ $terminalStartPath }}" data-terminal-end-path="{{ $terminalEndPath }}" data-terminal-home-link="{{ $homeURL }}" data-terminal-cd-command="{{ $terminalCdCommand }}" data-terminal-final-command="{{ $terminalFinalCommand }}"{{ if .IsHome }} data-terminal-mobile-animate="true"{{ end }}{{ if $isArticle }} data-terminal-mobile-animate="true" data-terminal-skip-cd-on-phone="true"{{ end }}{{ if and $isWritingContext (not $isWritingArchive) }} data-terminal-path-link="{{ "posts/" | relURL }}"{{ end }}{{ if $isWritingArchive }} data-terminal-path-current="true"{{ end }}{{ end }}>
-          <span class="prompt__line"><span class="prompt__identity"><span class="prompt__bracket">[ </span><span class="prompt__user">r3bo0tbx1</span><span class="prompt__separator">@</span><span class="prompt__host">br🤖kenb🤖tnet</span><span class="prompt__path">:</span><span class="prompt__cwd"{{ if not $isWhoami }} data-terminal-path{{ end }}>{{ if .IsHome }}<span class="prompt__home-current" aria-current="page">~</span>{{ else }}<a class="prompt__home-link" href="{{ $homeURL }}" aria-label="Go to Home" title="Home">~</a>{{ end }}{{ if $isWritingArchive }}/<span class="prompt__cwd-current" aria-current="page">writing</span>{{ else if $isWritingContext }}/<a class="prompt__cwd-link" href="{{ "posts/" | relURL }}" aria-label="Open Writing archive">writing</a>{{ else if $isDonate }}/<span class="prompt__cwd-current" aria-current="page">donate</span>{{ else if ne $terminalEndPath "~" }}{{ strings.TrimPrefix "~" $terminalEndPath }}{{ end }}</span><span class="prompt__path">$</span><span class="prompt__bracket"> ]</span></span>{{ if $isWhoami }}<span class="prompt__input"><span class="prompt__command prompt__command--context prompt__command--typing">{{ $terminalFinalCommand }}</span><span class="prompt__cursor prompt__cursor--typing" aria-hidden="true">_</span></span>{{ else }}<span class="prompt__command prompt__command--context" data-terminal-command>{{ $terminalFinalCommand }}</span><span class="prompt__cursor" aria-hidden="true">_</span>{{ end }}</span>
+          <span class="prompt__line"><span class="prompt__identity"><span class="prompt__bracket">[ </span><span class="prompt__user">r3bo0tbx1</span><span class="prompt__separator">@</span><span class="prompt__host">br🤖kenb🤖tnet</span><span class="prompt__path">:</span><span class="prompt__cwd"{{ if not $isWhoami }} data-terminal-path{{ end }}>{{ if .IsHome }}<span class="prompt__home-current" aria-current="page">~</span>{{ else }}{{ if $is404 }}<a class="prompt__home-link" data-script-free="true" href="{{ partial "page-url.html" (dict "page" site.Home "nojs" true) }}" aria-label="Go to No-JS home" title="Home">~</a>{{ end }}<a class="prompt__home-link"{{ if $is404 }} data-script-free="false"{{ end }} href="{{ $homeURL }}" aria-label="Go to Home" title="Home">~</a>{{ end }}{{ if $isWritingArchive }}/<span class="prompt__cwd-current" aria-current="page">writing</span>{{ else if $isWritingContext }}/<a class="prompt__cwd-link" href="{{ "posts/" | relURL }}" aria-label="Open Writing archive">writing</a>{{ else if $isDonate }}/<span class="prompt__cwd-current" aria-current="page">donate</span>{{ else if ne $terminalEndPath "~" }}{{ strings.TrimPrefix "~" $terminalEndPath }}{{ end }}</span><span class="prompt__path">$</span><span class="prompt__bracket"> ]</span></span>{{ if $isWhoami }}<span class="prompt__input"><span class="prompt__command prompt__command--context prompt__command--typing">{{ $terminalFinalCommand }}</span><span class="prompt__cursor prompt__cursor--typing" aria-hidden="true">_</span></span>{{ else }}<span class="prompt__command prompt__command--context" data-terminal-command>{{ $terminalFinalCommand }}</span><span class="prompt__cursor" aria-hidden="true">_</span>{{ end }}</span>
           {{ if $isWhoami }}<span class="prompt__output prompt__output--current" aria-label="Current page: Whoami">r3bo0tbx1<span class="prompt__cursor prompt__cursor--output" aria-hidden="true">_</span></span>{{ end }}
         </span>
       </div>
@@ -58,9 +59,13 @@
       {{- if not $hideCurrentItem -}}
       {{- $external := strings.HasPrefix .URL "http" -}}
       <li class="main-nav__item">
+        {{ if and $is404 (not $external) .Page }}
+          <a class="nav-main-item" data-script-free="true" href="{{ partial "page-url.html" (dict "page" .Page "nojs" true) }}">{{ if eq .Identifier "donate" }}{{ partial "ui-icon.html" "donate" }}{{ end }}{{ .Name }}</a>
+        {{ end }}
         <a class="nav-main-item{{ if or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }} active{{ end }}"
+           {{ if and $is404 (not $external) .Page }}data-script-free="false"{{ end }}
            href="{{ if $external }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
-           {{ if $external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}{{ if $external }}<i class="nav__external-icon" data-lucide="external-link"></i>{{ end }}</a>
+           {{ if $external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ if eq .Identifier "donate" }}{{ partial "ui-icon.html" "donate" }}{{ end }}{{ .Name }}{{ if $external }}<i class="nav__external-icon" data-lucide="external-link"></i>{{ end }}</a>
       </li>
       {{- end -}}
     {{ end }}

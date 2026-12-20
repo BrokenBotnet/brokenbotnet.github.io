@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const phoneViewport = window.matchMedia(
     "(max-width: 47.99rem), (max-height: 31rem) and (pointer: coarse)"
   );
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = document.documentElement.dataset.reduceMotion === "on" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.querySelectorAll("[data-node-sync]").forEach((terminal) => {
     const command = terminal.querySelector("[data-terminal-command]");

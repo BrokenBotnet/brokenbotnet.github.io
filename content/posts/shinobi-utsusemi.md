@@ -111,9 +111,9 @@ Next time I’m checking the four digits on the clock before the forty in the fi
 
 Kaede kept its nickname and fingerprint. The first eight characters of that fingerprint now take you straight to its card. Four other symbols went up alongside the cicada.
 
-[Busouge](https://metrics.1aeo.com/relay/CA7E23C44E6D6F1D8A52A4E1F6CAA11F18108A02/) and [Houou](https://metrics.1aeo.com/relay/7E87EC2F20A371E32E6672A6D04B55471BC5D369/) make an interesting pair. [QNX](https://qnx.software/en) and [Redox](https://www.redox-os.org/) both use a microkernel. One comes from the world of real-time systems. The other is a Unix-like OS written in Rust.
+[Busouge](https://relays.brokenbotnet.com/#CA7E23C4) and [Houou](https://relays.brokenbotnet.com/#7E87EC2F) make an interesting pair. [QNX](https://qnx.software/en) and [Redox](https://www.redox-os.org/) both use a microkernel. One comes from the world of real-time systems. The other is a Unix-like OS written in Rust.
 
-The diamond on [Hasu](https://metrics.1aeo.com/relay/586AD06CB8BCE3625D6CC88772CDE4FE56477EE2/) is for [Apache NuttX](https://nuttx.apache.org/), a real-time OS for embedded devices. And the cat on [Washi](https://metrics.1aeo.com/relay/9F085BE2414BEAD86BF590800528A55A857F21C8/) is for [Sortix](https://sortix.org/). My favourite detail about Sortix is that the project’s website runs on Sortix itself.
+The diamond on [Hasu](https://relays.brokenbotnet.com/#586AD06C) is for [Apache NuttX](https://nuttx.apache.org/), a real-time OS for embedded devices. And the cat on [Washi](https://relays.brokenbotnet.com/#9F085BE2) is for [Sortix](https://sortix.org/). My favourite detail about Sortix is that the project’s website runs on Sortix itself.
 
 ## Starting Kaede without root
 
