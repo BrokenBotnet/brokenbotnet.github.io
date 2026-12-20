@@ -28,9 +28,6 @@
   visibility: visible;
 }
 
-.no-js .hero__actions .button-link .prompt__cursor {
-  animation: nojs-terminal-cursor-blink 1.05s steps(1, end) infinite !important;
-}
 
 .no-js .terminal-prompt--nojs-home .prompt__line {
   display: inline-flex;
@@ -246,46 +243,6 @@
   animation:
     nojs-node-sync-final-cursor 1ms linear 5.25s forwards,
     nojs-terminal-cursor-blink 1.05s steps(1, end) 5.25s infinite !important;
-}
-
-.no-js .hero__status-command {
-  animation: home-status-command-type 720ms steps(8, end) 320ms forwards !important;
-}
-
-.no-js .hero__status-cursor {
-  animation: home-status-cursor 1.42s steps(1, end) forwards !important;
-}
-
-.no-js .hero__status-result {
-  animation: home-status-result-reveal 320ms ease-out 1.28s forwards !important;
-}
-
-.no-js .hero--status-sequence .content__body > :not(.hero__terminal) {
-  animation: home-status-content-reveal 420ms ease-out 1.58s forwards !important;
-}
-
-.no-js .hero--status-sequence .content__body > :nth-child(3) {
-  animation-delay: 1.68s !important;
-}
-
-.no-js .hero--status-sequence .content__body > :nth-child(4) {
-  animation-delay: 1.78s !important;
-}
-
-.no-js .hero--status-sequence .content__body > :nth-child(5) {
-  animation-delay: 1.88s !important;
-}
-
-.no-js .home-section-reveal {
-  animation: home-section-reveal 460ms ease-out forwards !important;
-}
-
-.no-js .home-section-reveal--projects {
-  animation-delay: 2.02s !important;
-}
-
-.no-js .home-section-reveal--writing {
-  animation-delay: 2.18s !important;
 }
 
 @keyframes nojs-terminal-type {
@@ -798,28 +755,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .no-js .hero__actions .button-link .prompt__cursor {
-    opacity: 1;
-    animation: none !important;
-  }
-
-  .no-js .hero__status-command {
-    width: 8.35ch;
-    animation: none !important;
-  }
-
-  .no-js .hero__status-cursor {
-    display: none;
-    animation: none !important;
-  }
-
-  .no-js .hero__status-result,
-  .no-js .hero--status-sequence .content__body > :not(.hero__terminal),
-  .no-js .home-section-reveal {
-    opacity: 1;
-    transform: none;
-    animation: none !important;
-  }
 
   .no-js .prompt__input--nojs .prompt__command--context {
     clip-path: none;
@@ -902,6 +837,12 @@
 
 }
 
+@media (max-width: 35rem) {
+  .no-js .terminal-prompt--nojs-article .prompt__identity {
+    flex-basis: 100%;
+  }
+}
+
 @media (max-width: 47.99rem) {
   .no-js .terminal-prompt--nojs-article {
     width: 100%;
@@ -909,15 +850,6 @@
 
   .no-js .terminal-prompt--nojs-article .prompt__line {
     width: 100%;
-  }
-
-  .no-js .terminal-prompt--nojs-article .prompt__input {
-    flex: 0 0 100%;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    padding-left: 0.55em;
   }
 
   .no-js .prompt__node-sync-step,

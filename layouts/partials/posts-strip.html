@@ -1,0 +1,11 @@
+{{- $nojs := strings.HasPrefix .RelPermalink "/nojs/" -}}
+{{- $posts := where (where site.RegularPages.ByDate.Reverse "Section" "posts") "Params.unlisted" "ne" true -}}
+<section class="reading-links" aria-label="More writing">
+  <h3>Recent writing</h3>
+  <ul>
+    {{ range first 3 (complement (slice .) $posts) }}
+      <li><a href="{{ partial "page-url.html" (dict "page" . "nojs" $nojs) }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+  <a class="reading-links__feed" href="{{ "index.xml" | relURL }}">{{ partial "rss-icon.html" $nojs }}RSS feed ↗</a>
+</section>

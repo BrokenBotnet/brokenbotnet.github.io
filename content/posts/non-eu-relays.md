@@ -9,10 +9,10 @@ aliases:
   - "/2026/07/13/operating-tor-across-fifteen-countries/"
 description: "Operational lessons from building and maintaining a geographically and technically diverse Tor relay fleet."
 summary: "A larger relay fleet does not only multiply bandwidth. It multiplies providers, failure modes, upgrade paths, and the responsibility to keep every identity and configuration correct."
-image: "images/posts/non-eu-relays/non-eu-relays.jpg"
-image_alt: "Illustrated Tor relay network distributed across regions, platforms, and independent infrastructure"
-thumbnail: "images/posts/non-eu-relays/non-eu-relays.jpg"
-thumbnail_anchor: "Center"
+image: "images/posts/non-eu-relays/cover.jpg"
+image_alt: "A brass globe dotted with lights stands beside a compass overlooking a busy harbour"
+thumbnail: "images/posts/non-eu-relays/cover.jpg"
+thumbnail_fit: "cover-art"
 tags: ["tor", "relay", "operations", "infrastructure", "privacy"]
 toc: true
 draft: false
@@ -28,7 +28,7 @@ That footprint currently spans 15 locations outside the European Union: Japan, S
 
 Operating that surface changed how I think about Tor infrastructure.
 
-{{< post-figure src="images/posts/non-eu-relays/non-eu-relays.jpg" alt="Illustrated Tor relay network distributed across regions, platforms, and independent infrastructure" class="post-figure--wide" >}}
+{{< post-figure src="images/posts/non-eu-relays/cover.jpg" alt="A brass globe dotted with lights stands beside a compass overlooking a busy harbour" class="post-figure--wide" >}}
 A relay fleet becomes more resilient when geography, networks, platforms, and operational dependencies do not all share one failure domain.
 {{< /post-figure >}}
 

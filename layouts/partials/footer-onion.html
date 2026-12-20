@@ -2,7 +2,7 @@
 {{- $fallback := site.Params.onionFallbackURL -}}
 {{- $isNoJS := .nojs -}}
 {{- with $primary }}
-  <a class="footer-link footer-link--onion" href="{{ . }}/" target="_blank" rel="noopener noreferrer" aria-label="Open the primary Onion mirror in a new tab" title="Primary Onion mirror">
+  <a class="footer-link footer-link--onion" href="{{ . }}/" target="_blank" rel="noopener noreferrer" aria-label="Primary onion mirror in Tor Browser">
     {{- if $isNoJS -}}
       <img class="footer-link__onion-icon" src="{{ "icons/onion.png" | relURL }}" width="23" height="23" alt="" aria-hidden="true">
     {{- else -}}
@@ -12,7 +12,7 @@
   </a>
 {{- end }}
 {{- with $fallback }}
-  <a class="footer-link footer-link--onion" href="{{ . }}/" target="_blank" rel="noopener noreferrer" aria-label="Open the fallback Onion mirror in a new tab" title="Fallback Onion mirror">
+  <a class="footer-link footer-link--onion" href="{{ . }}/" target="_blank" rel="noopener noreferrer" aria-label="Fallback onion mirror in Tor Browser">
     {{- if $isNoJS -}}
       <img class="footer-link__onion-icon" src="{{ "icons/onion.png" | relURL }}" width="23" height="23" alt="" aria-hidden="true">
     {{- else -}}
@@ -21,7 +21,7 @@
     <span>Fallback</span>
   </a>
 {{- end }}
-<a class="footer-link footer-link--verify" href="{{ "onion-mirror.txt" | relURL }}" target="_blank" rel="noopener noreferrer" aria-label="Verify the signed Onion mirror statement in a new tab" title="Signed Onion mirror statement">
+<a class="footer-link footer-link--verify" href="{{ "onion-mirror.txt" | relURL }}" target="_blank" rel="noopener noreferrer" aria-label="Verify the signed list of onion mirrors">
   <span class="footer-link__icon footer-link__icon--verify" aria-hidden="true">✓</span>
   <span>Verify</span>
 </a>

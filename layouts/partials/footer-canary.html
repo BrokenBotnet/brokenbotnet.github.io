@@ -1,5 +1,5 @@
 {{- $isNoJS := .nojs -}}
-<a class="footer-link footer-link--canary" href="{{ "canary.txt" | relURL }}" target="_blank" rel="noopener noreferrer" aria-label="Read the signed warrant canary in a new tab" title="Signed warrant canary">
+<a class="footer-link footer-link--canary" href="{{ "canary.txt" | relURL }}" target="_blank" rel="noopener noreferrer" aria-label="Read the signed warrant canary">
   {{- if $isNoJS -}}
     <img class="footer-link__canary-icon" src="{{ "icons/canary.png" | relURL }}" width="23" height="23" alt="" aria-hidden="true">
   {{- else -}}

@@ -20,13 +20,15 @@ git submodule update --init --recursive
 hugo server --baseURL http://127.0.0.1:1313/ --environment production --disableFastRender --disableLiveReload
 ```
 
-Open `http://127.0.0.1:1313/`, or visit `/nojs/` for the version without JavaScript. Live reload is disabled so it won't inject scripts into No-JS pages; refresh manually after edits.
+Open `http://127.0.0.1:1313/`, or visit `/nojs/` for the version without JavaScript. With JavaScript disabled, the standard page switches to its No-JS counterpart after five seconds. Use the link in the notice to switch immediately. Live reload is off, so refresh manually after edits.
 
-## Themes
+## Reading and appearance
 
-Choose **BrokenBotnet**, **Gruvbox Dark**, or **Daylight** using the theme icon near the top of the page. To change the site's default, set `params.theme.palette` in `hugo.toml` to `brokenbotnet`, `gruvbox-dark`, or `daylight`.
+Use the palette in the header to choose **BrokenBotnet**, **Gruvbox Dark**, **Daylight**, **Sakura**, **Nord** or **AMOLED**. Set `params.theme.palette` in `hugo.toml` to an ID from [the theme registry](data/themes.json) to change the default. Follow system theme uses Daylight for light mode and the site default for dark mode.
 
-Theme choices are saved separately for each domain when browser storage is available. On No-JS pages, choices apply to the current page and require CSS `:has()` support. The relay background toggle is available on supported desktop pages.
+The homepage and archive share a Gallery/List switch. Press `/` to search titles, summaries and tags locally. On an article, Focus mode hides the sidebar and background. Press Escape to leave it. The palette also controls reading width, motion and the desktop relay background.
+
+Preferences stay on the current domain when browser storage is available. On No-JS pages the theme and layout switches use CSS `:has()` and apply to the current page. Browse by tag works without scripts.
 
 ## Validation
 

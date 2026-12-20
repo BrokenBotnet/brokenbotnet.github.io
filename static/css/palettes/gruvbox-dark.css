@@ -3,7 +3,7 @@
   :not(.js)[data-theme="gruvbox-dark"]:not(:has(input[name="color-theme"]:checked:not([value="gruvbox-dark"]))),
   :not(.js):has(#theme-gruvbox-dark:checked)
 ) {
-  --base00: #1d2021;
+  --base00: #201e1c;
   --base01: #282828;
   --base02: #3c3836;
   --base03: #a89984;
@@ -16,17 +16,17 @@
   --base0A: #fabd2f;
   --base0B: #b8bb26;
   --base0C: #8ec07c;
-  --base0D: #a3c2b5;
+  --base0D: #f2c477;
   --base0E: #d3869b;
   --base0F: #d65d0e;
   --hover: #fabd2f;
-  --theme-canvas: #1d2021;
-  --theme-background-mid: #222425;
-  --theme-deep: #1d2021;
+  --theme-canvas: #201e1c;
+  --theme-background-mid: #242220;
+  --theme-deep: #201e1c;
   --theme-panel: #282828;
-  --theme-code: #1d2021;
+  --theme-code: #201e1c;
   --theme-toolbar: #32302f;
-  --theme-border: #504945;
+  --theme-border: #49443f;
   --theme-border-strong: #7c6f64;
   --theme-muted: #a89984;
   --theme-secondary: #bdae93;

@@ -1,9 +1,9 @@
 :root {
-  --base00: #12151a;
-  --base01: #181c22;
+  --base00: #111720;
+  --base01: #19222e;
   --base02: #242a33;
-  --base03: #687383;
-  --base04: #a4adba;
+  --base03: #97a7bc;
+  --base04: #bbc5d4;
   --base05: #d8dee9;
   --base06: #e5e9f0;
   --base07: #ffffff;
@@ -12,7 +12,16 @@
   --base0A: #f2d56b;
   --base0B: #62d6b5;
   --base0C: #72e1e1;
-  --base0D: #7aa2f7;
+  --base0D: #8ebcff;
   --base0E: #c099ff;
   --base0F: #d08770;
+  --theme-canvas: #0c121c;
+  --theme-background-mid: #111c2a;
+  --theme-panel: #19222e;
+  --theme-small-muted: #afbed1;
+  --theme-focus: #72e1e1;
+  --theme-border: #334151;
+  --theme-border-strong: #536982;
+  --theme-ambient-strength: .55;
+  --theme-network-opacity: .65;
 }

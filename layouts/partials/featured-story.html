@@ -1,0 +1,14 @@
+{{- $article := .page -}}
+<a class="lead-story" href="{{ partial "page-url.html" . }}">
+  {{ with resources.Get $article.Params.image }}
+    {{ $small := .Resize "640x webp q82" }}
+    {{ $large := .Resize "1440x webp q84" }}
+    <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1440w" sizes="(max-width: 48rem) 94vw, (max-width: 80rem) 55vw, 688px" width="{{ .Width }}" height="{{ .Height }}" alt="">
+  {{ end }}
+  <div>
+    <span class="story-kicker">Pinned <span>· {{ $article.ReadingTime }} min read</span></span>
+    <h2>{{ $article.Title }}</h2>
+    <p>{{ $article.Summary | plainify }}</p>
+    <span class="story-read">Read the story →</span>
+  </div>
+</a>

@@ -9,10 +9,10 @@ aliases:
   - "/2026/07/13/myfamily-to-happy-families/"
 description: "How Tor's key-based Happy Families design replaces fragile fingerprint lists and how to migrate without losing family integrity."
 summary: "MyFamily made every relay repeat the same growing fingerprint list. Happy Families replaces that bookkeeping with a shared cryptographic family identity."
-image: "images/posts/happy-families/happy-families.jpg"
-image_alt: "Fingerprint lists replaced by a shared cryptographic family key connecting several Tor relays"
-thumbnail: "images/posts/happy-families/happy-families.jpg"
-thumbnail_anchor: "Right"
+image: "images/posts/happy-families/cover.jpg"
+image_alt: "Three wind-up computers gather around a brass key with a purple onion for a handle"
+thumbnail: "images/posts/happy-families/cover.jpg"
+thumbnail_fit: "cover-art"
 tags: ["tor", "relay", "happy-families", "operations", "cryptography"]
 toc: true
 draft: false
@@ -26,7 +26,7 @@ Tor clients must avoid selecting relays controlled by the same operator for mult
 
 For years, operators expressed that relationship with `MyFamily`. Every relay listed the fingerprints of the other relays it belonged with. It worked, but the operational cost grew with the fleet.
 
-{{< post-figure src="images/posts/happy-families/happy-families.jpg" alt="Fingerprint lists replaced by a shared cryptographic family key connecting several Tor relays" class="post-figure--wide" >}}
+{{< post-figure src="images/posts/happy-families/cover.jpg" alt="Three wind-up computers gather around a brass key with a purple onion for a handle" class="post-figure--wide" >}}
 Happy Families replaces repeated fingerprint bookkeeping with a shared, cryptographically verifiable family identity.
 {{< /post-figure >}}
 

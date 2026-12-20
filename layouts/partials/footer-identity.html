@@ -1,0 +1,3 @@
+{{- $nojs := or (strings.HasPrefix .RelPermalink "/nojs/") (eq .Kind "404") -}}
+<a class="footer-link" aria-label="Donate to support my projects" href="{{ if $nojs }}/nojs{{ end }}/donate/">{{ partial "ui-icon.html" "donate" }}Donate</a>
+<a class="footer-link" href="{{ "0xB3BD6196E1CFBFB4.asc" | relURL }}" aria-label="Download my OpenPGP key · 3372 7F53 77D2 96C3 20AF 704A B3BD 6196 E1CF BFB4">{{ partial "ui-icon.html" "pgp" }}PGP</a>

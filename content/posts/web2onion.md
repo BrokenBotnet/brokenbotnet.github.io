@@ -6,10 +6,10 @@ lastmod: 2026-08-10
 slug: "web2onion"
 description: "Why I built Web2Onion-dev/beta, what it does for my static onion mirrors, what I am testing next, and why the source remains private for now."
 summary: "Serving a static site through Tor is the easy part. Keeping its onion mirror synchronized, verifiable, recoverable, and under operator control is the problem Web2Onion-dev/beta is meant to solve."
-image: "images/posts/web2onion/web2onion.jpg"
-image_alt: "Web2Onion deployment pipeline from static source through validation and operator control to an onion mirror with rollback releases"
-thumbnail: "images/posts/web2onion/web2onion.jpg"
-thumbnail_anchor: "Center"
+image: "images/posts/web2onion/cover.jpg"
+image_alt: "A miniature pagoda in the sunlight appears under a crescent moon in a brass mirror"
+thumbnail: "images/posts/web2onion/cover.jpg"
+thumbnail_fit: "cover-art"
 tags: ["tor", "onion-service", "operations", "automation", "self-hosting", "privacy"]
 toc: true
 draft: false
@@ -23,7 +23,7 @@ Those were the problems that turned into `Web2Onion-dev/beta`.
 
 It is the private tooling I currently use around my own static onion mirrors. The goal is not simply to copy a website behind an `.onion` address. I want the onion build to come from known source state, make only the transformations I intended, become active as a complete release, and leave enough evidence to understand what happened if something goes wrong.
 
-{{< post-figure src="images/posts/web2onion/web2onion.jpg" alt="Web2Onion deployment pipeline from static source through validation and operator control to an onion mirror with rollback releases" class="post-figure--wide" >}}
+{{< post-figure src="images/posts/web2onion/cover.jpg" alt="A miniature pagoda in the sunlight appears under a crescent moon in a brass mirror" class="post-figure--wide" >}}
 Web2Onion-dev/beta treats the onion mirror as its own controlled deployment: source, build, validation, activation, and recovery are separate steps instead of one large copy operation.
 {{< /post-figure >}}
 

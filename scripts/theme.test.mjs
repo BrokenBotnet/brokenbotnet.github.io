@@ -32,8 +32,8 @@ function fixture({ stored = {}, blocked = false, defaultTheme = "brokenbotnet", 
   };
   const document = {
     documentElement: root,
-    querySelectorAll: (selector) => selector.includes("site-theme") ? metas : [picker],
-    querySelector: (selector) => selector.includes("theme-color") ? color : scheme,
+    querySelectorAll: (selector) => selector.includes("site-theme") ? metas : [],
+    querySelector: (selector) => selector.includes("theme-color") ? color : selector.includes("switcher") ? picker : scheme,
     addEventListener: register,
     dispatchEvent: (event) => fire(event.type, event)
   };
@@ -41,11 +41,12 @@ function fixture({ stored = {}, blocked = false, defaultTheme = "brokenbotnet", 
     getItem(key) { if (blocked) throw Error("blocked"); return storage.get(key) ?? null; },
     setItem(key, value) { if (blocked) throw Error("blocked"); storage.set(key, value); }
   };
-  const window = { localStorage, addEventListener: register };
+  const light = { matches: false, addEventListener: (name, fn) => register("light:" + name, fn) };
+  const window = { localStorage, addEventListener: register, matchMedia: () => light };
   const context = vm.createContext({ document, window, localStorage, HTMLInputElement: Input,
     CustomEvent: class { constructor(type) { this.type = type; } } });
   const run = (name) => vm.runInContext(source(name), context);
-  return { root, color, scheme, inputs, background, summary, picker, label, storage, fire, run };
+  return { light, root, color, scheme, inputs, background, summary, picker, label, storage, fire, run };
 }
 
 test("theme-only pickers do not require a background control", () => {
@@ -61,7 +62,7 @@ test("stored Daylight and disabled relays are applied before the page renders", 
   f.run("boot"); f.run("theme");
   assert.equal(f.root.dataset.theme, "daylight");
   assert.equal(f.scheme.content, "light");
-  assert.equal(f.color.content, "#f5f7fb");
+  assert.equal(f.color.content, "#f6f1e7");
   assert.equal(f.root.dataset.background, "off");
   assert.equal(f.background.checked, false);
   assert.equal(f.summary["aria-label"], "Change color theme. Current theme: Daylight");
@@ -140,7 +141,7 @@ test("theme text, metadata and raised-surface links retain readable contrast", (
       .map((c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
     return channels.reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
   };
-  for (const id of ["gruvbox-dark", "daylight"]) {
+  for (const { id } of registry) {
     const css = readFileSync(new URL(`../static/css/palettes/${id}.css`, import.meta.url), "utf8");
     const value = (name) => css.match(new RegExp(`--${name}:\\s*#([0-9a-f]{6})`))[1];
     const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -263,4 +264,22 @@ test("all themes preserve relay counts, positions, sizes and fading on load and 
     baseline.select("brokenbotnet");
     assert.deepEqual(baseline.snapshot(), expected, "switching back must preserve layout");
   }
+});
+
+test("system preference follows light changes until an explicit theme is chosen", () => {
+  const f = fixture({stored: {"brokenbotnet:color-theme":"system","brokenbotnet:layout":"list","brokenbotnet:narrow":"on","brokenbotnet:reduceMotion":"on"}});
+  f.light.matches = true;
+  f.run("boot");
+  assert.equal(f.root.dataset.theme, "daylight");
+  f.run("theme");
+  assert.equal(f.root.dataset.layout, "list");
+  assert.equal(f.root.dataset.narrow, "on");
+  assert.equal(f.root.dataset.reduceMotion, "on");
+  f.light.matches = false;
+  f.fire("light:change");
+  assert.equal(f.root.dataset.theme, "brokenbotnet");
+  f.fire("picker:change", {target: f.inputs.find(i => i.value === "sakura")});
+  f.light.matches = true;
+  f.fire("light:change");
+  assert.equal(f.root.dataset.theme, "sakura");
 });

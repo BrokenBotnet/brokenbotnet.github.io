@@ -18,6 +18,7 @@
       </p>
       {{ end }}
     </header>
+    {{ if and (eq .Section "posts") (not $isNoJS) }}<button type="button" data-focus-mode class="focus-button" aria-pressed="false">{{ partial "ui-icon.html" "focus" }}Focus mode</button>{{ end }}
     <div class="content__body e-content">{{ .Content }}</div>
     {{ with .GetTerms "tags" }}
     <footer class="post__tags" aria-label="Tags">
@@ -63,10 +64,17 @@
 
 {{ define "aside" }}
   {{ $isNoJS := strings.HasPrefix .RelPermalink "/nojs/" }}
-  {{ with .Description }}
+  {{ if ne .Section "posts" }}
+    {{ with .Fragments.Headings }}
+    <section class="reading-links" aria-label="Page sections">
+      <h3>On this page</h3>
+      {{ $.TableOfContents }}
+    </section>
+    {{ end }}
+  {{ else if .Description }}
   <details class="aside__summary"{{ if not $isNoJS }} data-aside-summary{{ end }}>
     <summary>
-      <span class="aside__summary-text">{{ . }}</span>
+      <span class="aside__summary-text">{{ .Description }}</span>
       <span class="aside__summary-action" aria-hidden="true">
         <span class="aside__summary-action--more">Read More</span>
         <span class="aside__summary-action--less">Show Less</span>
@@ -74,8 +82,8 @@
     </summary>
   </details>
   {{ end }}
-  {{ if and .Params.toc .TableOfContents }}
-  <div class="toc{{ if $isNoJS }} toc--nojs{{ else }} toc--enhanced{{ end }}"{{ if not $isNoJS }} data-toc{{ end }}>
+  {{ if and (eq .Section "posts") .Params.toc .TableOfContents }}
+  <div id="contents" class="toc{{ if $isNoJS }} toc--nojs{{ else }} toc--enhanced{{ end }}"{{ if not $isNoJS }} data-toc{{ end }}>
     <div class="toc__header">
       <p class="toc__title">On This Page</p>
       {{ if not $isNoJS }}

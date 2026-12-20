@@ -8,13 +8,15 @@
     {{ if $isArticle }}<div class="reading-progress" data-reading-progress hidden aria-hidden="true"><span class="reading-progress__fill"></span></div>{{ end }}
     {{ if ne .Kind "404" }}{{ partial "relay-background.html" . }}<canvas class="relay-network" data-relay-network aria-hidden="true"></canvas>{{ end }}
     <a class="skip-link" href="#main-content">Skip to content</a>
-    {{- $nojsOutput := .OutputFormats.Get "NOJS" -}}
+    {{ with .OutputFormats.Get "NOJS" }}
     <noscript>
       <aside class="nojs-notice" aria-label="JavaScript-free version">
-        JavaScript is disabled, {{ with $nojsOutput }}Open the <a class="nojs-notice__link" href="{{ .RelPermalink }}"><span class="nojs-mark" aria-hidden="true"><span>JS</span><span class="nojs-mark__cross">×</span></span><span class="nojs-notice__label">No-JavaScript version</span></a>{{ else }}the core page remains readable and navigable{{ end }}
+        JavaScript is disabled. Redirecting in 5 seconds. Open the <a class="nojs-notice__link" href="{{ .RelPermalink }}"><span class="nojs-mark" aria-hidden="true"><span>JS</span><span class="nojs-mark__cross">×</span></span><span class="nojs-notice__label">No-JavaScript version</span></a> now.
       </aside>
     </noscript>
-    <div class="page{{ if eq .Kind "404" }} page--404{{ end }}">
+    {{ end }}
+    {{ if ne .Kind "404" }}{{ partial "dock.html" . }}{{ end }}
+    <div class="page{{ if or .IsHome .IsBranch }} page--browse{{ end }}{{ if $isArticle }} page--article{{ end }}{{ if eq .Kind "404" }} page--404{{ end }}">
       <header class="page__header">
         {{ partial "header.html" . }}
       </header>
@@ -24,7 +26,7 @@
       </main>
 
       {{ if ne .Kind "404" }}
-        <aside class="page__aside" aria-label="About and page navigation">
+        <aside id="sidebar" class="page__aside" aria-label="About and page navigation">
           <div class="aside__panel{{ if $isArticle }} aside__panel--article{{ end }}">
             <div class="aside__about">
               {{ partial "about.html" . }}

@@ -1,0 +1,9 @@
+{{- $paths := dict
+  "pgp" "M14 13a6 6 0 1 0-3-3l-9 9v3h4v-3h3v-3h2z M17 7l.6-.6"
+  "donate" "M12 21 3.5 12.4C-1 7.5 5.4.3 10.5 5.5L12 7l1.5-1.5C18.6.3 25 7.5 20.5 12.4Z"
+  "gallery" "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"
+  "list" "M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"
+  "focus" "M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z"
+  "snowflake" "M12 1v22M2.5 6.5l19 11m-19 0 19-11M9 3l3 3 3-3m-6 18 3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"
+-}}
+<svg class="ui-icon ui-icon--{{ . }}" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ index $paths . }}"></path></svg>

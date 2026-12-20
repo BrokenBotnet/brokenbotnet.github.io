@@ -1,5 +1,9 @@
 (() => {
   const icons = {
+    house: [["path", { d: "M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z" }]],
+    "book-open": [["path", { d: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14" }]],
+    list: [["path", { d: "M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13" }]],
+    focus: [["path", { d: "M3 8V4q0-1 1-1h4m8 0h4q1 0 1 1v4m0 8v4q0 1-1 1h-4m-8 0H4q-1 0-1-1v-4" }], ["circle", {cx:"12",cy:"12",r:"3"}]],
     "arrow-right": [["path", { d: "M5 12h14" }], ["path", { d: "m12 5 7 7-7 7" }]],
     "arrow-up": [["path", { d: "m5 12 7-7 7 7" }], ["path", { d: "M12 19V5" }]],
     "arrow-up-right": [["path", { d: "M7 7h10v10" }], ["path", { d: "M7 17 17 7" }]],

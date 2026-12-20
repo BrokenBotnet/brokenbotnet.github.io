@@ -1,0 +1,160 @@
+{{- $id := cond . "network" "container" -}}
+<svg class="project-art" aria-hidden="true" focusable="false" viewBox="0 0 540 184" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="{{ $id }}-halo">
+      <stop offset="0" stop-color="currentColor" stop-opacity=".22"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="{{ $id }}-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M10 9v2M9 10h2" stroke="currentColor" opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="540" height="184" fill="url(#{{ $id }}-grid)"/>
+  <ellipse cx="270" cy="92" rx="270" ry="110" fill="url(#{{ $id }}-halo)"/>
+  {{ if . }}
+  <defs>
+    <linearGradient id="network-sweep">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".7" stop-color="currentColor" stop-opacity=".95"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="network-land" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="184">
+      <path stroke="white" stroke-width="2.5" stroke-dasharray=".01 3.99" d="
+        M156 10h5M164 10h25M192 10h61M384 10h1
+        M128 14h1M136 14h1M168 14h5M188 14h57M288 14h1M396 14h1
+        M124 18h5M204 18h41M336 18h1M376 18h25
+        M80 22h1M84 22h1M132 22h13M156 22h1M164 22h21M208 22h29M300 22h5M336 22h1M352 22h5M360 22h65M428 22h25M456 22h5
+        M56 26h1M76 26h61M140 26h13M156 26h9M168 26h5M184 26h9M208 26h21M288 26h29M324 26h1M328 26h29M360 26h125
+        M80 30h81M168 30h5M184 30h5M208 30h13M244 30h5M284 30h9M300 30h13M316 30h165
+        M72 34h17M92 34h1M96 34h61M180 34h5M216 34h1M280 34h9M296 34h161M468 34h9
+        M112 38h45M180 38h13M264 38h1M288 38h1M300 38h137M460 38h5
+        M116 42h53M176 42h25M260 42h1M268 42h1M292 42h141M460 42h1
+        M120 46h77M268 46h1M272 46h165
+        M124 50h61M188 50h5M204 50h1M268 50h169
+        M124 54h61M192 54h1M272 54h9M284 54h1M292 54h13M320 54h5M332 54h101M440 54h1M444 54h1
+        M124 58h57M260 58h9M280 58h1M288 58h1M296 58h1M308 58h21M336 58h77M420 58h5
+        M124 62h53M260 62h9M288 62h1M296 62h1M304 62h25M336 62h77M416 62h1M424 62h1
+        M128 66h49M264 66h17M316 66h97M428 66h1
+        M132 70h1M136 70h37M260 70h29M296 70h117
+        M140 74h13M172 74h1M256 74h53M316 74h13M336 74h77
+        M144 78h9M252 78h61M316 78h17M336 78h1M352 78h57M416 78h1
+        M144 82h9M164 82h1M252 82h61M320 82h21M360 82h13M384 82h13
+        M152 86h13M252 86h65M324 86h13M360 86h9M384 86h13M416 86h1
+        M160 90h9M252 90h65M324 90h5M360 90h5M388 90h13M416 90h1
+        M168 94h1M180 94h5M188 94h1M256 94h65M328 94h1M364 94h1M396 94h1M420 94h1
+        M180 98h17M256 98h73M368 98h1M420 98h1
+        M180 102h25M284 102h41M388 102h1M392 102h1M408 102h1
+        M176 106h33M284 106h37M392 106h1M404 106h5M416 106h1M424 106h1
+        M176 110h41M284 110h33M392 110h5M404 110h5M416 110h1M436 110h1
+        M176 114h49M288 114h29M396 114h1M436 114h9M456 114h1
+        M176 118h49M288 118h29M420 118h1M448 118h1
+        M180 122h45M288 122h29M428 122h5
+        M184 126h37M288 126h29M328 126h1M420 126h13M440 126h5
+        M188 130h33M288 130h25M324 130h5M416 130h29
+        M188 134h29M288 134h25M324 134h1M408 134h41
+        M188 138h21M288 138h21M408 138h45
+        M188 142h21M292 142h13M408 142h45
+        M188 146h17M292 146h13M412 146h9M432 146h21
+        M184 150h17M440 150h9
+        M184 154h9M480 154h1
+        M184 158h9M476 158h1
+        M184 162h5M472 162h1
+        M180 166h9
+        M184 170h1"/>
+    </mask>
+    <linearGradient id="network-highlight">
+      <stop offset="0" stop-color="var(--base0A)" stop-opacity="0"/>
+      <stop offset=".7" stop-color="var(--base0A)"/>
+      <stop offset="1" stop-color="var(--base0A)" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="network-pins" x="0" y="0" width="540" height="184" maskUnits="userSpaceOnUse">
+      <use href="#public-relay-cities"/>
+    </mask>
+    <g id="network-city">
+      <circle r="9" fill="url(#network-halo)"/>
+      <circle r="4.8" stroke="var(--base0A)" stroke-width=".75" opacity=".6"/>
+      <circle r="2.65" fill="var(--base0A)" stroke="var(--off-bg)" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <path stroke="currentColor" opacity=".25" stroke-dasharray="1 4" d="M33 107H507M270 2V182"/>
+  <g mask="url(#network-land)">
+    <rect width="540" height="184" fill="currentColor" opacity=".68"/>
+    <rect class="project-art__scan" x="-120" width="120" height="184" fill="url(#network-sweep)"/>
+  </g>
+  <g class="project-art__connections" stroke="var(--base0A)" stroke-width="1.8" stroke-dasharray=".1 5.9" opacity="0">
+    <path d="M128.11 66.14Q151 33 181.72 52.40Q241 3 304.78 57.79"/>
+    <path d="M151.04 83.68Q195 77 214.04 135.26Q251 109 303.65 138.44"/>
+    <path d="M304.78 57.79Q370 22 407 80.22Q449 91 451.45 147.64"/>
+  </g>
+  <g id="public-relay-cities">
+    <use href="#network-city" x="437.63" y="64.18"><title>Tokyo</title></use>
+    <use href="#network-city" x="432.60" y="65.37"><title>Osaka</title></use>
+    <use href="#network-city" x="422.38" y="61.92"><title>Seoul</title></use>
+    <use href="#network-city" x="394.58" y="105.38"><title>Singapore</title></use>
+    <use href="#network-city" x="392.03" y="103.23"><title>Kuala Lumpur</title></use>
+    <use href="#network-city" x="398.22" y="114.45"><title>Jakarta</title></use>
+    <use href="#network-city" x="397.02" y="81.76"><title>Hanoi</title></use>
+    <use href="#network-city" x="407.00" y="80.22"><title>Hong Kong</title></use>
+    <use href="#network-city" x="451.45" y="147.64"><title>Sydney</title></use>
+    <use href="#network-city" x="306.41" y="35.08"><title>St.-Petersburg</title></use>
+    <use href="#network-city" x="304.78" y="57.79"><title>Istanbul</title></use>
+    <use href="#network-city" x="303.65" y="138.44"><title>Johannesburg</title></use>
+    <use href="#network-city" x="181.72" y="52.40"><title>Montréal</title></use>
+    <use href="#network-city" x="128.11" y="66.14"><title>Los Angeles</title></use>
+    <use href="#network-city" x="151.04" y="83.68"><title>Mexico City</title></use>
+    <use href="#network-city" x="214.04" y="135.26"><title>São Paulo</title></use>
+    <use href="#network-city" x="185.20" y="147.14"><title>Santiago</title></use>
+  </g>
+  <g mask="url(#network-pins)">
+    <rect class="project-art__scan" x="-120" width="120" height="184" fill="url(#network-highlight)"/>
+  </g>
+  <path d="M16 92h18m-9-9v18M506 92h18m-9-9v18" stroke="currentColor" opacity=".45"/>
+  {{ else }}
+  <defs>
+    <g id="release-chip" stroke="currentColor">
+      <path d="M-26-37v-8m10 8v-8m10 8v-8m12 8v-8m10 8v-8m10 8v-8M-26 37v8m10-8v8m10-8v8m12-8v8m10-8v8m10-8v8M-42-20h-8m8 10h-8m8 10h-8m8 10h-8m8 10h-8M42-20h8m-8 10h8m-8 10h8m-8 10h8m-8 10h8" stroke-width="2.6" opacity=".55"/>
+      <rect x="-42" y="-37" width="84" height="74" rx="9" fill="var(--off-bg)" stroke-width="1.5"/>
+      <rect x="-36" y="-31" width="72" height="62" rx="5" fill="currentColor" fill-opacity=".12" stroke-opacity=".45"/>
+      <path d="M-26-20h30m6 0h14M-24 20H8" opacity=".45"/>
+      <circle cx="24" cy="20" r="2" fill="currentColor"/>
+    </g>
+    <g id="release-layer" stroke="currentColor" stroke-width="1.5" fill="var(--off-bg)">
+      <path d="M189 107l81-36 81 36v12l-81 36-81-36z"/>
+      <path d="M189 107l81 36 81-36-81-36z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M270 143v12m12-11 54-24" stroke-opacity=".55"/>
+      <path d="M202 119l2 1m6 2.5 2 1m6 2.5 2 1" stroke="var(--base0A)" stroke-width="3"/>
+    </g>
+  </defs>
+  {{ $link := "M225 81H190Q185 81 180 86L173 93Q170 96 165 96H135" }}
+  {{ range $i, $arch := slice "AMD64" "ARM64" }}
+  <g class="project-art__target project-art__target--{{ $i }}">
+    <g {{ if $i }}transform="translate(540) scale(-1 1)"{{ end }}>
+      <g stroke="currentColor" opacity=".45">
+        <path d="M215 68h-25l-22-22h-39l-10 10M216 116h-26l-22 22h-39l-10-10M40 75l-16-16H6m34 50-16 16H6"/>
+        <circle cx="6" cy="59" r="3"/><circle cx="6" cy="125" r="3"/>
+      </g>
+      <path stroke="currentColor" stroke-opacity=".55" d="{{ $link }}"/>
+      <path class="project-art__pulse" d="{{ $link }}" stroke-width="2.5" pathLength="100"/>
+    </g>
+    <g transform="translate({{ if $i }}450{{ else }}90{{ end }} 92)">
+      <use href="#release-chip"/>
+      <rect class="project-art__die" x="-36" y="-31" width="72" height="62" rx="5"/>
+      <text y="6" text-anchor="middle" fill="var(--fg)">{{ $arch }}</text>
+    </g>
+  </g>
+  {{ end }}
+  <use href="#release-layer" y="9"/>
+  <use href="#release-layer" y="-9"/>
+  <g stroke="currentColor" stroke-width="1.6">
+    <path d="M207 91V38l63-26 63 26v53l-63 27z" fill="var(--off-bg)"/>
+    <path d="M207 38l63-26 63 26-63 26z" fill="currentColor" fill-opacity=".32"/>
+    <path d="M270 118V64l63-26v53z" fill="currentColor" fill-opacity=".14"/>
+    <path d="M217 52v31m106-31v31" stroke-dasharray="2 5"/>
+  </g>
+  <g transform="translate(270 79)" stroke="var(--off-bg)" stroke-width="2">
+    <path d="M0-30Q-19-32-20-46Q-6-45 0-30Q1-49 20-51Q19-36 0-30" fill="var(--base0B)"/>
+    <path d="M0-31C-4-16-25-11-25 5A25 23 0 0 0 25 5C25-11 4-16 0-31Z" fill="var(--base0E)"/>
+    <path d="M0-29C-3-13-14-6-14 6Q-14 21 0 28Q14 21 14 6C14-6 3-13 0-29V28"/>
+  </g>
+  {{ end }}
+</svg>

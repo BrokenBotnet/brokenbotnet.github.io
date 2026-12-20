@@ -8,12 +8,15 @@
   </header>
 
   {{ if and $isNoJS (eq .Section "posts") }}
+  <details class="tag-browser">
+  <summary>Browse by tag</summary>
   <nav class="nojs-tag-nav" aria-label="Browse writing by tag">
     <a href="{{ partial "page-url.html" (dict "page" . "nojs" true) }}" aria-current="page">All Writing</a>
     {{ range .Site.Taxonomies.tags.Alphabetical }}
       <a href="{{ partial "page-url.html" (dict "page" .Page "nojs" true) }}">{{ partial "tag-label.html" .Page.Title }}</a>
     {{ end }}
   </nav>
+  </details>
   {{ else if and (eq .Section "posts") (gt (len $pages) 2) }}
   <form class="archive-filter" data-archive-filter role="search">
     <label class="archive-filter__search">
@@ -33,9 +36,10 @@
   </form>
   {{ end }}
 
+  {{ if gt (len $pages) 1 }}{{ partial "view-options.html" . }}{{ end }}
   <ol class="post-list post-list--archive" data-post-list>
     {{ range $pages }}
-      <li data-post-item data-search="{{ printf "%s %s %s" .Title .Description (delimit (.Params.tags | default (slice)) " ") | lower }}" data-tags="{{ delimit (.Params.tags | default (slice)) "," | lower }}">
+      <li data-post-item data-search="{{ printf "%s %s %s" .Title (printf "%s %s" .Description (.Summary | plainify)) (delimit (.Params.tags | default (slice)) " ") | lower }}" data-tags="{{ delimit (.Params.tags | default (slice)) "," | lower }}">
         {{ partial "post-list-card.html" (dict "page" . "showTags" true "nojs" $isNoJS) }}
       </li>
     {{ end }}
@@ -43,5 +47,5 @@
 {{ end }}
 
 {{ define "aside" }}
-  {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  {{ partial "posts-strip.html" . }}
 {{ end }}

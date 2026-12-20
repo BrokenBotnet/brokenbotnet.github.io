@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const phoneViewport = window.matchMedia(
     "(max-width: 47.99rem), (max-height: 31rem) and (pointer: coarse)"
   );
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReducedMotion = document.documentElement.dataset.reduceMotion === "on" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.querySelectorAll("[data-terminal-sequence]").forEach((terminal) => {
     const path = terminal.querySelector("[data-terminal-path]");
@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", updateBackToTop);
     backToTop.addEventListener("click", () => {
       const reduceScrollMotion =
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches || phoneViewport.matches;
+        document.documentElement.dataset.reduceMotion === "on" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || phoneViewport.matches;
       window.scrollTo({ top: 0, behavior: reduceScrollMotion ? "auto" : "smooth" });
     });
 
@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const updateReadingProgress = () => {
       const scrollable = Math.max(
         0,
-        document.documentElement.scrollHeight - window.innerHeight
+        (document.querySelector(".e-content")?.getBoundingClientRect().bottom + window.scrollY || document.documentElement.scrollHeight) - window.innerHeight
       );
       const progress = scrollable > 0
         ? Math.min(1, Math.max(0, window.scrollY / scrollable))
