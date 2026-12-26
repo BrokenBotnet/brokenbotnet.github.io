@@ -1,9 +1,9 @@
 {
-  "verified_at": "2026-12-25T21:31:59.312Z",
+  "verified_at": "2026-12-26T06:33:51.090Z",
   "tor_guard_relay": {
     "release": "v2.2.1",
-    "docker_pulls": 41504,
-    "docker_pulls_formatted": "41,504"
+    "docker_pulls": 41571,
+    "docker_pulls_formatted": "41,571"
   },
   "shinobi_relays": {
     "nodes": 25,
