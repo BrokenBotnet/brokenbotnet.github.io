@@ -73,15 +73,19 @@
   <script src="{{ $bootScript.RelPermalink }}" integrity="{{ $bootScript.Data.Integrity }}"></script>
 {{- end -}}
 
+{{- $risottoCSS := "themes/risotto/assets/css/" -}}
+{{- if not (os.FileExists (print $risottoCSS "layout.css")) -}}
+  {{- $risottoCSS = "themes/risotto/static/css/" -}}
+{{- end -}}
 {{- $styleFiles := slice
   "static/css/palettes/brokenbotnet.css"
-  "themes/risotto/static/css/colours.css"
-  "themes/risotto/static/css/typography.css"
-  "themes/risotto/static/css/layout.css"
-  "themes/risotto/static/css/header.css"
-  "themes/risotto/static/css/logo.css"
-  "themes/risotto/static/css/about.css"
-  "themes/risotto/static/css/footer.css"
+  (print $risottoCSS "colours.css")
+  (print $risottoCSS "typography.css")
+  (print $risottoCSS "layout.css")
+  (print $risottoCSS "header.css")
+  (print $risottoCSS "logo.css")
+  (print $risottoCSS "about.css")
+  (print $risottoCSS "footer.css")
   "static/css/custom.css"
   "static/css/palettes/gruvbox-dark.css"
   "static/css/palettes/daylight.css"
@@ -94,7 +98,11 @@
 -}}
 {{- $styleSource := "body{background-color:var(--bg);color:var(--fg)}" -}}
 {{- range $styleFiles -}}
-  {{- $styleSource = printf "%s\n%s" $styleSource (os.ReadFile .) -}}
+  {{- $css := os.ReadFile . -}}
+  {{- if not $css -}}
+    {{- errorf "Missing or empty stylesheet %s" . -}}
+  {{- end -}}
+  {{- $styleSource = printf "%s\n%s" $styleSource $css -}}
 {{- end -}}
 {{- $style := resources.FromString "css/site.css" $styleSource | minify | fingerprint "sha384" -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
