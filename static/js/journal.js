@@ -1,6 +1,36 @@
 (() => {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const connectCities = art => {
+    const links = art.querySelector(".project-art__connections");
+    if (!links) return;
+
+    const west = [], middle = [], east = [];
+    for (const pin of art.querySelectorAll("#public-relay-cities use")) {
+      const x = pin.x.baseVal.value, y = pin.y.baseVal.value;
+      const region = x < 240 ? west : x < 350 ? middle : east;
+      region.push({ x, y });
+    }
+    const pick = region => region.splice(Math.floor(Math.random() * region.length), 1)[0];
+    const connect = (a, b, delay) => {
+      const path = document.createElementNS(art.namespaceURI, "path");
+      const bend = .18 + Math.random() * .2;
+      const cx = (a.x + b.x) / 2 + Math.sign(b.x - a.x) * (b.y - a.y) * bend;
+      const cy = Math.max(8, (a.y + b.y) / 2 - Math.abs(b.x - a.x) * bend);
+      path.setAttribute("d", `M${a.x} ${a.y}Q${cx} ${cy} ${b.x} ${b.y}`);
+      path.setAttribute("opacity", "0");
+      path.style.setProperty("--start", delay + "s");
+      links.append(path);
+    };
+    links.replaceChildren();
+    for (let i = 0; i < 3 && west.length && middle.length && east.length; i++) {
+      const route = [pick(west), pick(middle), pick(east)];
+      if (Math.random() < .5) route.reverse();
+      const start = i * .42 + Math.random() * .1;
+      connect(route[0], route[1], start);
+      connect(route[1], route[2], start + .45);
+    }
+  };
   document.querySelectorAll(".project-art").forEach(art => {
     const button = document.createElement("button");
     button.type = "button";
@@ -20,6 +50,7 @@
     const play = async () => {
       if (button.disabled || button.hasAttribute("aria-disabled")) return;
       button.setAttribute("aria-disabled", "true");
+      connectCities(art);
       art.classList.add("is-playing");
       const animations = art.getAnimations({ subtree: true });
       await Promise.allSettled(animations.map(animation => animation.finished));

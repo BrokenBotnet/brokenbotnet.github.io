@@ -30,6 +30,12 @@ The homepage and archive share a Gallery/List switch. Press `/` to search titles
 
 Preferences stay on the current domain when browser storage is available. On No-JS pages the theme and layout switches use CSS `:has()` and apply to the current page. Browse by tag works without scripts.
 
+## Linking to the Shinobi Public Archive
+
+Use ordinary Markdown links to `https://archive.brokenbot.net/` in all articles. End directory URLs with a slash and check that they resolve before publishing. Link directly to evidence files, ZIP downloads, `SHA256SUMS.txt` and detached signatures. Preserve each path and filename exactly, including capitalization. Leave signed evidence and verification files untouched.
+
+Use the same HTTPS links in both versions of the article. Web2Onion selects the archive mirror at deployment. Keep onion addresses, redirects, scripts, shortcodes and mirror detection out of archive links.
+
 ## Validation
 
 Run with Node.js and Hugo Extended installed:
