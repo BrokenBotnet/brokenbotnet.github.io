@@ -10,8 +10,8 @@
   </div>
   <dl class="project-card__metrics">
     {{ if $network }}
-      <div><dt>Public relays</dt><dd>{{ $stats.public_relays }}</dd></div>
-      <div><dt>Bridges</dt><dd>{{ $stats.bridges }}</dd></div>
+      <div><dt>Nodes</dt><dd>{{ $stats.nodes }}</dd></div>
+      <div><dt>Platforms</dt><dd>{{ $stats.tor_platforms }}</dd></div>
       <div><dt>Countries</dt><dd>{{ $stats.countries }}</dd></div>
     {{ else }}
       <div><dt>Registry pulls</dt><dd>{{ $stats.docker_pulls_formatted }}</dd></div>
@@ -21,7 +21,7 @@
   <details class="project-details">
     <summary>Project details</summary>
     {{ if $network }}
-      <p>{{ $stats.nodes }} nodes · {{ $stats.autonomous_systems }} autonomous systems · {{ $stats.tor_platforms }} Tor platform names</p>
+      <p>{{ $stats.public_relays }} public relays · {{ $stats.bridges }} bridges · {{ $stats.autonomous_systems }} autonomous systems</p>
     {{ else }}
       <p>AMD64 · ARM64 · <a href="{{ $project.build_url }}">Builds</a> · <a href="{{ $project.registry_url }}">Docker Hub</a></p>
     {{ end }}

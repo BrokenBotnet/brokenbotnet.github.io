@@ -38,8 +38,8 @@
   :root:not([data-reduce-motion=on]) .project-art.is-playing .project-art__scan {
     animation:map-sweep 4.8s ease-in-out;
   }
-  :root:not([data-reduce-motion=on]) .project-art.is-playing .project-art__connections {
-    animation:relay-links 3.2s linear 4.8s;
+  :root:not([data-reduce-motion=on]) .project-art.is-playing .project-art__connections path {
+    animation:relay-links 1.8s linear calc(4.8s + var(--start)) both;
   }
   :root:not([data-reduce-motion=on]) .project-art.is-playing .project-art__pulse {
     animation:image-pull 1.3s ease-in-out var(--start);
@@ -51,8 +51,8 @@
 @keyframes map-sweep { to { transform:translateX(660px) } }
 @keyframes relay-links {
   0% { opacity:0; stroke-dashoffset:0 }
-  22%,70% { opacity:.8 }
-  100% { opacity:0; stroke-dashoffset:-54 }
+  22%,64% { opacity:.85 }
+  100% { opacity:0; stroke-dashoffset:-36 }
 }
 @keyframes image-pull {
   0% { stroke-dashoffset:23; opacity:0 }
