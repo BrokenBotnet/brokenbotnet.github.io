@@ -1,4 +1,4 @@
 [submodule "themes/risotto"]
 	path = themes/risotto
 	url = https://github.com/joeroe/risotto.git
-	branch = v0.5.1
+	branch = v0.6.0
