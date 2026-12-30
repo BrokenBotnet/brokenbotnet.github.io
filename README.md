@@ -24,7 +24,13 @@ Open `http://127.0.0.1:1313/`, or visit `/nojs/` for the version without JavaScr
 
 ## Reading and appearance
 
-Use the palette in the header to choose **BrokenBotnet**, **Gruvbox Dark**, **Daylight**, **Sakura**, **Nord** or **AMOLED**. Set `params.theme.palette` in `hugo.toml` to an ID from [the theme registry](data/themes.json) to change the default. Follow system theme uses Daylight for light mode and the site default for dark mode.
+Open the palette in the header to choose **Light** (Daylight), **Dark** (BrokenBotnet) or **AMOLED**. **Auto** follows your system, using Daylight for light mode and the site's default theme for dark mode. Set `params.theme.palette` in `hugo.toml` to an ID from [the theme registry](data/themes.json) to change that default.
+
+The four presets are **Gruvbox**, **Sakura**, **Nord** and **NFO**. Hover with a mouse for a temporary preview, then click or tap to select. NFO adds a pixel masthead, terminal frames, text artwork and optional CRT scanlines. Scanlines start off.
+
+**Reading font** lets you keep the theme's default or choose Sans, Serif or Mono. Code keeps its fixed-width font. On No-JS pages, hovering previews the colors inside the picker. Pick a theme to apply it to the page.
+
+Choose an accent for links and controls, or select the split circle to use the theme's own colors. **Reset colors** restores the site default without changing your reading preferences.
 
 The homepage and archive share a Gallery/List switch. Press `/` to search titles, summaries and tags locally. On an article, Focus mode hides the sidebar and background. Press Escape to leave it. The palette also controls reading width, motion and the desktop relay background.
 

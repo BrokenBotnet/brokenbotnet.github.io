@@ -66,6 +66,7 @@
     profile.alpha = numeric("alpha", 0.14, 0, 1);
     profile.featuredAlpha = numeric("featured-alpha", 0.24, 0, 1);
     profile.lineWidth = numeric("line-width", 0.66, 0.5, 2);
+    profile.trail = numeric("trail", 0, 0, 0.05);
     profile.nodeScale = 1.2;
     profile.inset = 5;
     profile.fade = 24;
@@ -628,12 +629,12 @@
     };
   };
 
-  const drawSignalTrail = (circuit, tailProgress, headProgress, color) => {
+  const drawSignalTrail = (circuit, tailProgress, headProgress, color, opacity) => {
     const tail = pointAlongCircuit(circuit, tailProgress);
     const head = pointAlongCircuit(circuit, headProgress);
     const gradient = context.createLinearGradient(tail.x, tail.y, head.x, head.y);
     gradient.addColorStop(0, rgba(color, 0));
-    gradient.addColorStop(1, rgba(color, 0.84));
+    gradient.addColorStop(1, rgba(color, opacity));
     context.beginPath();
 
     for (let index = 0; index <= 14; index += 1) {
@@ -665,12 +666,14 @@
         (1 - circuit.progress) / 0.055
       );
 
-      if (active && circuit.progress > 0.036) {
+      const trail = active ? 0.042 : profile.trail;
+      if (trail && circuit.progress > trail && !motionLimited()) {
         drawSignalTrail(
           circuit,
-          Math.max(0, circuit.progress - 0.042),
+          circuit.progress - trail,
           circuit.progress,
-          signal.color
+          signal.color,
+          active ? 0.84 : 0.45 * endpointFade * visibility
         );
       }
 

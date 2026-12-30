@@ -3255,7 +3255,15 @@ html.lightbox-open {
     contain-intrinsic-block-size: auto 36rem;
   }
 
+  .recent-writing {
+    overflow-clip-margin: 6px;
+  }
 
+  @supports not (overflow-clip-margin: 6px) {
+    .recent-writing {
+      content-visibility: visible;
+    }
+  }
 }
 
 @media (pointer: coarse), (max-width: 47.99rem) {

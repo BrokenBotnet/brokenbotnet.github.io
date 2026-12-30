@@ -10,8 +10,12 @@
       root.dataset.system = "on";
       if (window.matchMedia("(prefers-color-scheme: light)").matches) selected = "daylight";
     } else if (themes.some(theme => theme.content === choice)) selected = choice;
+    const accent = localStorage.getItem("brokenbotnet:accent");
+    if (accent) root.dataset.accent = accent;
     if (localStorage.getItem("brokenbotnet:background") === "off") root.dataset.background = "off";
-    for (const key of ["reduceMotion", "narrow"]) {
+    const face = localStorage.getItem("brokenbotnet:typeface");
+    if (["sans", "serif", "mono"].includes(face)) root.dataset.typeface = face;
+    for (const key of ["reduceMotion", "narrow", "scanlines"]) {
       if (localStorage.getItem("brokenbotnet:" + key) === "on") root.dataset[key] = "on";
     }
     if (localStorage.getItem("brokenbotnet:layout") === "list") root.dataset.layout = "list";

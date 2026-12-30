@@ -34,5 +34,11 @@
     "label": "AMOLED",
     "scheme": "dark",
     "color": "#000000"
+  },
+  {
+    "id": "nfo",
+    "label": "NFO",
+    "scheme": "dark",
+    "color": "#090b0e"
   }
 ]

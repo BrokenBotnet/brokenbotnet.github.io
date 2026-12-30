@@ -59,3 +59,75 @@ html[data-background="off"] :is(.relay-network, .relay-network-static) { display
   .highlight, pre, code { text-shadow: none !important; }
   a { text-shadow: none !important; }
 }
+
+@media screen and (forced-colors:none) {
+  :root:is(.js[data-theme=brokenbotnet],:not(.js):has(#theme-brokenbotnet:checked)) {
+    & .section-heading h2::after {
+      content:"";
+      display:inline-block;
+      width:.24em;
+      height:.24em;
+      margin-left:.32em;
+      background:var(--logo);
+      box-shadow:0 0 .36em color-mix(in srgb,var(--logo) 40%,transparent);
+    }
+    & .content__body a:hover { background:var(--panel-highlight) }
+  }
+  :root:is(.js[data-theme=daylight],:not(.js):has(#theme-daylight:checked)) {
+    & body::before { opacity:.27 }
+    & :is(.post__header,.lead-story) h2, & .content__header h1 { color:#302b27 }
+    & :is(.page__body,.aside__panel,.theme-switcher__choices) { box-shadow:0 .5rem 2rem #623a1010 }
+    & .page--browse .page__body { box-shadow:none }
+    & .content__body blockquote { background:#f6eddb; border-left-color:#ae8149 }
+  }
+  :root:is(.js[data-theme=amoled],:not(.js):has(#theme-amoled:checked)) {
+    & :is(.page__body,.aside__panel,.highlight,.project-card,.donation-card,.quick-nav,.theme-switcher__choices,.finder) {
+      background:#000;
+      backdrop-filter:none;
+      box-shadow:none;
+    }
+    & .page--browse .page__body { background:transparent }
+    & :is(.post-list__card,.lead-story):is(:hover,:focus-visible) img { filter:brightness(1.07) }
+    & .content__body h2 { border-color:var(--panel-border-strong) }
+    & .reading-progress { background:#000 }
+  }
+  :root:is(.js[data-theme=gruvbox-dark],:not(.js):has(#theme-gruvbox-dark:checked)) {
+    & .highlight { border-radius:2px; box-shadow:4px 4px #171613 }
+    & .highlight::before { background:linear-gradient(90deg,#fb4934 25%,#fe8019 25% 50%,#fabd2f 50% 75%,#b8bb26 75%) }
+    & .code-block__dots span { border-radius:1px }
+    & .code-block__language::before, & .section-heading h2::before { content:">_ " / ""; color:var(--base0A); font-family:var(--font-ui) }
+    & .chroma :is(.c,.c1,.cm) { color:var(--syntax-comment) }
+    & .post-list__meta time { color:var(--base0A) }
+  }
+  :root:is(.js[data-theme=sakura],:not(.js):has(#theme-sakura:checked)) {
+    & .section-heading h2::before, & .eyebrow::before, & .story-kicker::before {
+      content:"";
+      display:inline-block;
+      height:1em;
+      width:1em;
+      margin-right:.4em;
+      vertical-align:-.1em;
+      background:
+        radial-gradient(circle,#ffecbd 0 12%,#f887af 13% 19%,transparent 20%),
+        radial-gradient(ellipse 21% 29% at 50% 29%,#ffbddb 96%,transparent),
+        radial-gradient(circle at 77% 42%,#ff9bc3 21%,transparent 22%),
+        radial-gradient(circle at 23% 42%,#ffbddb 21%,transparent 22%),
+        radial-gradient(circle at 67% 74%,#ffbddb 21%,transparent 22%),
+        radial-gradient(circle at 33% 74%,#ff9bc3 21%,transparent 22%);
+    }
+    & .content__body h2 { border-color:#76475e }
+    & .page__header { border-image:linear-gradient(90deg,#d67ba300,#d67ba3,#d67ba300) 1 }
+  }
+  :root:is(.js[data-theme=nord],:not(.js):has(#theme-nord:checked)) {
+    &:not([data-focus-mode]) body {
+      background:
+        radial-gradient(ellipse 48% 16rem at 24% -4rem,#60ecc638,transparent),
+        radial-gradient(ellipse 50% 24rem at 65% -10rem,#648cff47,transparent),
+        radial-gradient(ellipse 30% 28rem at 90% -12rem,#b888f336,transparent),
+        linear-gradient(160deg,#202a39,#2e394c 55%,#212c3b);
+    }
+    & .page__header { border-image:linear-gradient(100deg,#8fdbde20,#94e3be,#88c0ed,#b6a0d750) 1 }
+    & .section-heading h2 { color:#d4f4ff }
+    & .content__body a { text-decoration-color:#87bdcf }
+  }
+}

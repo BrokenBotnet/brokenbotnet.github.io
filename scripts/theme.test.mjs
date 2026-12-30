@@ -20,6 +20,10 @@ function fixture({ stored = {}, blocked = false, defaultTheme = "brokenbotnet", 
   const scheme = {};
   class Input { constructor(name, value) { Object.assign(this, { name, value, checked: false }); } }
   const inputs = registry.map(({ id }) => new Input("color-theme", id));
+  inputs.push(new Input("color-theme", "system"));
+  const accents = ["default", "sky", "gold"].map(value => new Input("accent", value));
+  const typefaces = ["theme", "sans", "serif", "mono"].map(value => new Input("typeface", value));
+  const reset = { addEventListener: (name, fn) => register("reset:" + name, fn) };
   const background = new Input("background-relays", "on");
   const label = {};
   const summary = { focus() { this.focused = true; }, setAttribute(name, value) { this[name] = value; } };
@@ -27,8 +31,8 @@ function fixture({ stored = {}, blocked = false, defaultTheme = "brokenbotnet", 
     open: true,
     addEventListener: (name, fn) => register(`picker:${name}`, fn),
     contains: (target) => inputs.includes(target) || target === background,
-    querySelectorAll: () => inputs,
-    querySelector: (selector) => selector === "summary" ? summary : selector.includes("background-relays") ? (backgroundAvailable ? background : null) : label
+    querySelectorAll: selector => selector.includes("accent") ? accents : selector.includes("typeface") ? typefaces : inputs,
+    querySelector: (selector) => selector === "summary" ? summary : selector.includes("reset-colors") ? reset : selector.includes("background-relays") ? (backgroundAvailable ? background : null) : label
   };
   const document = {
     documentElement: root,
@@ -43,11 +47,62 @@ function fixture({ stored = {}, blocked = false, defaultTheme = "brokenbotnet", 
   };
   const light = { matches: false, addEventListener: (name, fn) => register("light:" + name, fn) };
   const window = { localStorage, addEventListener: register, matchMedia: () => light };
-  const context = vm.createContext({ document, window, localStorage, HTMLInputElement: Input,
+  const context = vm.createContext({ document, window, localStorage, clearTimeout, setTimeout, HTMLInputElement: Input,
     CustomEvent: class { constructor(type) { this.type = type; } } });
   const run = (name) => vm.runInContext(source(name), context);
-  return { light, root, color, scheme, inputs, background, summary, picker, label, storage, fire, run };
+  return { light, root, color, scheme, inputs, accents, typefaces, background, summary, picker, label, storage, fire, run };
 }
+
+test("hover previews restore the selected palette without writing preferences", async () => {
+  const f = fixture({ stored: { "brokenbotnet:color-theme": "nord" } });
+  f.light.matches = true;
+  f.run("boot"); f.run("theme");
+  const input = f.inputs.find(item => item.value === "nfo");
+  const label = { querySelector: () => input, contains: () => false };
+  input.closest = () => label;
+  f.fire("picker:pointerover", { target: input, pointerType: "mouse" });
+  await new Promise(resolve => setTimeout(resolve, 190));
+  assert.equal(f.root.dataset.theme, "nfo");
+  assert.equal(f.storage.get("brokenbotnet:color-theme"), "nord");
+  assert.equal(input.checked, false);
+  f.fire("picker:pointerout", { target: input });
+  assert.equal(f.root.dataset.theme, "nord");
+});
+
+test("reading font and CRT preferences survive changes to the palette", () => {
+  const f = fixture({ stored: { "brokenbotnet:typeface": "serif", "brokenbotnet:scanlines": "on" } });
+  f.run("boot");
+  assert.equal(f.root.dataset.typeface, "serif");
+  assert.equal(f.root.dataset.scanlines, "on");
+  f.run("theme");
+  assert.equal(f.typefaces[2].checked, true);
+  f.fire("picker:change", { target: f.typefaces[3] });
+  f.fire("reset:click");
+  assert.equal(f.storage.get("brokenbotnet:typeface"), "mono");
+  assert.equal(f.root.dataset.scanlines, "on");
+  f.fire("storage", { key: "brokenbotnet:typeface", newValue: "invalid" });
+  assert.equal(f.typefaces[0].checked, true);
+  f.fire("storage", { key: null });
+  assert.equal(f.root.dataset.scanlines, "off");
+});
+
+test("NFO and the accent load before paint and reset independently of reading preferences", () => {
+  const f = fixture({ stored: { "brokenbotnet:color-theme": "nfo", "brokenbotnet:accent": "sky", "brokenbotnet:narrow": "on" } });
+  f.run("boot");
+  assert.equal(f.root.dataset.theme, "nfo");
+  assert.equal(f.root.dataset.accent, "sky");
+  assert.equal(f.color.content, "#090b0e");
+  f.run("theme");
+  assert.equal(f.accents[1].checked, true);
+  f.fire("picker:change", { target: f.accents[2] });
+  assert.equal(f.storage.get("brokenbotnet:accent"), "gold");
+  f.fire("storage", { key: "brokenbotnet:accent", newValue: "unknown" });
+  assert.equal(f.root.dataset.accent, "default");
+  f.fire("reset:click");
+  assert.equal(f.storage.get("brokenbotnet:color-theme"), "brokenbotnet");
+  assert.equal(f.storage.get("brokenbotnet:accent"), "default");
+  assert.equal(f.root.dataset.narrow, "on");
+});
 
 test("theme-only pickers do not require a background control", () => {
   const f = fixture({ backgroundAvailable: false });
@@ -273,6 +328,7 @@ test("system preference follows light changes until an explicit theme is chosen"
   assert.equal(f.root.dataset.theme, "daylight");
   f.run("theme");
   assert.equal(f.root.dataset.layout, "list");
+  assert.equal(f.inputs.find(i => i.checked).value, "system");
   assert.equal(f.root.dataset.narrow, "on");
   assert.equal(f.root.dataset.reduceMotion, "on");
   f.light.matches = false;
@@ -282,4 +338,17 @@ test("system preference follows light changes until an explicit theme is chosen"
   f.light.matches = true;
   f.fire("light:change");
   assert.equal(f.root.dataset.theme, "sakura");
+});
+
+test("choosing the current system palette explicitly turns Auto off", () => {
+  const f = fixture();
+  f.run("boot"); f.run("theme");
+  const select = value => f.fire("picker:change", { target: f.inputs.find(i => i.value === value) });
+  select("system");
+  assert.equal(f.storage.get("brokenbotnet:color-theme"), "system");
+  select("brokenbotnet");
+  f.light.matches = true;
+  f.fire("light:change");
+  assert.equal(f.root.dataset.theme, "brokenbotnet");
+  assert.equal(f.root.dataset.system, "off");
 });

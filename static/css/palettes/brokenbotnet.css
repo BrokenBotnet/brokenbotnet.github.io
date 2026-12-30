@@ -25,3 +25,11 @@
   --theme-ambient-strength: .55;
   --theme-network-opacity: .65;
 }
+
+:root.js[data-theme="brokenbotnet"] {
+  --theme-network-trail: .027;
+  --theme-network-middle: #66bfcf;
+  --theme-network-guard: #60e2b7;
+  --theme-progress-start: #56c6c0;
+  --theme-progress-end: #8ebcff;
+}

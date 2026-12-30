@@ -132,7 +132,7 @@
   border-top:1px solid var(--panel-border); border-radius:0; padding:1.25rem 0;
 }
 .page__body:has(.view-options input[value=list]:checked) .post-list__thumbnail { grid-row:1 / span 4; aspect-ratio:1; width:100%; margin:0 }
-.page__body:has(.view-options input[value=list]:checked) .post-list__card p { display:block; font:1rem/1.5 var(--font-body); max-width:82ch; color:var(--off-fg); margin:0 }
+.page__body:has(.view-options input[value=list]:checked) .post-list__card p { display:block; font:1rem/1.5 var(--reading-face,var(--font-body)); max-width:82ch; color:var(--off-fg); margin:0 }
 .page--browse .aside__panel {
   display:grid;
   grid-template-columns:1fr 1fr;
