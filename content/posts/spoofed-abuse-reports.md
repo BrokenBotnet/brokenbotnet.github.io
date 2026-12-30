@@ -2,7 +2,7 @@
 title: "Three suspensions, two reinstalls and a Tor relay that wasn't running"
 seo_title: "ShinobiKuma and the TCP port 22 abuse reports"
 date: 2026-12-29T23:15:00+09:00
-lastmod: 2026-12-29T23:15:00+09:00
+lastmod: 2026-12-31T02:07:10+09:00
 slug: "spoofed-abuse-reports"
 description: "My non-exit Tor relay in Russia was reported for scanning port 22 nearly three hours after I stopped Tor. Here's what the packets and JustHost's network records showed."
 summary: "I had a packet capture, a freshly reinstalled VPS and another abuse complaint. I'd stopped the capture 78 minutes too soon."
@@ -33,11 +33,11 @@ The next abuse report was for **22:41:26**. Apparently my server was scanning po
 
 [ShinobiKuma](https://relays.brokenbotnet.com/#576E77EE) is my non-exit Tor relay in St Petersburg, Russia. I [wrote about running it on MidnightBSD]({{< relref "posts/linux-bsd-sunos.md" >}}#midnightbsd--two-routing-tables-for-kuma) with separate routing tables for Tor and the host. The IP in the complaints was `194.87.197.42`. Kuma's [Tor fingerprint](https://metrics.torproject.org/rs.html#details/576E77EE584906041FF504592E5C51EE471707A2) is `576E 77EE 5849 0604 1FF5 0459 2E5C 51EE 4717 07A2`.
 
-The first entry from [VXG-NET](https://www.abuseipdb.com/user/169013) was on 26 November. JustHost's records put my first reinstall on 29 November. Then on 16 December the same account reported the same IP again.
+The first entry from [VXG-NET](https://www.abuseipdb.com/user/169013) was on 26 November. JustHost's records put my first reinstall on 29 November.
 
-On 17 December I got the restriction lifted without having to reinstall again. Support also confirmed that what looked like two complaints in the panel was the same one. Three days later I was back in the panel looking at another suspension.
+On 16 December the same account reported Kuma again. I saw two complaints in the panel, but support confirmed it was the same one twice. They lifted the restriction the next day without asking me to reinstall.
 
-[JustHost's reply on 20 December](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/02-Provider-Correspondence/01-JustHost-Response-RU.png) explained why the dates looked so familiar. The new complaint included both entries they'd already dealt with on the 17th. Only the one from the 19th was new. The complaint that got me disconnected on the 22nd included all three again.
+Three days later I was offline again. [JustHost's reply on 20 December](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/02-Provider-Correspondence/01-JustHost-Response-RU.png) explained why the dates looked so familiar. Of the three entries, only the one from the 19th was new. All three turned up again in the complaint that got me disconnected on the 22nd.
 
 Here are the [four entries](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/06-Recurring-Abuse-Complaint/01-VXG-NET-Report-2026-12-21.webp) in chronological order. I'm using UTC throughout.
 
@@ -62,15 +62,13 @@ My own SSH server listened on a different port. That told me precisely nothing a
 
 Kuma's [exit policy](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/01-Technical-Evidence/05-Tor-Identity-and-Configuration.txt) was `reject *:*`. Nobody could use it as the last hop out of Tor to SSH into somebody else's machine. That still left every process on the VPS, including Tor itself, to account for.
 
-When I went through my MidnightBSD 4.0.10 firewall logs, I found quite a few attempts to reach port 22.
-
-IPFW rule `1202` had [blocked 44 packets](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/01-Technical-Evidence/07-IPFW-Accounting.txt), 2,640 bytes in total. I'd limited the rule to 20 log entries. Of the [20 I could look up individually](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/01-Technical-Evidence/04-IPFW-Historical-Denials.txt), 18 went to NTH302R1 and two to NTH303R1.
+On MidnightBSD 4.0.10, IPFW rule `1202` had [blocked 44 packets](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/01-Technical-Evidence/07-IPFW-Accounting.txt), 2,640 bytes in total. I'd limited the rule to 20 log entries. Of the [20 I could look up individually](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/01-Technical-Evidence/04-IPFW-Historical-Denials.txt), 18 went to NTH302R1 and two to NTH303R1.
 
 [Both were Tor relays](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/04-Public-Verification/01-Relay-References.txt). They'd both picked port 22 for their ORPort, the port where they accepted connections from other Tor relays.
 
 That gave me a perfectly ordinary reason for Kuma to try those two addresses. The log didn't tell me which process sent each packet, or where the other 24 were going. The earliest denial I had was from 1 December. I couldn't use it to say what happened in November.
 
-What I wanted to do was put the destination addresses from the complaint next to the ones in my logs. There wasn't a single destination in the complaint.
+I wanted to compare those addresses with the ones in the complaint. It didn't list a single destination.
 
 ## A fresh install, the same IP
 
@@ -78,13 +76,15 @@ JustHost gave me 24 hours of network access to recover my data. I was to leave T
 
 I could get in over SSH, but the noVNC console was down for maintenance. JustHost handled the reinstall for me on 21 December. Debian 13 wasn't available as a template, so we used Debian 12 and I upgraded it to 13. Both IP addresses stayed the same.
 
-I set up key-only SSH and persistent logging again, denied incoming traffic by default and blocked outbound TCP/22 for both IPv4 and IPv6. I had nftables log attempts with a rate limit and count everything it dropped on that rule.
+I use [two jump hosts](https://lists.torproject.org/mailman3/hyperkitty/list/tor-relays@lists.torproject.org/message/SX6IGB2BTOEJIPUOULPNA4SH4C4O2OQZ/) to get to Kuma over SSH as an extra precaution. After the reinstall I set up key-only SSH, Fail2Ban and persistent logging again, with the firewall denying incoming traffic by default.
+
+This time I wanted a count even if the logs filled up. I set nftables to block and count every outbound packet headed for TCP port 22 over IPv4 or IPv6. Only the logging was rate-limited.
 
 Once the block was in place I briefly ran Tor with [descriptor publication disabled](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/05-Post-Reinstallation-Evidence/04-Outbound-TCP22-Blocked.webp), then stopped it and disabled automatic startup. [The shutdown log](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/05-Post-Reinstallation-Evidence/02-Tor-Shutdown-Evidence.txt) puts that at **19:59:27**. That's how I ended up watching [those two counters](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/05-Post-Reinstallation-Evidence/05-Firewall-Counters.webp) a few days before Christmas.
 
-Nearly three hours after I stopped Tor, there was another entry against my IP. JustHost received the complaint at 05:42 on 22 December. [Kuma was disconnected again](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/06-Recurring-Abuse-Complaint/03-JustHost-Investigation-Response.txt).
+The 22:41 report came nearly three hours after I stopped Tor. JustHost received the complaint at 05:42 the next morning, 22 December. [Kuma was disconnected again](https://archive.brokenbot.net/ShinobiKuma-AbuseIPDB-Evidence/06-Recurring-Abuse-Complaint/03-JustHost-Investigation-Response.txt).
 
-I was on my second reinstall and my third network suspension. I was getting quite good at reinstalling Kuma. I'd much rather have been running it.
+Two reinstalls and three suspensions. I was getting quite good at reinstalling Kuma. I'd much rather have been running it.
 
 ## Replies to a question I hadn't asked
 
@@ -150,7 +150,9 @@ We did find the name VXG-NET on [ENTERNET's IX member list](https://www.enternet
 
 [George](https://lists.torproject.org/mailman3/hyperkitty/list/tor-relays@lists.torproject.org/message/YDIPATZ2ZSM5ZOPBWDK4JOLZA3O72A63/) suggested getting the explanation in front of the people receiving the alleged scans too. It helped to think about what their logs would look like. They could faithfully record my IP on an incoming SYN and I'd still have no record of sending it.
 
-This is where [BCP 38](https://www.rfc-editor.org/rfc/rfc2827) comes in. A network can check whether a customer should be sending packets with a particular source address before letting those packets out onto the Internet. My firewall in St Petersburg can't do that for somebody else's network.
+I could spend Christmas rewriting Kuma's firewall rules and somebody on another network could still put my IP address on a SYN. The first packet my firewall might see would be the reply.
+
+That's where [BCP 38](https://www.rfc-editor.org/rfc/rfc2827) comes in. The provider carrying that SYN can check the source address against the ranges assigned to the customer who sent it. If it falls outside those ranges, the provider can drop the packet before it reaches the Internet. What I could do as a customer was ask JustHost to check what actually left Kuma at 22:41.
 
 ### Should I just leave port 22 blocked?
 
