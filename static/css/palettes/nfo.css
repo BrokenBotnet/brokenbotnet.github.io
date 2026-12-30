@@ -381,7 +381,7 @@
     & .post-nav__item:is(:hover,:focus-visible) { border-color:var(--logo); background:var(--panel-highlight) }
     & .post-nav__item, & .nav-main-item { font-family:var(--font-ui) }
     & .lost-bot { display:none }
-    & .nfo-lost, & .nfo-end pre {
+    & .nfo-lost {
       display:block;
       padding:0;
       border:0;
@@ -404,9 +404,15 @@
       font:600 .8rem/1 var(--font-ui);
       padding-bottom:.55rem;
     }
-    & .nfo-end pre { margin:0; font-size:.78rem }
+    & .nfo-end__bot {
+      flex:none;
+      width:48px;
+      height:48px;
+      background:url("/icons/themes/nfo-dock.png") right center / auto 100% no-repeat;
+      image-rendering:pixelated;
+    }
     & .nfo-end::before, & .nfo-end::after { content:""; background:var(--rail); height:.35rem; flex:1 }
-    & .nfo-end b, & .nfo-lost b, & .nfo-end pre span { color:var(--logo) }
+    & .nfo-end b, & .nfo-lost b { color:var(--logo) }
     & .nfo-lost span { color:var(--panel-border-strong) }
     & .appearance-type label, & .palette-options label, & .appearance-modes, & .appearance-modes label, & .theme-swatch { border-radius:1px }
   }
@@ -503,7 +509,7 @@
       & .nav-main-item { flex-direction:column; gap:.2rem }
       & [data-nav=relays] :is(.nav__external-icon,span) { display:none }
     }
-    @supports (mask-image:url("/icons/themes/nfo-dock.png")) {
+    @supports (mask-image:url("/icons/themes/nfo-nav.png")) {
       & .view-options [value=gallery] + span { --icon-x:-192px }
       & .view-options [value=list] + span { --icon-x:-208px }
       & .focus-button { --icon-x:-224px }
@@ -517,22 +523,45 @@
         background:currentColor;
         mask:url("/icons/themes/nfo-nav.png") var(--icon-x) 0 no-repeat;
       }
-      & .quick-nav a:first-child { --dock-x:0px }
-      & .quick-nav a:nth-child(2) { --dock-x:-24px }
-      & .quick-nav a:nth-child(3) { --dock-x:-48px }
-      & .quick-nav [data-open-contents] { --dock-x:-72px }
-      & .quick-nav [data-focus-mode] { --dock-x:-96px }
-      & .quick-nav [data-open-search] { --dock-x:-120px }
-      & .back-to-top { --dock-x:-144px; font-size:0 }
-      & :is(.quick-nav,.back-to-top) :is(svg,i,span) { display:none }
-      & :is(.quick-nav a,.quick-nav button,.back-to-top)::before {
-        content:"";
-        display:block;
-        width:24px;
-        height:24px;
-        background:currentColor;
-        mask:url("/icons/themes/nfo-dock.png") var(--dock-x) 0 no-repeat;
+    }
+    @supports (top:round(50%,4px)) {
+      & .quick-nav {
+        left:round(50%,4px);
+        bottom:round(calc(.65rem + env(safe-area-inset-bottom)),4px);
+        transform:translateX(round(-50%,4px));
       }
+      @media (height > 25rem) and (width > 86rem) {
+        & .quick-nav {
+          top:round(50%,4px);
+          left:round(max(.65rem,calc(50% - 43.5rem)),4px);
+          bottom:auto;
+          transform:translateY(round(-50%,4px));
+        }
+      }
+      @media (height > 25rem) and (82rem <= width <= 86rem) {
+        & body:has(.page--article) .quick-nav {
+          top:round(50%,4px);
+          left:.75rem;
+          bottom:auto;
+          transform:translateY(round(-50%,4px));
+        }
+      }
+    }
+    & .quick-nav a:first-child { --dock-x:0px }
+    & .quick-nav a:nth-child(2) { --dock-x:-24px }
+    & .quick-nav a:nth-child(3) { --dock-x:-48px }
+    & .quick-nav [data-open-contents] { --dock-x:-72px }
+    & .quick-nav [data-focus-mode] { --dock-x:-96px }
+    & .quick-nav [data-open-search] { --dock-x:-120px }
+    & .back-to-top { --dock-x:-144px; font-size:0 }
+    & :is(.quick-nav,.back-to-top) :is(svg,i,span) { display:none }
+    & :is(.quick-nav a,.quick-nav button,.back-to-top)::before {
+      content:"";
+      display:block;
+      width:24px;
+      height:24px;
+      background:url("/icons/themes/nfo-dock.png") var(--dock-x) 0 no-repeat;
+      image-rendering:pixelated;
     }
   }
 }
