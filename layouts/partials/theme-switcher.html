@@ -1,7 +1,7 @@
 {{- $default := site.Params.theme.palette | default "brokenbotnet" -}}
 {{- $scriptFree := or (strings.HasPrefix .RelPermalink "/nojs/") (eq .Kind "404") -}}
 <details class="theme-switcher" data-theme-switcher>
-  <summary aria-label="Change color theme"><span class="theme-switcher__label">
+  <summary aria-label="Change color theme" title="Appearance"><span class="theme-switcher__label">
     <img class="theme-switcher__icon theme-switcher__icon--raster" src="{{ "icons/palette.png" | relURL }}" width="23" height="23" alt="" aria-hidden="true">
     {{ if not $scriptFree }}
     <svg class="theme-switcher__icon lucide lucide-palette" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -14,19 +14,59 @@
     {{ end }}
   </span></summary>
   <div class="theme-switcher__choices" role="group" aria-label="Appearance">
-    <strong>Appearance</strong>
-    <div class="palette-options">
-    {{ range hugo.Data.themes }}
-    <label for="theme-{{ .id }}"><input id="theme-{{ .id }}" type="radio" name="color-theme" value="{{ .id }}"{{ if eq $default .id }} checked{{ end }}><span class="theme-swatch theme-swatch--{{ .id }}" aria-hidden="true"></span>{{ .label }}</label>
-    {{ end }}
+    <div class="appearance-heading">
+      <strong>Appearance</strong>
+      {{ if not $scriptFree }}<button type="button" data-reset-colors title="Restore the default theme and accent">Reset colors</button>{{ end }}
     </div>
-    {{ if not $scriptFree }}
+    {{ $modes := dict "daylight" "Light" "brokenbotnet" "Dark" "amoled" "AMOLED" }}
+    <div class="appearance-modes" role="group" aria-label="Display mode">
+      {{ if not $scriptFree }}
+      <label title="Follow system theme">
+        <input type="radio" name="color-theme" value="system" id="theme-system">
+        <span class="mode-symbol mode-symbol--system" aria-hidden="true"></span>Auto
+      </label>
+      {{ end }}
+      {{ range slice "daylight" "brokenbotnet" "amoled" }}
+      <label title="{{ (index (where hugo.Data.themes "id" .) 0).label }}">
+        <input id="theme-{{ . }}" type="radio" name="color-theme" value="{{ . }}"{{ if eq $default . }} checked{{ end }}>
+        <span class="mode-symbol mode-symbol--{{ . }}" aria-hidden="true"></span>{{ index $modes . }}
+      </label>
+      {{ end }}
+    </div>
+    <div class="appearance-accents" role="group" aria-label="Accent color">
+      <strong>Accent</strong>
+      {{ range slice "Default" "Mint" "Sky" "Violet" "Rose" "Coral" "Gold" }}
+      <label title="{{ . }}">
+        <input type="radio" name="accent" value="{{ lower . }}" aria-label="{{ . }} accent"{{ if eq . "Default" }} checked{{ end }}>
+        <span class="accent-dot accent-dot--{{ lower . }}" aria-hidden="true"></span>
+        <span class="accent-name" aria-hidden="true">{{ . }}</span>
+      </label>
+      {{ end }}
+    </div>
+    <strong>Presets</strong>
+    <div class="palette-options" role="group" aria-label="Theme presets">
+      {{ range hugo.Data.themes }}
+      {{ if not (isset $modes .id) }}
+      <label title="{{ if eq .id "nfo" }}NFO · Text mode in amber and cyan{{ else }}{{ .label }}{{ end }}">
+        <input id="theme-{{ .id }}" type="radio" name="color-theme" value="{{ .id }}"{{ if eq $default .id }} checked{{ end }}>
+        <span class="theme-swatch theme-swatch--{{ .id }}" aria-hidden="true"></span>{{ if eq .id "gruvbox-dark" }}Gruvbox{{ else }}{{ .label }}{{ end }}
+      </label>
+      {{ end }}
+      {{ end }}
+    </div>
+    <div class="appearance-type" role="group" aria-label="Reading font">
+      <strong>Reading font</strong>
+      {{ range slice "Theme" "Sans" "Serif" "Mono" }}
+      <label><input type="radio" name="typeface" value="{{ lower . }}"{{ if eq . "Theme" }} checked{{ end }}>{{ . }}</label>
+      {{ end }}
+    </div>
     <div class="display-options">
-      <label><input type="checkbox" name="system-theme">Follow system theme</label>
+      <label class="scanline-option"><input type="checkbox" name="scanlines">CRT scanlines</label>
+      {{ if not $scriptFree }}
       <label class="theme-switcher__background" for="appearance-network"><input id="appearance-network" type="checkbox" name="background-relays" checked>Background relays</label>
       <label><input type="checkbox" name="reduce-motion">Reduce motion</label>
+      {{ end }}
       <label><input type="checkbox" name="narrow-reading">Narrow reading column</label>
     </div>
-    {{ end }}
   </div>
 </details>

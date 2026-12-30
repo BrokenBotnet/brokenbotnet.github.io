@@ -51,11 +51,11 @@
   --theme-rgb-tint: 21, 21, 21;
   --theme-rgb-deep: 0, 0, 0;
   --theme-rgb-panel: 0, 0, 0;
-  --theme-border: #353535;
-  --theme-border-strong: #717171;
+  --theme-border: #424242;
+  --theme-border-strong: #858585;
   --theme-ambient-strength: 0;
   --theme-network-opacity: 0.32;
-  --theme-shadow-scale: 0.6;
+  --theme-shadow-scale: 0;
   --theme-toc-near: 1;
   --theme-toc-far: 0.85;
   --syntax-comment: #b3b3b3;

@@ -90,7 +90,7 @@
           {{- end -}}
         {{- end -}}
         <li class="main-nav__item">
-          <a class="nav-main-item"
+          <a data-nav="{{ .Identifier }}" class="nav-main-item"
              href="{{ $target }}"
              {{ if $external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ if eq .Identifier "donate" }}{{ partial "ui-icon.html" "donate" }}{{ end }}{{ .Name }}{{ if $external }} <span aria-hidden="true">↗</span>{{ end }}</a>
         </li>
