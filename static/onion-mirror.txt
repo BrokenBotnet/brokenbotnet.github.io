@@ -1,14 +1,19 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Issued: 21 December 2026 04:49:18 JST (UTC+09:00)
+Issued: 31 December 2026 02:53:46 JST (UTC+09:00)
 
-I hereby state that I operate and endorse the following Tor onion service addresses for the BrokenBotnet blog:
+I operate the BrokenBotnet blog and the Shinobi Public Archive. These are the only onion addresses I endorse for each site.
 
-Primary:    http://brokenbotqk7v7y3xpvr6ik7rofivu2dsr5rpkx6xons45reksaykuad.onion
-Fallback:   http://brokenbotcukepazwp3zhgxhh5jdklnm4kyxqduqrk5gxmh3xcmt7oad.onion
+BrokenBotnet Blog
+Clearnet:   https://brokenbotnet.com/
+Primary:    http://brokenbotqk7v7y3xpvr6ik7rofivu2dsr5rpkx6xons45reksaykuad.onion/
+Fallback:   http://brokenbotcukepazwp3zhgxhh5jdklnm4kyxqduqrk5gxmh3xcmt7oad.onion/
 
-These are the only .onion addresses I currently endorse as authentic for the BrokenBotnet blog. Any other .onion address claiming to be the BrokenBotnet blog is not affiliated with me.
+Shinobi Public Archive
+Clearnet:   https://archive.brokenbot.net/
+Primary:    http://archive.brokenbotqk7v7y3xpvr6ik7rofivu2dsr5rpkx6xons45reksaykuad.onion/
+Fallback:   http://archive.brokenbotcukepazwp3zhgxhh5jdklnm4kyxqduqrk5gxmh3xcmt7oad.onion/
 
 My OpenPGP key fingerprint is:
 
@@ -33,18 +38,18 @@ Messages claiming to be from me that are not signed by this key should be treate
 rE-Bo0t.bx1 (r3bo0tbx1)
 -----BEGIN PGP SIGNATURE-----
 
-iQJPBAEBCgA5FiEEM3J/U3fSlsMgr3BKs71hluHPv7QFAmsoMT8bFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwxAAoJELO9YZbhz7+0Ij8QAIuHjsMBfGOg/yOSB/R9
-9C1K+1AIYMqsFZjOLhWiZyiJMrvxycO1Eq0GyafoqDP7BtErbPLt5Md7Eb+w/anX
-ACiNHt7St6te2VESWpzcmKnLnjvVtDfBxp5nBRXGIS18VLKzzIsdY+YpkCkuuzFP
-KcZy3oHnJx7xdWCP2OGDBtcL6P5R30pxJHOfV8EDYFT0RELC8kF9Gr1Nl7KAdz/q
-B9YHwlLN+GulBPDFXmvbubc3BDgO0hQhQUmbJG/NC6GtDevBOUFoStJOqfO2N+ZE
-rVZmWyn4UzWVCplIjaKbT9Qhg85opqPAuy9cbwOnwoerIHHCNtP2VwoF+IRno3VN
-9VmggBGECQRylVGYI060+/DM427HlLrhWHFnmegEM3xED7ORrw+uMs9v8QmHtm38
-/o2Ggzhw8b/tb26racG4/kpPEDl2HAWzkrgBRScNJfkSadLesQbmiKLHjGkbVpyv
-2vQtFdYeaTtC1SX/85dr3yl+UkiKG1tnvJEYESHVDgfkBAQknYGVOAvLN1n/xwTt
-uBTAgPsbOn1KJTdgUCAvP4btcFErSEpT9cB/7nhQCR9wJ2jYRDKd/zjp0LyrUPBK
-X1pMmA0d2xCtiVkqlj3spmOVPbrjCxDUFoecoq0E93OWMX2iqxw6opjc89fYGjkh
-BMfBYWTAadsbqUmlJCq1aTbI
-=iner
+iQJPBAEBCgA5FiEEM3J/U3fSlsMgr3BKs71hluHPv7QFAms1RSsbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwxAAoJELO9YZbhz7+0NboP/3pDyQv+ayDG3IflqwVE
+Ldl/g22WmBzkMqpDolKm4iYRThNWOWouBR/VryGUO1T0JQ5WAXKqwjuoXAnDjp1M
+SAr8EcKL1ianoags/XJulDiUO75y4CpLlO252JDjQ08R22F4hGtoKtNMTlmak+8+
+4LtMdUGpsokC602GBQHfp0AaWrB0x9pEAmNn4M4Xbz8vvMgoh8XGzoT6E2wWVPiw
+RK49k9/CUUS4dLnHZzWyiTjJ/Jd8jA3rGi4x6tiGpFLzlj+xGygN3kWPd1+pmyr6
+OjcduKDtc7U9RPAQuigglQtZLAfkQN7ikwJw1tDN1TDREY0ZXctC4QdW7X9XuiXL
+avGp1xCH9TQGMV0D+TSoZCKTZq5AKrifUMSIr5UElvgRT4QkbcasTopKjKTp7CAh
+7OCu1wJxtrynER2ItYl8bl1j5wJEDjImdxUyaK8y45sOBslLWUk1z9WMECF0ZCxl
+Aou07Kyi6ulUwDCPUbMdW4shWAVUoj8Q0ybuzJtyAcH32mc6EarGUjCCl2C0pp+W
+XtPv+sOYxgZMnFbQ5Uyy+vv2Rj52eSBz+b/sMKK590VXnD19oLkEjuzRlo4hYMAD
+ky5U8yI8yvKPiop0zUxfCbuOEz8jOJziBaE5tJ3YplZ6ztadXQ3OLoQJbP9c3JUi
+ANMrtKBOYEfRRSWicClQ+AMe
+=4xXo
 -----END PGP SIGNATURE-----
