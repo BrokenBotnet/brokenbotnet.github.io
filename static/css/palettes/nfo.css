@@ -472,39 +472,66 @@
       pointer-events:none;
       background:repeating-linear-gradient(to bottom,transparent 0 3px,#0002 3px 4px);
     }
-    & [data-nav=home], & .quick-nav a:first-child { --glyph:0% }
-    & [data-nav=writing], & .quick-nav a:nth-child(2) { --glyph:10% }
-    & .quick-nav a:nth-child(3) { --glyph:20% }
-    & [data-open-contents] { --glyph:30% }
-    & [data-focus-mode] { --glyph:40% }
-    & [data-open-search] { --glyph:50% }
-    & [data-nav=whoami] { --glyph:60% }
-    & [data-nav=donate] { --glyph:70% }
-    & [data-nav=relays] { --glyph:80% }
-    & .back-to-top { --glyph:90% }
-    & .theme-switcher__label { --glyph:100%; color:var(--logo) }
-    @supports (mask-image:url("/icons/themes/nfo-nav.png")) {
-      & .back-to-top { font-size:0 }
-      & :is(.quick-nav,.back-to-top,.theme-switcher__label) :is(svg,i,img,span), & .nav-main-item .ui-icon--donate { display:none }
-      & :is(.quick-nav a,.quick-nav button,.back-to-top,.theme-switcher__label)::before {
+    & [data-nav=home] { --icon-x:0px }
+    & [data-nav=writing] { --icon-x:-16px }
+    & [data-nav=whoami] { --icon-x:-32px }
+    & [data-nav=donate], & .footer-link:has(.ui-icon--donate) { --icon-x:-48px }
+    & [data-nav=relays] { --icon-x:-64px }
+    & .footer-link:has(.ui-icon--pgp) { --icon-x:-80px }
+    & .theme-switcher__label { --icon-x:-96px }
+    & .footer-link--rss, & .reading-links__feed { --icon-x:-112px }
+    & .footer-link--onion { --icon-x:-128px }
+    & .footer-link--canary { --icon-x:-144px }
+    & #snowflake-title { --icon-x:-160px }
+    & .footer-link--source { --icon-x:-176px }
+    & .footer-link--verify { --icon-x:-240px }
+    & .nav-main-item .ui-icon--donate, & .theme-switcher__label :is(img,svg),
+    & .footer-link:not(.footer-link--mode) > [aria-hidden=true],
+    & .reading-links__feed .footer-link__icon, & #snowflake-title .ui-icon { display:none }
+    & .nav-main-item::before, & .theme-switcher__label::before,
+    & .footer-link:not(.footer-link--mode)::after, & .reading-links__feed::before, & #snowflake-title::before {
+      content:"";
+      display:inline-block;
+      flex:none;
+      order:-1;
+      width:16px;
+      height:16px;
+      background:url("/icons/themes/nfo-nav.png") var(--icon-x) 0 no-repeat;
+      image-rendering:pixelated;
+    }
+    @media (max-width:40rem) {
+      & .nav-main-item { flex-direction:column; gap:.2rem }
+      & [data-nav=relays] :is(.nav__external-icon,span) { display:none }
+    }
+    @supports (mask-image:url("/icons/themes/nfo-dock.png")) {
+      & .view-options [value=gallery] + span { --icon-x:-192px }
+      & .view-options [value=list] + span { --icon-x:-208px }
+      & .focus-button { --icon-x:-224px }
+      & :is(.view-options,.focus-button) .ui-icon { display:none }
+      & .view-options input + span::before, & .focus-button::before {
         content:"";
         display:block;
-        width:1.5rem;
-        height:1.5rem;
+        flex:none;
+        width:16px;
+        height:16px;
         background:currentColor;
-        mask:url("/icons/themes/nfo-nav.png") var(--glyph) center / 1100% 100% no-repeat;
-        image-rendering:pixelated;
+        mask:url("/icons/themes/nfo-nav.png") var(--icon-x) 0 no-repeat;
       }
-      @media (min-width:64rem) {
-        & .nav-main-item::before {
-          content:"";
-          width:1em;
-          height:1em;
-          background:currentColor;
-          color:var(--logo);
-          mask:url("/icons/themes/nfo-nav.png") var(--glyph) center / 1100% 100% no-repeat;
-          image-rendering:pixelated;
-        }
+      & .quick-nav a:first-child { --dock-x:0px }
+      & .quick-nav a:nth-child(2) { --dock-x:-24px }
+      & .quick-nav a:nth-child(3) { --dock-x:-48px }
+      & .quick-nav [data-open-contents] { --dock-x:-72px }
+      & .quick-nav [data-focus-mode] { --dock-x:-96px }
+      & .quick-nav [data-open-search] { --dock-x:-120px }
+      & .back-to-top { --dock-x:-144px; font-size:0 }
+      & :is(.quick-nav,.back-to-top) :is(svg,i,span) { display:none }
+      & :is(.quick-nav a,.quick-nav button,.back-to-top)::before {
+        content:"";
+        display:block;
+        width:24px;
+        height:24px;
+        background:currentColor;
+        mask:url("/icons/themes/nfo-dock.png") var(--dock-x) 0 no-repeat;
       }
     }
   }
