@@ -46,7 +46,7 @@
       root.dataset.system = system ? "on" : "off";
       committed = selected;
       endPreview();
-      picker.querySelector("summary").setAttribute("aria-label", `Change color theme. Current theme: ${theme.label}`);
+      picker.querySelector("summary").setAttribute("aria-label", (root.dataset.uiCurrentTheme || "Change color theme. Current theme: {theme}").replace("{theme}", theme.label));
       picker.querySelectorAll("input[name='color-theme']").forEach(input => {
         input.checked = input.value === (system ? "system" : selected);
       });
@@ -95,6 +95,15 @@
     picker.querySelector("summary").focus();
   });
   document.addEventListener("click", event => { if (!picker.contains(event.target)) picker.open = false; });
+  const languages = document.querySelector(".language-picker");
+  if (languages) {
+    languages.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !languages.open) return;
+      languages.open = false;
+      languages.querySelector("summary").focus();
+    });
+    document.addEventListener("click", event => { if (!languages.contains(event.target)) languages.open = false; });
+  }
   light.addEventListener("change", () => { if (root.dataset.system === "on") apply("color-theme", "system"); });
   const keys = ["color-theme", "accent", "typeface", "layout", ...Object.values(toggles)];
   const restore = () => {

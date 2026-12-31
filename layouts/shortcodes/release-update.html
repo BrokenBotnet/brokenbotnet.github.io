@@ -1,6 +1,9 @@
 {{- $release := .Site.GetPage (.Get "page") -}}
+{{- if not $release -}}
+  {{- range hugo.Sites -}}{{- if eq .Language.Lang "en" -}}{{- $release = .GetPage ($.Get "page") -}}{{- end -}}{{- end -}}
+{{- end -}}
 {{- if and $release (not $release.Draft) -}}
 <blockquote class="release-update">
-  <p><strong>Update, {{ (partial "site-time.html" $release.Date).Format "2 January 2006" }}:</strong> <a href="{{ partial "page-url.html" (dict "page" $release "nojs" (strings.HasPrefix .Page.RelPermalink "/nojs/")) }}">{{ .Get "label" }}</a> {{ .Inner | markdownify }}</p>
+  <p><strong>{{ i18n "updated" }}, {{ partial "date-display.html" (partial "site-time.html" $release.Date) }}:</strong> <a href="{{ partial "page-url.html" (dict "page" $release "nojs" (partial "is-nojs.html" .Page)) }}" lang="{{ $release.Language.Locale }}">{{ .Get "label" }}</a> {{ .Inner | markdownify }}</p>
 </blockquote>
 {{- end -}}

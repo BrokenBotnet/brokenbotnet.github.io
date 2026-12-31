@@ -36,7 +36,7 @@
     button.type = "button";
     button.className = "project-play";
     const name = art.closest(".project-card").querySelector("h3").textContent;
-    button.setAttribute("aria-label", "Play " + name + " illustration");
+    button.setAttribute("aria-label", art.closest(".project-card").dataset.playLabel || ("Play " + name + " illustration"));
     art.replaceWith(button);
     button.append(art);
 
@@ -67,7 +67,7 @@
   const finder = document.querySelector(".finder");
   const query = finder.querySelector("input");
   const status = finder.querySelector('[role="status"]');
-  const normalize = value => value.normalize("NFKC").toLowerCase().trim();
+  const normalize = value => value.normalize("NFKC").toLocaleLowerCase(document.documentElement.lang || "en-GB").trim();
   const results = [...finder.querySelectorAll("a")].map(link => ({
     link, text: normalize(link.textContent + " " + link.dataset.keywords)
   }));
@@ -78,7 +78,7 @@
       link.hidden = !terms.every(term => text.includes(term));
       if (!link.hidden) count++;
     }
-    status.textContent = count ? count + (count === 1 ? " article" : " articles") : "No articles found. Try another title or tag.";
+    status.textContent = count ? (count === 1 ? status.dataset.one : status.dataset.many).replace("{count}", new Intl.NumberFormat(document.documentElement.lang || "en-GB").format(count)) : status.dataset.empty;
   };
   const openSearch = () => {
     filter();

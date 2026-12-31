@@ -1,5 +1,5 @@
-{{- $isWhoami := eq .RelPermalink "/nojs/whoami/" -}}
-{{- $isDonate := eq .RelPermalink "/nojs/donate/" -}}
+{{- $isWhoami := eq .Path "/whoami" -}}
+{{- $isDonate := eq .Path "/donate" -}}
 {{- $isArticle := and .IsPage (eq .Section "posts") -}}
 {{- $isWritingArchive := and (eq .Section "posts") (not .IsPage) -}}
 {{- $isWritingTaxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
@@ -41,7 +41,7 @@
 {{- else if le $commandLength 3 -}}
   {{- $typingClass = "prompt__input--nojs-tiny" -}}
 {{- end -}}
-<nav class="page__nav main-nav main-nav--nojs" aria-label="Primary navigation">
+<nav class="page__nav main-nav main-nav--nojs" aria-label="{{ i18n "primary_nav" }}">
   <ul>
     <li class="nomarker page__brand">
       <div class="page__logo-inner">
@@ -56,11 +56,11 @@
           {{ end }}
           <span class="prompt__line{{ if $isArticle }} prompt__line--nojs-writing-final{{ end }}">
             <span class="prompt__identity">
-              <span class="prompt__bracket">[ </span><span class="prompt__user">r3bo0tbx1</span><span class="prompt__separator">@</span><span class="prompt__host">br🤖kenb🤖tnet</span><span class="prompt__path">:</span><span class="prompt__cwd">{{ if .IsHome }}<span class="prompt__home-current" aria-current="page">~</span>{{ else }}<a class="prompt__home-link" href="{{ $homeURL }}" aria-label="Go to the no-JavaScript home page" title="Home">~</a>{{ end }}{{ if $isWritingArchive }}/<span class="prompt__cwd-current" aria-current="page">writing</span>{{ else if $isWritingContext }}/<a class="prompt__cwd-link" href="{{ partial "page-url.html" (dict "page" (.Site.GetPage "/posts") "nojs" true) }}" aria-label="Open the no-JavaScript Writing archive">writing</a>{{ else if $isDonate }}/<span class="prompt__cwd-current" aria-current="page">donate</span>{{ end }}</span><span class="prompt__path">$</span><span class="prompt__bracket"> ]</span>
+              <span class="prompt__bracket">[ </span><span class="prompt__user">r3bo0tbx1</span><span class="prompt__separator">@</span><span class="prompt__host">br🤖kenb🤖tnet</span><span class="prompt__path">:</span><span class="prompt__cwd">{{ if .IsHome }}<a class="prompt__home-link prompt__home-current" href="{{ $homeURL }}" aria-current="page" aria-label="{{ i18n "home" }}">~</a>{{ else }}<a class="prompt__home-link" href="{{ $homeURL }}" aria-label="{{ i18n "home" }}" title="{{ i18n "home" }}">~</a>{{ end }}{{ if $isWritingArchive }}/<span class="prompt__cwd-current" aria-current="page">writing</span>{{ else if $isWritingContext }}/<a class="prompt__cwd-link" href="{{ partial "page-url.html" (dict "page" (.Site.GetPage "/posts") "nojs" true) }}" aria-label="{{ i18n "writing" }}">writing</a>{{ else if $isDonate }}/<span class="prompt__cwd-current" aria-current="page">donate</span>{{ end }}</span><span class="prompt__path">$</span><span class="prompt__bracket"> ]</span>
             </span>
             {{ if $isDonate }}
               <span class="prompt__node-sync prompt__node-sync--nojs">
-                <span class="visually-hidden prompt__node-sync-a11y">Bitcoin and Monero node synchronization commands</span>
+                <span class="visually-hidden prompt__node-sync-a11y">{{ i18n "node_sync" }}</span>
                 <span class="prompt__node-sync-step prompt__node-sync-step--bitcoin" aria-hidden="true"><span class="prompt__command prompt__command--context">bitcoin-cli getblockchaininfo</span><span class="prompt__cursor">_</span></span>
                 <span class="prompt__node-sync-step prompt__node-sync-step--monero" aria-hidden="true"><span class="prompt__command prompt__command--context">monerod sync_info</span><span class="prompt__cursor">_</span></span>
                 <span class="prompt__cursor prompt__node-sync-cursor" aria-hidden="true">_</span>
@@ -69,10 +69,11 @@
               {{ with $command }}<span class="prompt__input prompt__input--nojs {{ $typingClass }}{{ if $.IsHome }} prompt__input--nojs-home{{ end }}{{ if $isArticle }} prompt__input--nojs-writing-final{{ end }}"><span class="prompt__command prompt__command--context">{{ . }}</span><span class="prompt__cursor prompt__cursor--nojs" aria-hidden="true">_</span></span>{{ end }}
             {{ end }}
           </span>
-          {{ if $isWhoami }}<span class="prompt__output prompt__output--current prompt__output--nojs" aria-label="Whoami output: r3bo0tbx1">r3bo0tbx1<span class="prompt__cursor prompt__cursor--output" aria-hidden="true">_</span></span>{{ end }}
+          {{ if $isWhoami }}<span class="prompt__output prompt__output--current prompt__output--nojs" aria-label="{{ i18n "whoami" }} · r3bo0tbx1">r3bo0tbx1<span class="prompt__cursor prompt__cursor--output" aria-hidden="true">_</span></span>{{ end }}
         </span>
       </div>
     </li>
+    <li class="page__nav-controls"><ul class="nav-controls">
     {{- $currentPage := . -}}
     {{- range .Site.Menus.main -}}
       {{- $hideCurrentItem := or
@@ -92,10 +93,14 @@
         <li class="main-nav__item">
           <a data-nav="{{ .Identifier }}" class="nav-main-item"
              href="{{ $target }}"
-             {{ if $external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ if eq .Identifier "donate" }}{{ partial "ui-icon.html" "donate" }}{{ end }}{{ .Name }}{{ if $external }} <span aria-hidden="true">↗</span>{{ end }}</a>
+             {{ if $external }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ if eq .Identifier "donate" }}{{ partial "ui-icon.html" "donate" }}{{ end }}{{ i18n .Identifier }}{{ if $external }} <span aria-hidden="true">↗</span>{{ end }}</a>
         </li>
       {{- end -}}
     {{- end -}}
-    <li class="page__appearance">{{ partial "theme-switcher.html" . }}</li>
+    </ul></li>
+    <li class="page__preferences"><ul class="preferences-controls">
+      <li class="page__language">{{ partial "language-switcher.html" . }}</li>
+      <li class="page__appearance">{{ partial "theme-switcher.html" . }}</li>
+    </ul></li>
   </ul>
 </nav>

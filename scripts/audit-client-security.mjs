@@ -48,8 +48,8 @@ for (const file of (await walk(path.join(root, "public"))).filter((file) => file
   const html = await readFile(file, "utf8");
   const { errors, scripts, tags } = tokenizeHtml(html);
   const relativeFile = path.relative(root, file).split(path.sep).join("/");
-  const isNoJsPage = relativeFile.startsWith("public/nojs/");
-  const isShared404 = relativeFile === "public/404.html";
+  const isNoJsPage = /^public\/(?:ja\/|zh-hans\/|nl\/|ar\/|de\/|uk\/|ru\/|tr\/)?nojs\//.test(relativeFile);
+  const isShared404 = /^public\/(?:ja\/|zh-hans\/|nl\/|ar\/|de\/|uk\/|ru\/|tr\/)?404\.html$/.test(relativeFile);
   const mustBeScriptFree = isNoJsPage || isShared404;
   const usesSiteScript = scripts.some((script) => {
     const src = attributeValue(script, "src") ?? "";

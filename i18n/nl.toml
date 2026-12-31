@@ -1,0 +1,668 @@
+[home]
+other = "Home"
+
+[whoami]
+other = "Over mij"
+
+[writing]
+other = "Artikelen"
+
+[relays]
+other = "Relays"
+
+[donate]
+other = "Doneren"
+
+[languages]
+other = "Talen"
+
+[language_home]
+other = "Startpagina in deze taal"
+
+[skip_content]
+other = "Naar de inhoud"
+
+[about_navigation]
+other = "Over de auteur en paginanavigatie"
+
+[back_top]
+other = "Naar boven"
+
+[recent_writing]
+other = "Recente artikelen"
+
+[all_writing]
+other = "Alle artikelen"
+
+[active_projects]
+other = "Actieve projecten"
+
+[open_source]
+other = "Open source"
+
+[index]
+other = "Overzicht"
+
+[field_note]
+other = "Praktijknotitie"
+
+[identity_file]
+other = "Profiel"
+
+[updated]
+other = "Bijgewerkt"
+
+[min_read]
+other = "{{ .Count }} min leestijd"
+
+[focus_mode]
+other = "Focusmodus"
+
+[tags]
+other = "Tags"
+
+[previous]
+other = "Vorig artikel"
+
+[next]
+other = "Volgend artikel"
+
+[related]
+other = "Gerelateerde artikelen"
+
+[on_page]
+other = "Op deze pagina"
+
+[read_more]
+other = "Lees meer"
+
+[show_less]
+other = "Minder tonen"
+
+[view_all]
+other = "Alles bekijken"
+
+[more_profiles]
+other = "Meer profielen"
+
+[layout]
+other = "Weergave"
+
+[gallery]
+other = "Galerij"
+
+[list]
+other = "Lijst"
+
+[browse_tags]
+other = "Bladeren op tag"
+
+[search_writing]
+other = "Artikelen zoeken"
+
+[filter_tag]
+other = "Filter op tag"
+
+[all_tags]
+other = "Alle tags"
+
+[search_placeholder]
+other = "Titel, samenvatting of tag"
+
+[project_stats]
+other = "Projectstatistieken laatst gecontroleerd op"
+
+[en_archive]
+other = "Lees het volledige Engelse archief"
+
+[translation_notice]
+other = "Vertalingen worden per artikel toegevoegd; de overige artikelen zijn in het Engels beschikbaar."
+
+[nojs_notice]
+other = "JavaScript is uitgeschakeld. Open nu de versie zonder JavaScript."
+
+
+[nojs_disabled]
+other = "JavaScript is uitgeschakeld. Over 5 seconden word je doorgestuurd."
+
+[nojs_version]
+other = "versie zonder JavaScript"
+
+[primary_nav]
+other = "Hoofdnavigatie"
+
+[footer_nav]
+other = "Voettekstnavigatie"
+
+[built_with]
+other = "Gebouwd met"
+
+[standard]
+other = "Standaard"
+
+[source]
+other = "Broncode"
+
+[primary]
+other = "Primair"
+
+[fallback]
+other = "Reserve"
+
+[verify]
+other = "Verifiëren"
+
+[more_writing]
+other = "Meer artikelen"
+
+[full_archive]
+other = "Volledig Engelstalig archief"
+
+[network_support]
+other = "Steun het netwerk"
+
+[donation_methods]
+other = "Donatiemethoden"
+
+[copy_address]
+other = "Adres kopiëren"
+
+[open_wallet]
+other = "Wallet openen"
+
+[check_first]
+other = "Controleer vóór verzending!"
+
+[crypto_notice]
+other = "Cryptotransacties kunnen niet worden teruggedraaid. Controleer het netwerk en vergelijk het volledige adres met de QR-inhoud voordat je geld verstuurt."
+
+[support_ecosystem]
+other = "Steun voor het bredere ecosysteem"
+
+[orgs_support]
+other = "Organisaties die ik steun"
+
+[org_notice]
+other = "Deze organisaties helpen privacy, digitale rechten, veilige communicatie, persvrijheid, anonimiteit en toegang tot betrouwbare opensourcetools te beschermen. Je kunt ze rechtstreeks steunen via hun officiële donatiepagina’s."
+
+[donate_directly]
+other = "Rechtstreeks doneren"
+
+[contrib_costs]
+other = "Bijdragen helpen de doorlopende infrastructuur- en ontwikkelkosten te dekken."
+
+[public_relays]
+other = "Openbare Tor-relays en bridges"
+
+[server_costs]
+other = "Server- en bandbreedtekosten"
+
+[monitoring]
+other = "Monitoring en onderhoud"
+
+[oss_dev]
+other = "Opensourceontwikkeling"
+
+
+[about_description]
+other = "Onafhankelijk beveiligingsonderzoeker, Linux-liefhebber, privacyvoorvechter en beheerder van Shinobi Relays en openbare Tor-infrastructuur."
+
+[tor-guard-relay_kind]
+other = "Opensourcecontainer"
+
+[shinobi-relays_kind]
+other = "Privacy-infrastructuur"
+
+[tor-guard-relay_desc]
+other = "Een beveiligde Tor-container voor guards, middle relays, exits en obfs4-bridges, met diagnostiek voor beheerders en automatische releases."
+
+[shinobi-relays_desc]
+other = "Een openbaar dashboard voor mijn Tor-bridges en relays, met de actuele consensusstatus gescheiden van de geconfigureerde rollen."
+
+[nodes]
+other = "Nodes"
+
+[platforms]
+other = "Platforms"
+
+[countries]
+other = "Landen"
+
+[registry_pulls]
+other = "Registerdownloads"
+
+[latest_release]
+other = "Nieuwste release"
+
+[project_details]
+other = "Projectdetails"
+
+[public_relays_label]
+other = "openbare relays"
+
+[bridges_label]
+other = "bridges"
+
+[as_label]
+other = "autonome systemen"
+
+[builds]
+other = "Builds"
+
+[dashboard]
+other = "Live dashboard"
+
+[release_notes]
+other = "Releasenotities"
+
+[appearance]
+other = "Weergave"
+
+[theme_reset]
+other = "Kleuren herstellen"
+
+[accent]
+other = "Accent"
+
+[presets]
+other = "Voorinstellingen"
+
+[reading_font]
+other = "Leeslettertype"
+
+[crt]
+other = "CRT-scanlijnen"
+
+[background_relays]
+other = "Relays op de achtergrond"
+
+[reduce_motion]
+other = "Minder beweging"
+
+[narrow_column]
+other = "Smallere leeskolom"
+
+[auto]
+other = "Automatisch"
+
+[light]
+other = "Licht"
+
+[dark]
+other = "Donker"
+
+[not_found]
+other = "Pagina niet gevonden"
+
+[broken_link]
+other = "Deze link lijkt niet meer te werken. Zoek je een artikel? Blader dan op tag door het archief."
+
+[browse_writing]
+other = "Artikelen bekijken"
+
+[back_home]
+other = "Terug naar home"
+
+[snowflake_heading]
+other = "Help censuur omzeilen"
+
+[snowflake_copy]
+other = "Schakel Snowflake in om mensen te helpen privé te surfen via Tor. Laat dit tabblad open terwijl je je verbinding deelt."
+
+[pinned]
+other = "Vastgezet"
+
+[read_story]
+other = "Lees het verhaal"
+
+[donate-bitcoin]
+other = "Steun de relays en het opensourcewerk met Bitcoin."
+
+[donate-monero]
+other = "Steun de relays en het opensourcewerk met Monero."
+
+[donate-tor]
+other = "Privacy en verzet tegen censuur."
+
+[donate-tails]
+other = "Draagbare privacy- en anonimiteitstools."
+
+[donate-whonix]
+other = "Privacy, beveiliging en anonimiteit."
+
+[donate-qubes]
+other = "Beveiliging door compartimentalisatie."
+
+[donate-grapheneos]
+other = "Een privé en veilig mobiel besturingssysteem."
+
+[donate-signal]
+other = "Privé en veilige communicatie."
+
+[donate-eff]
+other = "Burgerlijke vrijheden in de digitale wereld."
+
+[donate-fpf]
+other = "Persvrijheid, journalisten en vertrouwelijke bronnen."
+
+[donate-riseup]
+other = "Autonome communicatie voor mensen die zich inzetten voor maatschappelijke verandering."
+
+[donate-privacy-guides]
+other = "Onafhankelijk privacyonderwijs en advies."
+
+
+[snowflake_title]
+other = "Een Tor Snowflake-proxy uitvoeren in deze browser"
+
+[quick_nav]
+other = "Snelle navigatie"
+
+[close_search]
+other = "Zoeken sluiten"
+
+[close_contents]
+other = "Inhoudsopgave sluiten"
+
+[article_one]
+other = "{count} artikel"
+
+[article_many]
+other = "{count} artikelen"
+
+[search_empty]
+other = "Geen artikelen gevonden. Probeer een andere titel of tag."
+
+[rss_feed]
+other = "RSS-feed"
+
+[primary_tooltip]
+other = "Primaire onion-mirror in Tor Browser"
+
+[fallback_tooltip]
+other = "Reserve-onion-mirror in Tor Browser"
+
+[verify_tooltip]
+other = "Verifieer de ondertekende lijst met onion-mirrors"
+
+[canary_tooltip]
+other = "Lees de ondertekende warrant canary"
+
+[canary]
+other = "Canary"
+
+[source_tooltip]
+other = "Broncode van deze site op GitHub"
+
+[legend_tooltip]
+other = "Relaykleuren en voorbeeldroutes van Tor"
+
+[legend_title]
+other = "Relaykleuren"
+
+[legend_bridge]
+other = "Bridge"
+
+[legend_middle]
+other = "Middenrelay"
+
+[legend_guard]
+other = "Guard"
+
+[legend_exit]
+other = "Exitrelay"
+
+[legend_hint]
+other = "Alleen ter illustratie. Beweeg over of tik bij een knooppunt om een route te volgen; posities, afstanden en activiteit geven niet het actuele Tor-netwerk weer."
+
+[legend_route]
+other = "Webcircuit: Guard of Bridge → Middenrelay → Exitrelay. Onion-diensten blijven binnen het Tor-netwerk en gebruiken geen exitrelays."
+
+[display_mode]
+other = "Weergavemodus"
+
+[accent_default]
+other = "Standaard"
+
+[accent_mint]
+other = "Mint"
+
+[accent_sky]
+other = "Hemelsblauw"
+
+[accent_violet]
+other = "Violet"
+
+[accent_rose]
+other = "Roze"
+
+[accent_coral]
+other = "Koraal"
+
+[accent_gold]
+other = "Goud"
+
+[type_theme]
+other = "Thema"
+
+[type_sans]
+other = "Schreefloos"
+
+[type_serif]
+other = "Met schreef"
+
+[type_mono]
+other = "Monospace"
+
+[current_theme]
+other = "Kleurthema wijzigen. Huidig thema: {theme}"
+
+[copy]
+other = "Kopiëren"
+
+[copied]
+other = "Gekopieerd"
+
+[copy_failed]
+other = "Kopiëren mislukt"
+
+[copy_code]
+other = "Code naar klembord kopiëren"
+
+[image_preview]
+other = "Afbeeldingsvoorbeeld"
+
+[open_image]
+other = "Afbeelding openen"
+
+[close_image]
+other = "Afbeeldingsvoorbeeld sluiten"
+
+[close]
+other = "Sluiten"
+
+[image_controls]
+other = "Afbeeldingsbediening"
+
+[previous_image]
+other = "Vorige afbeelding"
+
+[next_image]
+other = "Volgende afbeelding"
+
+[zoom_out]
+other = "Uitzoomen"
+
+[zoom_in]
+other = "Inzoomen"
+
+[reset_zoom]
+other = "Zoom herstellen"
+
+[link_section]
+other = "Link naar dit onderdeel"
+
+[scroll_table]
+other = "Schuifbare gegevenstabel"
+
+[opens_tab]
+other = "opent in een nieuw tabblad"
+
+[profile_links]
+other = "Belangrijkste profielen en contactlinks"
+
+[other_profiles]
+other = "Meer sociale profielen"
+
+[read_article]
+other = "Lees"
+
+[page_sections]
+other = "Paginaonderdelen"
+
+[pgp_download]
+other = "Download mijn OpenPGP-sleutel"
+
+[pgp_public]
+other = "OpenPGP-publieke sleutel"
+
+[contact_email]
+other = "E-mail"
+
+[hugo_generator]
+other = "Hugo-generator voor statische websites"
+
+[risotto_github]
+other = "risotto-thema op GitHub"
+
+[nfo_end]
+other = "EINDE VAN HET BESTAND"
+
+[donation_safety]
+other = "Veiligheidsadvies bij donaties"
+
+[image_actions]
+other = "Bediening van de afbeeldingsvoorvertoning"
+
+[image_full]
+other = "Afbeelding op volledige resolutie openen"
+
+[image_return]
+other = "Terug naar de afbeelding"
+
+[project_badges]
+other = "Tor Guard Relay-badges voor builds, releases, platforms en register"
+
+[project_links]
+other = "Status en links van Tor Guard Relay"
+
+[project_build]
+other = "Buildworkflow van Tor Guard Relay"
+
+[project_release]
+other = "Nieuwste release van Tor Guard Relay"
+
+[project_platforms]
+other = "Containerplatforms van Tor Guard Relay"
+
+[project_registry]
+other = "Tor Guard Relay op Docker Hub"
+
+[workflow]
+other = "Workflow"
+
+[release]
+other = "Release"
+
+[tag_diversity]
+other = "diversiteit"
+
+[tag_networking]
+other = "netwerken"
+
+[tag_infrastructure]
+other = "infrastructuur"
+
+[tag_operations]
+other = "beheer"
+
+[tag_cryptography]
+other = "cryptografie"
+
+[tag_monitoring]
+other = "monitoring"
+
+[tag_health_checks]
+other = "gezondheidscontroles"
+
+[tag_self_hosting]
+other = "zelfhosting"
+
+[tag_privacy]
+other = "privacy"
+
+[tag_exit_relay]
+other = "exitrelay"
+
+[tag_abuse_handling]
+other = "afhandeling van misbruik"
+
+[tag_open_source]
+other = "open source"
+
+[tag_automation]
+other = "automatisering"
+
+[tag_security]
+other = "beveiliging"
+
+[tag_backups]
+other = "back-ups"
+
+[tag_onion_service]
+other = "oniondienst"
+
+[tag_relay]
+other = "relay"
+
+[nojs_open_link]
+other = "Open nu de versie zonder JavaScript."
+
+[profile_art]
+other = "Profielillustratie van rE-Bo0t.bx1"
+
+[play_illustration]
+other = "Illustratie van {name} afspelen"
+
+[node_sync]
+other = "Synchronisatieopdrachten voor Bitcoin- en Monero-nodes"
+
+[donate_to]
+other = "Rechtstreeks doneren aan {name}"
+
+[supporter_badge]
+other = "Steunbadge voor {name}"
+
+[rss_title]
+other = "{title} op {site}"
+
+[rss_description]
+other = "Recente bijdragen in {title} op {site}"
+
+[site_image_alt]
+other = "Br🤖ken B🤖tnet: beveiligingsonderzoek, opensource-infrastructuur en Tor"
+
+[donate_network]
+other = "{name}-netwerk"
+
+[donate_qr]
+other = "QR-code voor een donatie in {name}"
+
+[donate_address]
+other = "{name}-adres"
+
+[copy_currency_address]
+other = "{name}-adres kopiëren"
+
+[nfo_tooltip]
+other = "NFO · Tekstmodus in amber en cyaan"

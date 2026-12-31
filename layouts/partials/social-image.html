@@ -1,6 +1,6 @@
 {{- $path := .Params.image | default .Site.Params.socialImage -}}
 {{- $url := $path | absURL -}}
-{{- $alt := .Params.image_alt | default .Site.Params.socialImageAlt -}}
+{{- $alt := .Params.image_alt | default (i18n "site_image_alt") -}}
 {{- $width := .Params.image_width | default 1200 -}}
 {{- $height := .Params.image_height | default 630 -}}
 {{- with resources.Get (strings.TrimPrefix "/" $path) -}}

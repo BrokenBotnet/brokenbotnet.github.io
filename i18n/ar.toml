@@ -1,0 +1,669 @@
+[home]
+other = "الرئيسية"
+
+[whoami]
+other = "نبذة عني"
+
+[writing]
+other = "المقالات"
+
+[relays]
+other = "عُقد الترحيل"
+
+[donate]
+other = "التبرّع"
+
+[languages]
+other = "اللغات"
+
+[language_home]
+other = "الصفحة الرئيسية بهذه اللغة"
+
+[skip_content]
+other = "انتقل إلى المحتوى"
+
+[about_navigation]
+other = "نبذة عن الكاتب والتنقّل في الصفحة"
+
+[back_top]
+other = "العودة إلى الأعلى"
+
+[recent_writing]
+other = "أحدث المقالات"
+
+[all_writing]
+other = "جميع المقالات"
+
+[active_projects]
+other = "المشاريع النشطة"
+
+[open_source]
+other = "مفتوح المصدر"
+
+[index]
+other = "الفهرس"
+
+[field_note]
+other = "ملاحظات من الميدان"
+
+[identity_file]
+other = "الملف الشخصي"
+
+[updated]
+other = "آخر تحديث"
+
+[min_read]
+one = "دقيقة واحدة للقراءة"
+two = "دقيقتان للقراءة"
+few = "{{ .Count }} دقائق للقراءة"
+many = "{{ .Count }} دقيقة للقراءة"
+other = "{{ .Count }} دقيقة للقراءة"
+
+[focus_mode]
+other = "وضع التركيز"
+
+[tags]
+other = "الوسوم"
+
+[previous]
+other = "المقال السابق"
+
+[next]
+other = "المقال التالي"
+
+[related]
+other = "مقالات ذات صلة"
+
+[on_page]
+other = "في هذه الصفحة"
+
+[read_more]
+other = "اقرأ المزيد"
+
+[show_less]
+other = "عرض أقل"
+
+[view_all]
+other = "عرض الكل"
+
+[more_profiles]
+other = "مزيد من الحسابات"
+
+[layout]
+other = "طريقة العرض"
+
+[gallery]
+other = "معرض"
+
+[list]
+other = "قائمة"
+
+[browse_tags]
+other = "تصفّح حسب الوسم"
+
+[search_writing]
+other = "ابحث في المقالات"
+
+[filter_tag]
+other = "تصفية حسب الوسم"
+
+[all_tags]
+other = "جميع الوسوم"
+
+[search_placeholder]
+other = "العنوان أو الملخّص أو الوسم"
+
+[project_stats]
+other = "آخر تحقق من إحصاءات المشاريع في"
+
+[en_archive]
+other = "اقرأ أرشيف المقالات الكامل بالإنجليزية"
+
+[translation_notice]
+other = "تُضاف الترجمات تباعًا لكل مقال. أما بقية المقالات فما زالت متاحة باللغة الإنجليزية."
+
+[nojs_notice]
+other = "جافاسكربت معطّل. افتح النسخة التي تعمل دون جافاسكربت الآن."
+
+[nojs_disabled]
+other = "جافاسكربت معطّل. ستتم إعادة التوجيه بعد خمس ثوانٍ."
+
+[nojs_version]
+other = "النسخة دون جافاسكربت"
+
+[primary_nav]
+other = "التنقّل الرئيسي"
+
+[footer_nav]
+other = "روابط التذييل"
+
+[built_with]
+other = "بُني باستخدام"
+
+[standard]
+other = "النسخة العادية"
+
+[source]
+other = "الكود المصدري"
+
+[primary]
+other = "المرآة الأساسية"
+
+[fallback]
+other = "المرآة الاحتياطية"
+
+[verify]
+other = "تحقّق"
+
+[more_writing]
+other = "مزيد من المقالات"
+
+[full_archive]
+other = "الأرشيف الكامل بالإنجليزية"
+
+[network_support]
+other = "ادعم الشبكة"
+
+[donation_methods]
+other = "طرق التبرّع"
+
+[copy_address]
+other = "نسخ العنوان"
+
+[open_wallet]
+other = "فتح المحفظة"
+
+[check_first]
+other = "تحقّق قبل الإرسال!"
+
+[crypto_notice]
+other = "لا يمكن التراجع عن معاملات العملات الرقمية. تأكّد من الشبكة وقارن العنوان الكامل بمحتوى رمز QR قبل إرسال الأموال."
+
+[support_ecosystem]
+other = "دعم المنظومة الأوسع"
+
+[orgs_support]
+other = "منظمات أدعمها"
+
+[org_notice]
+other = "تساهم هذه المنظمات في حماية الخصوصية والحقوق الرقمية والتواصل الآمن وحرية الصحافة وإخفاء الهوية والوصول إلى أدوات مفتوحة المصدر موثوقة. يمكنك دعمها مباشرةً عبر صفحات التبرّع الرسمية الخاصة بها."
+
+[donate_directly]
+other = "تبرّع مباشرةً"
+
+[contrib_costs]
+other = "تساعد المساهمات في تغطية تكاليف البنية التحتية والتطوير المستمرة."
+
+[public_relays]
+other = "عُقد Tor العامة والجسور"
+
+[server_costs]
+other = "تكاليف الخوادم وعرض النطاق"
+
+[monitoring]
+other = "المراقبة والصيانة"
+
+[oss_dev]
+other = "تطوير البرمجيات مفتوحة المصدر"
+
+[about_description]
+other = "باحث أمني مستقل، ومهتم بلينكس، ومدافع عن الخصوصية، ومشغّل شبكة Shinobi Relays والبنية التحتية العامة لـ Tor."
+
+[tor-guard-relay_kind]
+other = "حاوية مفتوحة المصدر"
+
+[shinobi-relays_kind]
+other = "بنية تحتية للخصوصية"
+
+[tor-guard-relay_desc]
+other = "حاوية Tor متعددة الأدوار ومعزّزة أمنيًا لعُقد الحراسة والترحيل الوسيط والخروج وجسور obfs4، مع أدوات تشخيص للمشغّلين وإصدارات آلية."
+
+[shinobi-relays_desc]
+other = "لوحة شفافية عامة للجسور وعُقد Tor التي أشغّلها، تفصل بين حالتها الآنية في وثيقة توافق الشبكة والأدوار المُعدّة مسبقًا."
+
+[nodes]
+other = "العُقد"
+
+[platforms]
+other = "المنصّات"
+
+[countries]
+other = "الدول"
+
+[registry_pulls]
+other = "مرات تنزيل صور الحاوية"
+
+[latest_release]
+other = "أحدث إصدار"
+
+[project_details]
+other = "تفاصيل المشروع"
+
+[public_relays_label]
+other = "عُقد ترحيل عامة"
+
+[bridges_label]
+other = "جسور"
+
+[as_label]
+other = "أنظمة مستقلة"
+
+[builds]
+other = "عمليات البناء"
+
+[dashboard]
+other = "اللوحة الحيّة"
+
+[release_notes]
+other = "ملاحظات الإصدار"
+
+[appearance]
+other = "المظهر"
+
+[theme_reset]
+other = "إعادة ضبط الألوان"
+
+[accent]
+other = "لون التمييز"
+
+[presets]
+other = "الإعدادات المسبقة"
+
+[reading_font]
+other = "خط القراءة"
+
+[crt]
+other = "خطوط شاشة CRT"
+
+[background_relays]
+other = "عُقد الترحيل في الخلفية"
+
+[reduce_motion]
+other = "تقليل الحركة"
+
+[narrow_column]
+other = "تضييق عمود القراءة"
+
+[auto]
+other = "تلقائي"
+
+[light]
+other = "فاتح"
+
+[dark]
+other = "داكن"
+
+[not_found]
+other = "الصفحة غير موجودة"
+
+[broken_link]
+other = "يبدو أن هذا الرابط لا يعمل. إذا كنت تبحث عن مقال، جرّب تصفّح الأرشيف حسب الوسوم."
+
+[browse_writing]
+other = "تصفّح المقالات"
+
+[back_home]
+other = "العودة للرئيسية"
+
+[snowflake_heading]
+other = "ساعد في تجاوز الرقابة"
+
+[snowflake_copy]
+other = "فعّل Snowflake لتساعد الآخرين على التصفّح بخصوصية عبر Tor. أبقِ علامة التبويب مفتوحة أثناء مشاركة اتصالك."
+
+[pinned]
+other = "مثبّت"
+
+[read_story]
+other = "اقرأ المقال"
+
+[donate-bitcoin]
+other = "ادعم شبكة العُقد والعمل المستمر على البرمجيات مفتوحة المصدر باستخدام Bitcoin."
+
+[donate-monero]
+other = "ادعم شبكة العُقد والعمل المستمر على البرمجيات مفتوحة المصدر باستخدام Monero."
+
+[donate-tor]
+other = "الخصوصية ومقاومة الرقابة."
+
+[donate-tails]
+other = "أدوات الخصوصية وإخفاء الهوية المحمولة."
+
+[donate-whonix]
+other = "الخصوصية والأمان وإخفاء الهوية."
+
+[donate-qubes]
+other = "الأمان من خلال عزل المكوّنات."
+
+[donate-grapheneos]
+other = "نظام تشغيل للهواتف يركّز على الأمان والخصوصية."
+
+[donate-signal]
+other = "تواصل خاص وآمن."
+
+[donate-eff]
+other = "الحريات المدنية في العالم الرقمي."
+
+[donate-fpf]
+other = "حرية الصحافة وحماية الصحفيين والمصادر السرية."
+
+[donate-riseup]
+other = "تواصل مستقل للناشطين من أجل التغيير الاجتماعي."
+
+[donate-privacy-guides]
+other = "إرشادات وتعليم مستقلان حول الخصوصية."
+
+[snowflake_title]
+other = "شغّل وسيط Tor Snowflake من هذا المتصفح"
+
+[quick_nav]
+other = "التنقل السريع"
+
+[close_search]
+other = "إغلاق البحث"
+
+[close_contents]
+other = "إغلاق الفهرس"
+
+[article_one]
+other = "عدد المقالات: {count}"
+
+[article_many]
+other = "عدد المقالات: {count}"
+
+[search_empty]
+other = "لم يُعثر على مقالات. جرّب عنواناً أو وسماً آخر."
+
+[rss_feed]
+other = "تغذية RSS"
+
+[primary_tooltip]
+other = "افتح مرآة onion الأساسية في متصفح Tor"
+
+[fallback_tooltip]
+other = "افتح مرآة onion الاحتياطية في متصفح Tor"
+
+[verify_tooltip]
+other = "تحقّق من قائمة مرايا onion الموقّعة"
+
+[canary_tooltip]
+other = "اقرأ بيان التحذير الموقّع (warrant canary)"
+
+[canary]
+other = "بيان التحذير"
+
+[source_tooltip]
+other = "الشيفرة المصدرية لهذا الموقع على GitHub"
+
+[legend_tooltip]
+other = "ألوان عُقد الترحيل وأمثلة لمسارات Tor"
+
+[legend_title]
+other = "ألوان عُقد الترحيل"
+
+[legend_bridge]
+other = "جسر"
+
+[legend_middle]
+other = "عقدة وسيطة"
+
+[legend_guard]
+other = "عقدة حارسة"
+
+[legend_exit]
+other = "عقدة خروج"
+
+[legend_hint]
+other = "للتوضيح فقط. مرّر المؤشر أو المس بالقرب من عقدة لتتبّع مسار؛ لا تمثل المواضع والمسافات والنشاط شبكة Tor الفعلية."
+
+[legend_route]
+other = "مسار الويب: عقدة حارسة أو جسر، ثم عقدة وسيطة، ثم عقدة خروج. تبقى خدمات onion داخل شبكة Tor ولا تستخدم عُقد الخروج."
+
+[display_mode]
+other = "وضع العرض"
+
+[accent_default]
+other = "افتراضي"
+
+[accent_mint]
+other = "نعناعي"
+
+[accent_sky]
+other = "سماوي"
+
+[accent_violet]
+other = "بنفسجي"
+
+[accent_rose]
+other = "وردي"
+
+[accent_coral]
+other = "مرجاني"
+
+[accent_gold]
+other = "ذهبي"
+
+[type_theme]
+other = "خط السمة"
+
+[type_sans]
+other = "بلا زوائد"
+
+[type_serif]
+other = "بزوائد"
+
+[type_mono]
+other = "أحادي المسافة"
+
+[current_theme]
+other = "غيّر سمة الألوان. السمة الحالية: {theme}"
+
+[copy]
+other = "نسخ"
+
+[copied]
+other = "تم النسخ"
+
+[copy_failed]
+other = "تعذّر النسخ"
+
+[copy_code]
+other = "انسخ الشيفرة إلى الحافظة"
+
+[image_preview]
+other = "معاينة الصورة"
+
+[open_image]
+other = "افتح الصورة"
+
+[close_image]
+other = "أغلق معاينة الصورة"
+
+[close]
+other = "إغلاق"
+
+[image_controls]
+other = "عناصر التحكّم بالصورة"
+
+[previous_image]
+other = "الصورة السابقة"
+
+[next_image]
+other = "الصورة التالية"
+
+[zoom_out]
+other = "تصغير"
+
+[zoom_in]
+other = "تكبير"
+
+[reset_zoom]
+other = "إعادة ضبط التكبير"
+
+[link_section]
+other = "رابط إلى هذا القسم"
+
+[scroll_table]
+other = "جدول بيانات قابل للتمرير"
+
+[opens_tab]
+other = "يفتح في علامة تبويب جديدة"
+
+[profile_links]
+other = "الحسابات الأساسية وروابط التواصل"
+
+[other_profiles]
+other = "مزيد من الحسابات الاجتماعية"
+
+[read_article]
+other = "اقرأ"
+
+[page_sections]
+other = "أقسام الصفحة"
+
+[pgp_download]
+other = "نزّل مفتاح OpenPGP العام الخاص بي"
+
+[pgp_public]
+other = "مفتاح OpenPGP العام"
+
+[contact_email]
+other = "البريد الإلكتروني"
+
+[hugo_generator]
+other = "مولّد المواقع الثابتة Hugo"
+
+[risotto_github]
+other = "قالب risotto على GitHub"
+
+[nfo_end]
+other = "نهاية الملف"
+
+[donation_safety]
+other = "تنبيه أمان التبرعات"
+
+[image_actions]
+other = "عناصر التحكم في معاينة الصورة"
+
+[image_full]
+other = "افتح الصورة بدقتها الأصلية"
+
+[image_return]
+other = "عُد إلى الصورة"
+
+[project_badges]
+other = "شارات بناء وإصدار ومنصات وسجل حاويات Tor Guard Relay"
+
+[project_links]
+other = "حالة مشروع Tor Guard Relay وروابطه"
+
+[project_build]
+other = "سير عمل بناء Tor Guard Relay"
+
+[project_release]
+other = "أحدث إصدار من Tor Guard Relay"
+
+[project_platforms]
+other = "منصات حاوية Tor Guard Relay"
+
+[project_registry]
+other = "مشروع Tor Guard Relay على Docker Hub"
+
+[workflow]
+other = "سير العمل"
+
+[release]
+other = "الإصدار"
+
+[tag_diversity]
+other = "التنوع"
+
+[tag_networking]
+other = "الشبكات"
+
+[tag_infrastructure]
+other = "البنية التحتية"
+
+[tag_operations]
+other = "التشغيل"
+
+[tag_cryptography]
+other = "التشفير"
+
+[tag_monitoring]
+other = "المراقبة"
+
+[tag_health_checks]
+other = "فحوص السلامة"
+
+[tag_self_hosting]
+other = "الاستضافة الذاتية"
+
+[tag_privacy]
+other = "الخصوصية"
+
+[tag_exit_relay]
+other = "عقدة خروج"
+
+[tag_abuse_handling]
+other = "معالجة بلاغات الإساءة"
+
+[tag_open_source]
+other = "المصدر المفتوح"
+
+[tag_automation]
+other = "الأتمتة"
+
+[tag_security]
+other = "الأمن"
+
+[tag_backups]
+other = "النسخ الاحتياطية"
+
+[tag_onion_service]
+other = "خدمة Onion"
+
+[tag_relay]
+other = "عقدة ترحيل"
+
+[nojs_open_link]
+other = "افتح النسخة الخالية من JavaScript الآن."
+
+[profile_art]
+other = "الصورة الشخصية لـ rE-Bo0t.bx1"
+
+[play_illustration]
+other = "شغّل الرسم المتحرك لـ {name}"
+
+[node_sync]
+other = "أوامر مزامنة عُقد Bitcoin وMonero"
+
+[donate_to]
+other = "تبرّع مباشرةً إلى {name}"
+
+[supporter_badge]
+other = "شارة دعم {name}"
+
+[rss_title]
+other = "{title} على {site}"
+
+[rss_description]
+other = "أحدث محتوى {title} على {site}"
+
+[site_image_alt]
+other = "Br🤖ken B🤖tnet: أبحاث الأمن والبنية التحتية مفتوحة المصدر وTor"
+
+[donate_network]
+other = "شبكة {name}"
+
+[donate_qr]
+other = "رمز QR للتبرع بعملة {name}"
+
+[donate_address]
+other = "عنوان {name}"
+
+[copy_currency_address]
+other = "نسخ عنوان {name}"
+
+[nfo_tooltip]
+other = "NFO · وضع نصي باللونين الكهرماني والسماوي"

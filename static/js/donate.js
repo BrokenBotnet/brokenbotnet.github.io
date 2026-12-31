@@ -78,9 +78,9 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText(button.dataset.address);
         button.classList.add("is-copied");
-        label.textContent = "Copied";
+        label.textContent = document.documentElement.dataset.uiCopied || "Copied";
       } catch {
-        label.textContent = "Copy Failed";
+        label.textContent = document.documentElement.dataset.uiCopyFailed || "Copy Failed";
       }
 
       window.setTimeout(() => {

@@ -16,6 +16,14 @@ for (const file of (await walk(root)).filter((file) => file.endsWith(".html"))) 
   pages++;
   const switchers = tags.filter((tag) => !tag.closing && hasClass(tag, "theme-switcher"));
   assert.equal(switchers.length, 1, `${file}: duplicate appearance controls`);
+  const languagePickers = tags.filter((tag) => !tag.closing && hasClass(tag, "language-picker"));
+  assert.equal(languagePickers.length, 1, file + ": missing or duplicate language picker");
+  const namedDetails = tags.filter((tag) => !tag.closing && tag.name === "details" && attributeValue(tag, "name") != null);
+  assert.equal(namedDetails.length, 2, file + ": unexpected named disclosure group");
+  for (const picker of [switchers[0], languagePickers[0]]) {
+    assert.equal(picker.name, "details", file);
+    assert.equal(attributeValue(picker, "name"), "header-preferences", file + ": missing native picker exclusivity");
+  }
   const headerStart = tags.findIndex((tag) => !tag.closing && hasClass(tag, "page__header"));
   const headerEnd = tags.findIndex((tag, index) => index > headerStart && tag.closing && tag.name === "header");
   const switcherIndex = tags.indexOf(switchers[0]);
@@ -23,7 +31,9 @@ for (const file of (await walk(root)).filter((file) => file.endsWith(".html"))) 
   assert(tags.some((tag) => tag.name === "img" && hasClass(tag, "theme-switcher__icon--raster") &&
     attributeValue(tag, "src") === "/icons/palette.png"), `${file}: missing local PNG image fallback`);
   const relative = path.relative(root, file).split(path.sep).join("/");
-  const scriptFree = relative.startsWith("nojs/") || relative === "404.html";
+  const languagePrefix = relative.match(/^(?:ja|zh-hans|nl|ar|de|uk|ru|tr)\//)?.[0] || "";
+  const inner = relative.slice(languagePrefix.length);
+  const scriptFree = inner.startsWith("nojs/") || inner === "404.html";
   const redirects = tags.filter(tag => tag.name === "meta" && attributeValue(tag, "http-equiv") === "refresh");
   assert.equal(redirects.length, scriptFree ? 0 : 1, `${file}: unexpected redirect count`);
   if (relative === "404.html") {
@@ -37,7 +47,7 @@ for (const file of (await walk(root)).filter((file) => file.endsWith(".html"))) 
     }
   }
   if (!scriptFree) {
-    const target = "/nojs/" + relative.replace(/index\.html$/, "");
+    const target = "/" + languagePrefix + "nojs/" + inner.replace(/index\.html$/, "");
     const link = tags.find(tag => tag.name === "a" && hasClass(tag, "nojs-notice__link"));
     assert(link && attributeValue(link, "href") === target, `${file}: incorrect manual No-JS link`);
     const parent = tags[tags.indexOf(redirects[0]) - 1];

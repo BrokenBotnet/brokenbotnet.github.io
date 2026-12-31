@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const ui = document.documentElement.dataset;
   document.querySelectorAll(".highlight").forEach((block) => {
     const pre = block.querySelector("pre");
     const code = block.querySelector("code");
@@ -21,12 +22,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const copyButton = document.createElement("button");
     copyButton.className = "code-block__copy";
     copyButton.type = "button";
-    copyButton.setAttribute("aria-label", "Copy code to clipboard");
+    copyButton.setAttribute("aria-label", (ui.uiCopyCode || "Copy code to clipboard"));
 
     const copyIcon = document.createElement("i");
     copyIcon.setAttribute("data-lucide", "copy");
     const copyLabel = document.createElement("span");
-    copyLabel.textContent = "Copy";
+    copyLabel.textContent = (ui.uiCopy || "Copy");
     copyButton.append(copyIcon, copyLabel);
     toolbar.append(dots, languageLabel, copyButton);
 
@@ -34,14 +35,14 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText(code.textContent);
         copyButton.classList.add("is-copied");
-        copyLabel.textContent = "Copied";
+        copyLabel.textContent = (ui.uiCopied || "Copied");
       } catch {
-        copyLabel.textContent = "Copy failed";
+        copyLabel.textContent = (ui.uiCopyFailed || "Copy failed");
       }
 
       window.setTimeout(() => {
         copyButton.classList.remove("is-copied");
-        copyLabel.textContent = "Copy";
+        copyLabel.textContent = (ui.uiCopy || "Copy");
       }, 1800);
     });
 
@@ -55,13 +56,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (lightboxImages.length) {
     const lightbox = document.createElement("dialog");
     lightbox.className = "lightbox";
-    lightbox.setAttribute("aria-label", "Image preview");
+    lightbox.setAttribute("aria-label", (ui.uiImagePreview || "Image preview"));
 
     const closeButton = document.createElement("button");
     closeButton.className = "lightbox__close";
     closeButton.type = "button";
-    closeButton.setAttribute("aria-label", "Close image preview");
-    closeButton.title = "Close";
+    closeButton.setAttribute("aria-label", (ui.uiCloseImage || "Close image preview"));
+    closeButton.title = (ui.uiClose || "Close");
 
     const closeIcon = document.createElement("i");
     closeIcon.setAttribute("data-lucide", "x");
@@ -72,13 +73,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const toolbar = document.createElement("div");
     toolbar.className = "lightbox__toolbar";
-    toolbar.setAttribute("aria-label", "Image controls");
+    toolbar.setAttribute("aria-label", (ui.uiImageControls || "Image controls"));
 
     const previousButton = document.createElement("button");
     previousButton.className = "lightbox__nav-button";
     previousButton.type = "button";
-    previousButton.setAttribute("aria-label", "Previous image");
-    previousButton.title = "Previous image";
+    previousButton.setAttribute("aria-label", (ui.uiPreviousImage || "Previous image"));
+    previousButton.title = (ui.uiPreviousImage || "Previous image");
     previousButton.textContent = "←";
 
     const positionLabel = document.createElement("span");
@@ -88,29 +89,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const zoomOutButton = document.createElement("button");
     zoomOutButton.className = "lightbox__zoom-button";
     zoomOutButton.type = "button";
-    zoomOutButton.setAttribute("aria-label", "Zoom out");
-    zoomOutButton.title = "Zoom out";
+    zoomOutButton.setAttribute("aria-label", (ui.uiZoomOut || "Zoom out"));
+    zoomOutButton.title = (ui.uiZoomOut || "Zoom out");
     zoomOutButton.textContent = "−";
 
     const zoomResetButton = document.createElement("button");
     zoomResetButton.className = "lightbox__zoom-reset";
     zoomResetButton.type = "button";
-    zoomResetButton.setAttribute("aria-label", "Reset image zoom");
-    zoomResetButton.title = "Reset zoom";
+    zoomResetButton.setAttribute("aria-label", (ui.uiResetZoom || "Reset image zoom"));
+    zoomResetButton.title = (ui.uiResetZoom || "Reset zoom");
     zoomResetButton.textContent = "100%";
 
     const zoomInButton = document.createElement("button");
     zoomInButton.className = "lightbox__zoom-button";
     zoomInButton.type = "button";
-    zoomInButton.setAttribute("aria-label", "Zoom in");
-    zoomInButton.title = "Zoom in";
+    zoomInButton.setAttribute("aria-label", (ui.uiZoomIn || "Zoom in"));
+    zoomInButton.title = (ui.uiZoomIn || "Zoom in");
     zoomInButton.textContent = "+";
 
     const nextButton = document.createElement("button");
     nextButton.className = "lightbox__nav-button";
     nextButton.type = "button";
-    nextButton.setAttribute("aria-label", "Next image");
-    nextButton.title = "Next image";
+    nextButton.setAttribute("aria-label", (ui.uiNextImage || "Next image"));
+    nextButton.title = (ui.uiNextImage || "Next image");
     nextButton.textContent = "→";
 
     toolbar.append(
@@ -178,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const zoom = Math.round(currentScale * 100);
 
       zoomResetButton.textContent = `${zoom}%`;
-      zoomResetButton.setAttribute("aria-label", `Reset image zoom from ${zoom}%`);
+      zoomResetButton.setAttribute("aria-label", `${ui.uiResetZoom || "Reset zoom"} (${zoom}%)`);
       zoomOutButton.disabled = currentScale <= zoomLevels[0];
       zoomInButton.disabled = currentScale >= zoomLevels[zoomLevels.length - 1];
     };
@@ -256,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
       image.dataset.lightboxTrigger = "";
       image.tabIndex = 0;
       image.setAttribute("role", "button");
-      image.setAttribute("aria-label", image.alt ? `Open image: ${image.alt}` : "Open image preview");
+      image.setAttribute("aria-label", image.alt ? `${ui.uiOpenImage || "Open image"}: ${image.alt}` : (ui.uiImagePreview || "Open image preview"));
 
       image.addEventListener("click", () => openLightbox(index));
       image.addEventListener("keydown", (event) => {

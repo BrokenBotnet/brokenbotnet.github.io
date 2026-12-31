@@ -1,0 +1,5 @@
+{{- $isNoJS := false -}}
+{{- with .OutputFormats.Get "NOJS" -}}
+  {{- $isNoJS = eq .RelPermalink $.RelPermalink -}}
+{{- end -}}
+{{- return $isNoJS -}}

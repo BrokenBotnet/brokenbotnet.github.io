@@ -1,0 +1,665 @@
+[home]
+other = "Startseite"
+
+[whoami]
+other = "Über mich"
+
+[writing]
+other = "Artikel"
+
+[relays]
+other = "Relays"
+
+[donate]
+other = "Spenden"
+
+[languages]
+other = "Sprachen"
+
+[language_home]
+other = "Startseite in dieser Sprache"
+
+[skip_content]
+other = "Zum Inhalt springen"
+
+[about_navigation]
+other = "Profil und Seitennavigation"
+
+[back_top]
+other = "Nach oben"
+
+[recent_writing]
+other = "Neueste Artikel"
+
+[all_writing]
+other = "Alle Artikel"
+
+[active_projects]
+other = "Aktive Projekte"
+
+[open_source]
+other = "Open Source"
+
+[index]
+other = "Übersicht"
+
+[field_note]
+other = "Feldnotiz"
+
+[identity_file]
+other = "Profil"
+
+[updated]
+other = "Aktualisiert"
+
+[min_read]
+other = "{{ .Count }} Min. Lesezeit"
+
+[focus_mode]
+other = "Fokusmodus"
+
+[tags]
+other = "Schlagwörter"
+
+[previous]
+other = "Vorheriger Artikel"
+
+[next]
+other = "Nächster Artikel"
+
+[related]
+other = "Ähnliche Artikel"
+
+[on_page]
+other = "Auf dieser Seite"
+
+[read_more]
+other = "Weiterlesen"
+
+[show_less]
+other = "Weniger anzeigen"
+
+[view_all]
+other = "Alle anzeigen"
+
+[more_profiles]
+other = "Weitere Profile"
+
+[layout]
+other = "Ansicht"
+
+[gallery]
+other = "Galerie"
+
+[list]
+other = "Liste"
+
+[browse_tags]
+other = "Nach Schlagwort stöbern"
+
+[search_writing]
+other = "Artikel suchen"
+
+[filter_tag]
+other = "Nach Schlagwort filtern"
+
+[all_tags]
+other = "Alle Schlagwörter"
+
+[search_placeholder]
+other = "Titel, Zusammenfassung oder Schlagwort"
+
+[project_stats]
+other = "Projektstatistiken zuletzt geprüft"
+
+[en_archive]
+other = "Das vollständige englische Archiv lesen"
+
+[translation_notice]
+other = "Übersetzungen werden nach und nach ergänzt; weitere Artikel sind auf Englisch verfügbar."
+
+[nojs_notice]
+other = "JavaScript ist deaktiviert. Jetzt die Version ohne JavaScript öffnen."
+
+[nojs_disabled]
+other = "JavaScript ist deaktiviert. Weiterleitung in 5 Sekunden."
+
+[nojs_version]
+other = "Version ohne JavaScript"
+
+[primary_nav]
+other = "Hauptnavigation"
+
+[footer_nav]
+other = "Fußzeilennavigation"
+
+[built_with]
+other = "Erstellt mit"
+
+[standard]
+other = "Standard"
+
+[source]
+other = "Quellcode"
+
+[primary]
+other = "Primär"
+
+[fallback]
+other = "Ersatzspiegel"
+
+[verify]
+other = "Überprüfen"
+
+[more_writing]
+other = "Weitere Artikel"
+
+[full_archive]
+other = "Vollständiges englisches Archiv"
+
+[network_support]
+other = "Das Netzwerk unterstützen"
+
+[donation_methods]
+other = "Spendenmöglichkeiten"
+
+[copy_address]
+other = "Adresse kopieren"
+
+[open_wallet]
+other = "Wallet öffnen"
+
+[check_first]
+other = "Vor dem Senden prüfen!"
+
+[crypto_notice]
+other = "Kryptowährungstransaktionen können nicht rückgängig gemacht werden. Prüfe das Netzwerk und vergleiche die vollständige Adresse mit dem Inhalt des QR-Codes, bevor du Geld sendest."
+
+[support_ecosystem]
+other = "Das weitere Ökosystem unterstützen"
+
+[orgs_support]
+other = "Organisationen, die ich unterstütze"
+
+[org_notice]
+other = "Diese Organisationen setzen sich für Privatsphäre, digitale Rechte, sichere Kommunikation, Pressefreiheit, Anonymität und den Zugang zu vertrauenswürdiger Open-Source-Software ein. Du kannst sie direkt über ihre offiziellen Spendenseiten unterstützen."
+
+[donate_directly]
+other = "Direkt spenden"
+
+[contrib_costs]
+other = "Beiträge helfen, laufende Infrastruktur- und Entwicklungskosten zu decken."
+
+[public_relays]
+other = "Öffentliche Tor-Relays und Bridges"
+
+[server_costs]
+other = "Server- und Bandbreitenkosten"
+
+[monitoring]
+other = "Überwachung und Wartung"
+
+[oss_dev]
+other = "Open-Source-Entwicklung"
+
+[about_description]
+other = "Unabhängiger Sicherheitsforscher, Linux-Enthusiast, Verfechter der Privatsphäre und Betreiber von Shinobi Relays und öffentlicher Tor-Infrastruktur."
+
+[tor-guard-relay_kind]
+other = "Open-Source-Container"
+
+[shinobi-relays_kind]
+other = "Infrastruktur für Privatsphäre"
+
+[tor-guard-relay_desc]
+other = "Ein gehärteter Tor-Container für Guards, Middle-Relays, Exits und obfs4-Bridges mit Diagnosewerkzeugen und automatisierten Releases."
+
+[shinobi-relays_desc]
+other = "Ein öffentliches Transparenz-Dashboard für meine Tor-Bridges und -Relays, das den aktuellen Konsensstatus getrennt von den konfigurierten Rollen darstellt."
+
+[nodes]
+other = "Knoten"
+
+[platforms]
+other = "Plattformen"
+
+[countries]
+other = "Länder"
+
+[registry_pulls]
+other = "Registry-Downloads"
+
+[latest_release]
+other = "Neueste Version"
+
+[project_details]
+other = "Projektdetails"
+
+[public_relays_label]
+other = "öffentliche Relays"
+
+[bridges_label]
+other = "Bridges"
+
+[as_label]
+other = "autonome Systeme"
+
+[builds]
+other = "Builds"
+
+[dashboard]
+other = "Live-Dashboard"
+
+[release_notes]
+other = "Versionshinweise"
+
+[appearance]
+other = "Erscheinungsbild"
+
+[theme_reset]
+other = "Farben zurücksetzen"
+
+[accent]
+other = "Akzentfarbe"
+
+[presets]
+other = "Vorlagen"
+
+[reading_font]
+other = "Leseschrift"
+
+[crt]
+other = "CRT-Scanlines"
+
+[background_relays]
+other = "Relays im Hintergrund"
+
+[reduce_motion]
+other = "Bewegung reduzieren"
+
+[narrow_column]
+other = "Schmale Lesespalte"
+
+[auto]
+other = "Automatisch"
+
+[light]
+other = "Hell"
+
+[dark]
+other = "Dunkel"
+
+[not_found]
+other = "Seite nicht gefunden"
+
+[broken_link]
+other = "Dieser Link scheint nicht zu funktionieren. Wenn du einen Artikel gesucht hast, durchstöbere das Archiv nach Schlagwörtern."
+
+[browse_writing]
+other = "Artikel durchsuchen"
+
+[back_home]
+other = "Zur Startseite"
+
+[snowflake_heading]
+other = "Hilf, Zensur zu umgehen"
+
+[snowflake_copy]
+other = "Aktiviere Snowflake, damit andere Menschen mit Tor privat im Internet surfen können. Lass diesen Tab geöffnet, solange du deine Verbindung teilst."
+
+[pinned]
+other = "Angeheftet"
+
+[read_story]
+other = "Zum Artikel"
+
+[donate-bitcoin]
+other = "Unterstütze die Relay-Flotte und laufende Open-Source-Arbeit mit Bitcoin."
+
+[donate-monero]
+other = "Unterstütze die Relay-Flotte und laufende Open-Source-Arbeit mit Monero."
+
+[donate-tor]
+other = "Privatsphäre und Schutz vor Zensur."
+
+[donate-tails]
+other = "Portable Werkzeuge für Privatsphäre und Anonymität."
+
+[donate-whonix]
+other = "Privatsphäre, Sicherheit und Anonymität."
+
+[donate-qubes]
+other = "Sicherheit durch Abschottung."
+
+[donate-grapheneos]
+other = "Ein privates und sicheres mobiles Betriebssystem."
+
+[donate-signal]
+other = "Private und sichere Kommunikation."
+
+[donate-eff]
+other = "Bürgerrechte in der digitalen Welt."
+
+[donate-fpf]
+other = "Pressefreiheit, Journalisten und vertrauliche Quellen."
+
+[donate-riseup]
+other = "Autonome Kommunikation für Menschen, die sich für gesellschaftlichen Wandel einsetzen."
+
+[donate-privacy-guides]
+other = "Unabhängige Aufklärung und Beratung zur Privatsphäre."
+
+[snowflake_title]
+other = "Einen Tor-Snowflake-Proxy in diesem Browser betreiben"
+
+[quick_nav]
+other = "Schnellnavigation"
+
+[close_search]
+other = "Suche schließen"
+
+[close_contents]
+other = "Inhaltsverzeichnis schließen"
+
+[article_one]
+other = "{count} Artikel"
+
+[article_many]
+other = "{count} Artikel"
+
+[search_empty]
+other = "Keine Artikel gefunden. Versuche einen anderen Titel oder ein anderes Schlagwort."
+
+[rss_feed]
+other = "RSS-Feed"
+
+[primary_tooltip]
+other = "Primärer Onion-Spiegel im Tor Browser"
+
+[fallback_tooltip]
+other = "Ersatz-Onion-Spiegel im Tor Browser"
+
+[verify_tooltip]
+other = "Signierte Liste der Onion-Spiegel überprüfen"
+
+[canary_tooltip]
+other = "Signiertes Warrant Canary lesen"
+
+[canary]
+other = "Canary"
+
+[source_tooltip]
+other = "Quellcode dieser Website auf GitHub"
+
+[legend_tooltip]
+other = "Relay-Farben und beispielhafte Tor-Routen"
+
+[legend_title]
+other = "Relay-Farben"
+
+[legend_bridge]
+other = "Bridge"
+
+[legend_middle]
+other = "Middle"
+
+[legend_guard]
+other = "Guard"
+
+[legend_exit]
+other = "Exit"
+
+[legend_hint]
+other = "Nur zur Veranschaulichung. Bewege den Mauszeiger oder tippe in die Nähe eines Knotens, um eine Route nachzuverfolgen. Positionen, Abstände und Aktivität stellen nicht das echte Tor-Netzwerk dar."
+
+[legend_route]
+other = "Web-Verbindung: Guard oder Bridge → Middle → Exit. Onion-Dienste bleiben innerhalb des Tor-Netzwerks und verwenden keine Exits."
+
+[display_mode]
+other = "Anzeigemodus"
+
+[accent_default]
+other = "Standard"
+
+[accent_mint]
+other = "Minze"
+
+[accent_sky]
+other = "Himmelblau"
+
+[accent_violet]
+other = "Violett"
+
+[accent_rose]
+other = "Rosa"
+
+[accent_coral]
+other = "Koralle"
+
+[accent_gold]
+other = "Gold"
+
+[type_theme]
+other = "Design"
+
+[type_sans]
+other = "Serifenlos"
+
+[type_serif]
+other = "Serifenschrift"
+
+[type_mono]
+other = "Festbreitenschrift"
+
+[current_theme]
+other = "Farbschema wechseln. Aktuelles Design: {theme}"
+
+[copy]
+other = "Kopieren"
+
+[copied]
+other = "Kopiert"
+
+[copy_failed]
+other = "Kopieren fehlgeschlagen"
+
+[copy_code]
+other = "Code in die Zwischenablage kopieren"
+
+[image_preview]
+other = "Bildvorschau"
+
+[open_image]
+other = "Bild öffnen"
+
+[close_image]
+other = "Bildvorschau schließen"
+
+[close]
+other = "Schließen"
+
+[image_controls]
+other = "Bildsteuerung"
+
+[previous_image]
+other = "Vorheriges Bild"
+
+[next_image]
+other = "Nächstes Bild"
+
+[zoom_out]
+other = "Verkleinern"
+
+[zoom_in]
+other = "Vergrößern"
+
+[reset_zoom]
+other = "Zoom zurücksetzen"
+
+[link_section]
+other = "Link zu diesem Abschnitt"
+
+[scroll_table]
+other = "Scrollbare Datentabelle"
+
+[opens_tab]
+other = "wird in einem neuen Tab geöffnet"
+
+[profile_links]
+other = "Wichtige Profile und Kontaktlinks"
+
+[other_profiles]
+other = "Weitere soziale Profile"
+
+[read_article]
+other = "Lesen"
+
+[page_sections]
+other = "Seitenabschnitte"
+
+[pgp_download]
+other = "Meinen OpenPGP-Schlüssel herunterladen"
+
+[pgp_public]
+other = "Öffentlicher OpenPGP-Schlüssel"
+
+[contact_email]
+other = "E-Mail"
+
+[hugo_generator]
+other = "Hugo-Generator für statische Websites"
+
+[risotto_github]
+other = "Risotto-Theme auf GitHub"
+
+[nfo_end]
+other = "DATEIENDE"
+
+[donation_safety]
+other = "Sicherheitshinweis für Spenden"
+
+[image_actions]
+other = "Bedienelemente der Bildvorschau"
+
+[image_full]
+other = "Bild in voller Auflösung öffnen"
+
+[image_return]
+other = "Zurück zur Abbildung"
+
+[project_badges]
+other = "Tor Guard Relay: Badges für Build, Release, Plattformen und Registry"
+
+[project_links]
+other = "Projektstatus und Links zu Tor Guard Relay"
+
+[project_build]
+other = "Build-Workflow von Tor Guard Relay"
+
+[project_release]
+other = "Neueste Version von Tor Guard Relay"
+
+[project_platforms]
+other = "Containerplattformen von Tor Guard Relay"
+
+[project_registry]
+other = "Tor Guard Relay auf Docker Hub"
+
+[workflow]
+other = "Workflow"
+
+[release]
+other = "Version"
+
+[tag_diversity]
+other = "Vielfalt"
+
+[tag_networking]
+other = "Netzwerke"
+
+[tag_infrastructure]
+other = "Infrastruktur"
+
+[tag_operations]
+other = "Betrieb"
+
+[tag_cryptography]
+other = "Kryptografie"
+
+[tag_monitoring]
+other = "Überwachung"
+
+[tag_health_checks]
+other = "Zustandsprüfungen"
+
+[tag_self_hosting]
+other = "Selfhosting"
+
+[tag_privacy]
+other = "Privatsphäre"
+
+[tag_exit_relay]
+other = "Exit-Relay"
+
+[tag_abuse_handling]
+other = "Umgang mit Missbrauchsmeldungen"
+
+[tag_open_source]
+other = "Open Source"
+
+[tag_automation]
+other = "Automatisierung"
+
+[tag_security]
+other = "Sicherheit"
+
+[tag_backups]
+other = "Backups"
+
+[tag_onion_service]
+other = "Onion-Dienst"
+
+[tag_relay]
+other = "Relay"
+
+[nojs_open_link]
+other = "Jetzt die Version ohne JavaScript öffnen."
+
+[profile_art]
+other = "Profilbild von rE-Bo0t.bx1"
+
+[play_illustration]
+other = "Illustration von {name} abspielen"
+
+[node_sync]
+other = "Befehle zur Synchronisierung von Bitcoin- und Monero-Knoten"
+
+[donate_to]
+other = "Direkt an {name} spenden"
+
+[supporter_badge]
+other = "Unterstützerabzeichen für {name}"
+
+[rss_title]
+other = "{title} auf {site}"
+
+[rss_description]
+other = "Neue Inhalte in {title} auf {site}"
+
+[site_image_alt]
+other = "Br🤖ken B🤖tnet: Sicherheitsforschung, Open-Source-Infrastruktur und Tor"
+
+[donate_network]
+other = "{name}-Netzwerk"
+
+[donate_qr]
+other = "QR-Code für eine Spende in {name}"
+
+[donate_address]
+other = "{name}-Adresse"
+
+[copy_currency_address]
+other = "{name}-Adresse kopieren"
+
+[nfo_tooltip]
+other = "NFO · Textmodus in Bernsteingelb und Cyan"

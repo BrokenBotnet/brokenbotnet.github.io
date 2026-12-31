@@ -1,26 +1,26 @@
 {{ partial "nfo-footer.html" . }}
 <div class="footer__meta">
-  <p class="copyright">© 2020–{{ now.Year }} rE-Bo0t.bx1</p>
-  <p class="footer__build"><i data-lucide="terminal" aria-hidden="true"></i>Built with <a class="external-link" href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" aria-label="Hugo static site generator">Hugo</a> + <a class="external-link" href="https://github.com/joeroe/risotto" target="_blank" rel="noopener noreferrer" aria-label="risotto theme on GitHub">risotto</a>.</p>
+  <p class="copyright"><bdi dir="ltr">© 2020–{{ now.Year }} rE-Bo0t.bx1</bdi></p>
+  <p class="footer__build"><i data-lucide="terminal" aria-hidden="true"></i>{{ i18n "built_with" }} <a class="external-link" href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "hugo_generator" }}">Hugo</a> + <a class="external-link" href="https://github.com/joeroe/risotto" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "risotto_github" }}">risotto</a>.</p>
 </div>
-<nav class="footer__links" aria-label="Footer navigation">
-  {{ with .OutputFormats.Get "NOJS" }}<a class="footer-link footer-link--mode" aria-label="No-JS version of this page" href="{{ .RelPermalink }}"><span class="footer-link__icon footer-link__icon--nojs nojs-mark" aria-hidden="true"><span>JS</span><span class="nojs-mark__cross">×</span></span><span>No-JS</span></a>{{ end }}
-  <a class="footer-link footer-link--rss" href="{{ "index.xml" | relURL }}" target="_blank" rel="noopener noreferrer" aria-label="RSS feed for new posts">{{ partial "rss-icon.html" false }}<span>RSS</span></a>
-  <a class="footer-link footer-link--source" aria-label="Source code for this site on GitHub" href="https://github.com/BrokenBotnet/brokenbotnet.github.io" target="_blank" rel="noopener noreferrer"><i class="footer-link__icon" data-lucide="code-2" aria-hidden="true"></i><span>Source</span></a>
-  {{ partial "footer-onion.html" (dict "nojs" false) }}
+<nav class="footer__links" aria-label="{{ i18n "footer_nav" }}">
+  {{ with .OutputFormats.Get "NOJS" }}<a class="footer-link footer-link--mode" aria-label="{{ i18n "nojs_version" }}" href="{{ .RelPermalink }}"><span class="footer-link__icon footer-link__icon--nojs nojs-mark" aria-hidden="true"><span>JS</span><span class="nojs-mark__cross">×</span></span><span>No-JS</span></a>{{ end }}
+  <a class="footer-link footer-link--rss" href="{{ (site.Home.OutputFormats.Get "RSS").RelPermalink }}" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "rss_feed" }}">{{ partial "rss-icon.html" false }}<span>RSS</span></a>
+  <a class="footer-link footer-link--source" aria-label="{{ i18n "source_tooltip" }}" href="https://github.com/BrokenBotnet/brokenbotnet.github.io" target="_blank" rel="noopener noreferrer"><i class="footer-link__icon" data-lucide="code-2" aria-hidden="true"></i><span>{{ i18n "source" }}</span></a>
+  {{ partial "footer-onion.html" (dict "page" . "nojs" false) }}
   {{ partial "footer-canary.html" (dict "nojs" false) }}
   {{ partial "footer-identity.html" . }}
 </nav>
 <details class="relay-legend">
-  <summary aria-label="Relay Colors and example Tor routes">Relay Colors <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+  <summary aria-label="{{ i18n "legend_tooltip" }}">{{ i18n "legend_title" }} <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
   <div class="relay-legend__items">
-    <span><i class="relay-legend__node relay-legend__node--bridge" aria-hidden="true"></i>Bridge</span>
-    <span><i class="relay-legend__node relay-legend__node--middle" aria-hidden="true"></i>Middle</span>
-    <span><i class="relay-legend__node relay-legend__node--guard" aria-hidden="true"></i>Guard</span>
-    <span><i class="relay-legend__node relay-legend__node--exit" aria-hidden="true"></i>Exit</span>
+    <span><i class="relay-legend__node relay-legend__node--bridge" aria-hidden="true"></i>{{ i18n "legend_bridge" }}</span>
+    <span><i class="relay-legend__node relay-legend__node--middle" aria-hidden="true"></i>{{ i18n "legend_middle" }}</span>
+    <span><i class="relay-legend__node relay-legend__node--guard" aria-hidden="true"></i>{{ i18n "legend_guard" }}</span>
+    <span><i class="relay-legend__node relay-legend__node--exit" aria-hidden="true"></i>{{ i18n "legend_exit" }}</span>
   </div>
   <ul class="relay-legend__hint">
-    <li>Illustrative only. Hover or tap near a node to trace a route; positions, distances, and activity do not represent the live Tor network.</li>
-    <li>Web circuit: Guard or Bridge → Middle → Exit. Onion services remain inside the Tor network and do not use Exits.</li>
+    <li>{{ i18n "legend_hint" }}</li>
+    <li>{{ i18n "legend_route" }}</li>
   </ul>
 </details>

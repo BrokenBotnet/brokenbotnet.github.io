@@ -6,9 +6,9 @@
     <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1440w" sizes="(max-width: 48rem) 94vw, (max-width: 80rem) 55vw, 688px" width="{{ .Width }}" height="{{ .Height }}" alt="">
   {{ end }}
   <div>
-    <span class="story-kicker">Pinned <span>· {{ $article.ReadingTime }} min read</span></span>
+    <span class="story-kicker">{{ i18n "pinned" }} <span>· {{ i18n "min_read" $article.ReadingTime }}</span></span>
     <h2>{{ $article.Title }}</h2>
     <p>{{ $article.Summary | plainify }}</p>
-    <span class="story-read">Read the story →</span>
+    <span class="story-read">{{ i18n "read_story" }} →</span>
   </div>
 </a>

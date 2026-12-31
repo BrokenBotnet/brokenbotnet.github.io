@@ -99,18 +99,13 @@ const readTag = (html, start) => {
 };
 
 const findScriptEnd = (html, start) => {
-  const lowerHtml = html.toLowerCase();
-  let searchFrom = start;
+  const candidates = /<\/script/gi;
+  candidates.lastIndex = start;
 
-  while (searchFrom < html.length) {
-    const opening = lowerHtml.indexOf("</script", searchFrom);
-    if (opening === -1) return undefined;
-
-    const index = opening + "</script".length;
-    if (!isTagNameBoundary(html[index])) {
-      searchFrom = index;
-      continue;
-    }
+  for (let match; (match = candidates.exec(html));) {
+    const opening = match.index;
+    const index = candidates.lastIndex;
+    if (!isTagNameBoundary(html[index])) continue;
 
     const end = findTagEnd(html, index);
     if (end === -1) return undefined;

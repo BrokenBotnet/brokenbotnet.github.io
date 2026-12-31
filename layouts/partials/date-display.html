@@ -1,0 +1,4 @@
+{{- $format := "2 January 2006" -}}
+{{- if in (slice "ja" "zh-hans") site.Language.Lang -}}{{- $format = "2006年1月2日" -}}{{- end -}}
+{{- if eq site.Language.Lang "de" -}}{{- $format = "2. January 2006" -}}{{- end -}}
+{{- time.Format $format . -}}

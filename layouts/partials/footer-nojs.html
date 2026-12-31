@@ -1,14 +1,14 @@
 {{- $htmlOutput := .OutputFormats.Get "HTML" -}}
 {{ partial "nfo-footer.html" . }}
 <div class="footer__meta">
-  <p class="copyright">© 2020–{{ now.Year }} rE-Bo0t.bx1</p>
-  <p class="footer__build"><span class="footer-link__icon footer-link__icon--terminal" aria-hidden="true">&gt;_</span>Built with <a class="external-link" href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" aria-label="Hugo static site generator">Hugo</a> + <a class="external-link" href="https://github.com/joeroe/risotto" target="_blank" rel="noopener noreferrer" aria-label="risotto theme on GitHub">risotto</a>.</p>
+  <p class="copyright"><bdi dir="ltr">© 2020–{{ now.Year }} rE-Bo0t.bx1</bdi></p>
+  <p class="footer__build"><span class="footer-link__icon footer-link__icon--terminal" dir="ltr" aria-hidden="true">&gt;_</span>{{ i18n "built_with" }} <a class="external-link" href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "hugo_generator" }}">Hugo</a> + <a class="external-link" href="https://github.com/joeroe/risotto" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "risotto_github" }}">risotto</a>.</p>
 </div>
-<nav class="footer__links footer__links--nojs" aria-label="Footer navigation">
-  {{ if ne .Kind "404" }}{{ with $htmlOutput }}<a class="footer-link footer-link--mode" aria-label="Standard view with JavaScript" href="{{ .RelPermalink }}"><span class="footer-link__icon" aria-hidden="true">◫</span><span>Standard</span></a>{{ end }}{{ end }}
-  <a class="footer-link footer-link--rss" href="{{ "index.xml" | relURL }}" target="_blank" rel="noopener noreferrer" aria-label="RSS feed for new posts">{{ partial "rss-icon.html" true }}<span>RSS</span></a>
-  <a class="footer-link footer-link--source" aria-label="Source code for this site on GitHub" href="https://github.com/BrokenBotnet/brokenbotnet.github.io" target="_blank" rel="noopener noreferrer"><span class="footer-link__icon footer-link__icon--code" aria-hidden="true">&lt;/&gt;</span><span>Source</span></a>
-  {{ partial "footer-onion.html" (dict "nojs" true) }}
+<nav class="footer__links footer__links--nojs" aria-label="{{ i18n "footer_nav" }}">
+  {{ if ne .Kind "404" }}{{ with $htmlOutput }}<a class="footer-link footer-link--mode" aria-label="{{ i18n "standard" }}" href="{{ .RelPermalink }}"><span class="footer-link__icon" aria-hidden="true">◫</span><span>{{ i18n "standard" }}</span></a>{{ end }}{{ end }}
+  <a class="footer-link footer-link--rss" href="{{ (site.Home.OutputFormats.Get "RSS").RelPermalink }}" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "rss_feed" }}">{{ partial "rss-icon.html" true }}<span>RSS</span></a>
+  <a class="footer-link footer-link--source" aria-label="{{ i18n "source_tooltip" }}" href="https://github.com/BrokenBotnet/brokenbotnet.github.io" target="_blank" rel="noopener noreferrer"><span class="footer-link__icon footer-link__icon--code" aria-hidden="true">&lt;/&gt;</span><span>{{ i18n "source" }}</span></a>
+  {{ partial "footer-onion.html" (dict "page" . "nojs" true) }}
   {{ partial "footer-canary.html" (dict "nojs" true) }}
   {{ partial "footer-identity.html" . }}
 </nav>

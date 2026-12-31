@@ -1,35 +1,35 @@
 {{- $project := .project -}}
 {{- $network := eq $project.id "shinobi-relays" -}}
 {{- $stats := cond $network .stats.shinobi_relays .stats.tor_guard_relay -}}
-<article class="project-card project-card--{{ $project.id }}" aria-labelledby="project-{{ $project.id }}">
+<article class="project-card project-card--{{ $project.id }}" aria-labelledby="project-{{ $project.id }}" data-play-label="{{ replace (i18n "play_illustration") "{name}" $project.name }}">
   {{ partial "project-illustration.html" $network }}
   <div class="project-card__header">
-    <span>{{ $project.kind }}</span>
+    <span>{{ i18n (printf "%s_kind" $project.id) }}</span>
     <h3 id="project-{{ $project.id }}">{{ $project.name }}</h3>
-    <p>{{ $project.description }}</p>
+    <p>{{ i18n (printf "%s_desc" $project.id) }}</p>
   </div>
   <dl class="project-card__metrics">
     {{ if $network }}
-      <div><dt>Nodes</dt><dd>{{ $stats.nodes }}</dd></div>
-      <div><dt>Platforms</dt><dd>{{ $stats.tor_platforms }}</dd></div>
-      <div><dt>Countries</dt><dd>{{ $stats.countries }}</dd></div>
+      <div><dt>{{ i18n "nodes" }}</dt><dd>{{ $stats.nodes }}</dd></div>
+      <div><dt>{{ i18n "platforms" }}</dt><dd>{{ $stats.tor_platforms }}</dd></div>
+      <div><dt>{{ i18n "countries" }}</dt><dd>{{ $stats.countries }}</dd></div>
     {{ else }}
-      <div><dt>Registry pulls</dt><dd>{{ $stats.docker_pulls_formatted }}</dd></div>
-      <div><dt>Latest release</dt><dd><a href="{{ $project.release_url }}">{{ $stats.release }}</a></dd></div>
+      <div><dt>{{ i18n "registry_pulls" }}</dt><dd>{{ lang.FormatNumber 0 $stats.docker_pulls }}</dd></div>
+      <div><dt>{{ i18n "latest_release" }}</dt><dd><a href="{{ $project.release_url }}">{{ $stats.release }}</a></dd></div>
     {{ end }}
   </dl>
   <details class="project-details">
-    <summary>Project details</summary>
+    <summary>{{ i18n "project_details" }}</summary>
     {{ if $network }}
-      <p>{{ $stats.public_relays }} public relays · {{ $stats.bridges }} bridges · {{ $stats.autonomous_systems }} autonomous systems</p>
+      <p>{{ $stats.public_relays }} {{ i18n "public_relays_label" }} · {{ $stats.bridges }} {{ i18n "bridges_label" }} · {{ $stats.autonomous_systems }} {{ i18n "as_label" }}</p>
     {{ else }}
-      <p>AMD64 · ARM64 · <a href="{{ $project.build_url }}">Builds</a> · <a href="{{ $project.registry_url }}">Docker Hub</a></p>
+      <p>AMD64 · ARM64 · <a href="{{ $project.build_url }}">{{ i18n "builds" }}</a> · <a href="{{ $project.registry_url }}">Docker Hub</a></p>
     {{ end }}
   </details>
   <footer class="project-card__links">
     {{ range $project.links }}
-      <a class="external-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .label }} for {{ $project.name }} (opens in a new tab)">{{ if eq .label "Repository" }}Source{{ else }}{{ .label }}{{ end }}</a>
+      <a class="external-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ if or (eq .label "Repository") (eq .label "Source") }}{{ i18n "source" }}{{ else }}{{ i18n "dashboard" }}{{ end }} · {{ $project.name }} ({{ i18n "opens_tab" }})">{{ if or (eq .label "Repository") (eq .label "Source") }}{{ i18n "source" }}{{ else }}{{ i18n "dashboard" }}{{ end }}</a>
     {{ end }}
-    {{ if not $network }}<a href="{{ $project.release_url }}">Release notes ↗</a>{{ end }}
+    {{ if not $network }}<a href="{{ $project.release_url }}">{{ i18n "release_notes" }} ↗</a>{{ end }}
   </footer>
 </article>

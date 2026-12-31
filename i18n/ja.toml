@@ -1,0 +1,668 @@
+[home]
+other = "ホーム"
+
+[whoami]
+other = "プロフィール"
+
+[writing]
+other = "記事"
+
+[relays]
+other = "リレー"
+
+[donate]
+other = "寄付"
+
+[languages]
+other = "言語"
+
+[language_home]
+other = "この言語のホームページ"
+
+[skip_content]
+other = "本文へ移動"
+
+[about_navigation]
+other = "プロフィールとページ内の移動"
+
+[back_top]
+other = "ページの先頭へ"
+
+[recent_writing]
+other = "最近の記事"
+
+[all_writing]
+other = "すべての記事"
+
+[active_projects]
+other = "活動中のプロジェクト"
+
+[open_source]
+other = "オープンソース"
+
+[index]
+other = "一覧"
+
+[field_note]
+other = "現場からの記録"
+
+[identity_file]
+other = "プロフィール"
+
+[updated]
+other = "更新"
+
+[min_read]
+other = "約{{ .Count }}分で読めます"
+
+[focus_mode]
+other = "集中モード"
+
+[tags]
+other = "タグ"
+
+[previous]
+other = "前の記事"
+
+[next]
+other = "次の記事"
+
+[related]
+other = "関連記事"
+
+[on_page]
+other = "目次"
+
+[read_more]
+other = "続きを読む"
+
+[show_less]
+other = "折りたたむ"
+
+[view_all]
+other = "すべて表示"
+
+[more_profiles]
+other = "その他のプロフィール"
+
+[layout]
+other = "表示形式"
+
+[gallery]
+other = "ギャラリー"
+
+[list]
+other = "一覧"
+
+[browse_tags]
+other = "タグから探す"
+
+[search_writing]
+other = "記事を検索"
+
+[filter_tag]
+other = "タグで絞り込む"
+
+[all_tags]
+other = "すべてのタグ"
+
+[search_placeholder]
+other = "タイトル・概要・タグ"
+
+[project_stats]
+other = "プロジェクト統計の最終確認日"
+
+[en_archive]
+other = "英語版の全記事を読む"
+
+[translation_notice]
+other = "翻訳は順次追加しています。未翻訳の記事は英語版でご覧いただけます。"
+
+[nojs_notice]
+other = "JavaScript は無効です。JavaScript を使わない版を開く。"
+
+
+[nojs_disabled]
+other = "JavaScript が無効です。5秒後に移動します。"
+
+[nojs_version]
+other = "JavaScript を使わない版"
+
+[primary_nav]
+other = "メインナビゲーション"
+
+[footer_nav]
+other = "フッターナビゲーション"
+
+[built_with]
+other = "制作："
+
+[standard]
+other = "通常版"
+
+[source]
+other = "ソース"
+
+[primary]
+other = "プライマリ"
+
+[fallback]
+other = "予備"
+
+[verify]
+other = "検証"
+
+[more_writing]
+other = "ほかの記事"
+
+[full_archive]
+other = "英語版の全記事"
+
+[network_support]
+other = "ネットワークを支援"
+
+[donation_methods]
+other = "寄付方法"
+
+[copy_address]
+other = "アドレスをコピー"
+
+[open_wallet]
+other = "ウォレットを開く"
+
+[check_first]
+other = "送信前に確認！"
+
+[crypto_notice]
+other = "暗号資産の取引は取り消せません。送金前にネットワークを確認し、アドレス全体が QR コードの内容と一致するか確かめてください。"
+
+[support_ecosystem]
+other = "より広い活動を支える"
+
+[orgs_support]
+other = "支援している団体"
+
+[org_notice]
+other = "これらの団体はプライバシー、デジタル権利、安全な通信、報道の自由、匿名性、信頼できるオープンソースツールへのアクセスを守る活動を行っています。公式寄付ページを通じて直接支援できます。"
+
+[donate_directly]
+other = "直接寄付"
+
+[contrib_costs]
+other = "寄付は継続的なインフラ費用と開発費を支えます。"
+
+[public_relays]
+other = "公開 Tor リレーとブリッジ"
+
+[server_costs]
+other = "サーバーと帯域幅の費用"
+
+[monitoring]
+other = "監視と保守"
+
+[oss_dev]
+other = "オープンソース開発"
+
+
+[about_description]
+other = "独立系セキュリティ研究者、Linux 愛好家、プライバシー擁護者。Shinobi Relays と公開 Tor 基盤を運用。"
+
+[tor-guard-relay_kind]
+other = "オープンソースコンテナ"
+
+[shinobi-relays_kind]
+other = "プライバシー基盤"
+
+[tor-guard-relay_desc]
+other = "ガード、中間リレー、出口リレー、obfs4 ブリッジに対応する強化 Tor コンテナ。運用診断や自動リリース機能も備えます。"
+
+[shinobi-relays_desc]
+other = "私が運用する Tor ブリッジとリレーの公開ダッシュボード。コンセンサス上の実際の状態と設定上の役割を区別して表示します。"
+
+[nodes]
+other = "ノード数"
+
+[platforms]
+other = "プラットフォーム"
+
+[countries]
+other = "国・地域"
+
+[registry_pulls]
+other = "イメージ取得数"
+
+[latest_release]
+other = "最新リリース"
+
+[project_details]
+other = "詳細"
+
+[public_relays_label]
+other = "公開リレー"
+
+[bridges_label]
+other = "ブリッジ"
+
+[as_label]
+other = "AS"
+
+[builds]
+other = "ビルド"
+
+[dashboard]
+other = "稼働状況"
+
+[release_notes]
+other = "リリースノート"
+
+[appearance]
+other = "外観"
+
+[theme_reset]
+other = "色をリセット"
+
+[accent]
+other = "アクセント色"
+
+[presets]
+other = "プリセット"
+
+[reading_font]
+other = "本文フォント"
+
+[crt]
+other = "CRT の走査線"
+
+[background_relays]
+other = "背景のリレー"
+
+[reduce_motion]
+other = "動きを減らす"
+
+[narrow_column]
+other = "本文幅を狭くする"
+
+[auto]
+other = "自動"
+
+[light]
+other = "ライト"
+
+[dark]
+other = "ダーク"
+
+[not_found]
+other = "ページが見つかりません"
+
+[broken_link]
+other = "リンクが切れているようです。記事をお探しの場合は、タグから探してみてください。"
+
+[browse_writing]
+other = "記事を探す"
+
+[back_home]
+other = "ホームへ戻る"
+
+[snowflake_heading]
+other = "検閲回避を支援"
+
+[snowflake_copy]
+other = "Snowflake を有効にして、Tor でプライバシーを守りながら閲覧する人々を支援できます。接続を共有する間は、このタブを開いたままにしてください。"
+
+[pinned]
+other = "固定記事"
+
+[read_story]
+other = "記事を読む"
+
+[donate-bitcoin]
+other = "Bitcoin でリレー運用とオープンソース活動を支援。"
+
+[donate-monero]
+other = "Monero でリレー運用とオープンソース活動を支援。"
+
+[donate-tor]
+other = "プライバシーと検閲への抵抗。"
+
+[donate-tails]
+other = "持ち運べるプライバシー・匿名性ツール。"
+
+[donate-whonix]
+other = "プライバシー、セキュリティ、匿名性。"
+
+[donate-qubes]
+other = "分離によるセキュリティ。"
+
+[donate-grapheneos]
+other = "プライバシーを重視した安全なモバイルOS。"
+
+[donate-signal]
+other = "プライバシーを守る安全な通信。"
+
+[donate-eff]
+other = "デジタル社会における市民の自由。"
+
+[donate-fpf]
+other = "報道の自由、ジャーナリスト、秘密の情報提供者の保護。"
+
+[donate-riseup]
+other = "社会の変革に取り組む人々の自律的な通信。"
+
+[donate-privacy-guides]
+other = "独立したプライバシー教育・ガイド。"
+
+
+[snowflake_title]
+other = "このブラウザーで Tor Snowflake プロキシを実行"
+
+[quick_nav]
+other = "クイックナビゲーション"
+
+[close_search]
+other = "検索を閉じる"
+
+[close_contents]
+other = "目次を閉じる"
+
+[article_one]
+other = "{count} 件の記事"
+
+[article_many]
+other = "{count} 件の記事"
+
+[search_empty]
+other = "記事が見つかりません。別のタイトルやタグで検索してください。"
+
+[rss_feed]
+other = "RSS フィード"
+
+[primary_tooltip]
+other = "Tor Browser でメインの onion ミラーを開く"
+
+[fallback_tooltip]
+other = "Tor Browser で予備の onion ミラーを開く"
+
+[verify_tooltip]
+other = "署名付き onion ミラー一覧を検証する"
+
+[canary_tooltip]
+other = "署名付きワラントカナリアを読む"
+
+[canary]
+other = "カナリア"
+
+[source_tooltip]
+other = "このサイトのソースコード（GitHub）"
+
+[legend_tooltip]
+other = "リレーの色と Tor 経路の例"
+
+[legend_title]
+other = "リレーの色"
+
+[legend_bridge]
+other = "ブリッジ"
+
+[legend_middle]
+other = "中間リレー"
+
+[legend_guard]
+other = "ガード"
+
+[legend_exit]
+other = "出口リレー"
+
+[legend_hint]
+other = "これはイメージです。ノードの近くにカーソルを合わせるかタップすると経路を確認できます。位置、距離、通信状況は実際の Tor ネットワークを表していません。"
+
+[legend_route]
+other = "ウェブへの回路：ガードまたはブリッジ → 中間リレー → 出口リレー。onion サービスは Tor ネットワーク内で完結し、出口リレーを使用しません。"
+
+[display_mode]
+other = "表示モード"
+
+[accent_default]
+other = "標準"
+
+[accent_mint]
+other = "ミント"
+
+[accent_sky]
+other = "空色"
+
+[accent_violet]
+other = "すみれ色"
+
+[accent_rose]
+other = "ローズ"
+
+[accent_coral]
+other = "コーラル"
+
+[accent_gold]
+other = "金色"
+
+[type_theme]
+other = "テーマの書体"
+
+[type_sans]
+other = "ゴシック体"
+
+[type_serif]
+other = "明朝体"
+
+[type_mono]
+other = "等幅"
+
+[current_theme]
+other = "カラーテーマを変更。現在のテーマ：{theme}"
+
+[copy]
+other = "コピー"
+
+[copied]
+other = "コピーしました"
+
+[copy_failed]
+other = "コピーできませんでした"
+
+[copy_code]
+other = "コードをクリップボードにコピー"
+
+[image_preview]
+other = "画像プレビュー"
+
+[open_image]
+other = "画像を開く"
+
+[close_image]
+other = "画像プレビューを閉じる"
+
+[close]
+other = "閉じる"
+
+[image_controls]
+other = "画像の操作"
+
+[previous_image]
+other = "前の画像"
+
+[next_image]
+other = "次の画像"
+
+[zoom_out]
+other = "縮小"
+
+[zoom_in]
+other = "拡大"
+
+[reset_zoom]
+other = "拡大率をリセット"
+
+[link_section]
+other = "このセクションへのリンク"
+
+[scroll_table]
+other = "スクロール可能なデータ表"
+
+[opens_tab]
+other = "新しいタブで開きます"
+
+[profile_links]
+other = "主なプロフィールと連絡先"
+
+[other_profiles]
+other = "その他のプロフィール"
+
+[read_article]
+other = "読む"
+
+[page_sections]
+other = "ページ内のセクション"
+
+[pgp_download]
+other = "OpenPGP 公開鍵をダウンロード"
+
+[pgp_public]
+other = "OpenPGP 公開鍵"
+
+[contact_email]
+other = "メール"
+
+[hugo_generator]
+other = "静的サイトジェネレーター Hugo"
+
+[risotto_github]
+other = "GitHub の risotto テーマ"
+
+[nfo_end]
+other = "ファイルの末尾"
+
+[donation_safety]
+other = "寄付に関する安全上の注意"
+
+[image_actions]
+other = "画像プレビューの操作"
+
+[image_full]
+other = "原寸画像を開く"
+
+[image_return]
+other = "図に戻る"
+
+[project_badges]
+other = "Tor Guard Relay のビルド・リリース・プラットフォーム・レジストリのバッジ"
+
+[project_links]
+other = "Tor Guard Relay の状態とリンク"
+
+[project_build]
+other = "Tor Guard Relay のビルドワークフロー"
+
+[project_release]
+other = "Tor Guard Relay の最新リリース"
+
+[project_platforms]
+other = "Tor Guard Relay の対応プラットフォーム"
+
+[project_registry]
+other = "Docker Hub の Tor Guard Relay"
+
+[workflow]
+other = "ワークフロー"
+
+[release]
+other = "リリース"
+
+[tag_diversity]
+other = "多様性"
+
+[tag_networking]
+other = "ネットワーク"
+
+[tag_infrastructure]
+other = "インフラ"
+
+[tag_operations]
+other = "運用"
+
+[tag_cryptography]
+other = "暗号技術"
+
+[tag_monitoring]
+other = "監視"
+
+[tag_health_checks]
+other = "ヘルスチェック"
+
+[tag_self_hosting]
+other = "セルフホスティング"
+
+[tag_privacy]
+other = "プライバシー"
+
+[tag_exit_relay]
+other = "出口リレー"
+
+[tag_abuse_handling]
+other = "不正利用への対応"
+
+[tag_open_source]
+other = "オープンソース"
+
+[tag_automation]
+other = "自動化"
+
+[tag_security]
+other = "セキュリティ"
+
+[tag_backups]
+other = "バックアップ"
+
+[tag_onion_service]
+other = "Onion サービス"
+
+[tag_relay]
+other = "リレー"
+
+[nojs_open_link]
+other = "JavaScript なしの版を今すぐ開く。"
+
+[profile_art]
+other = "rE-Bo0t.bx1 のプロフィール画像"
+
+[play_illustration]
+other = "{name} のアニメーションを再生"
+
+[node_sync]
+other = "Bitcoin と Monero のノード同期コマンド"
+
+[donate_to]
+other = "{name} に直接寄付する"
+
+[supporter_badge]
+other = "{name} の支援バッジ"
+
+[rss_title]
+other = "{site} の{title}"
+
+[rss_description]
+other = "{site} の{title}の新着コンテンツ"
+
+[site_image_alt]
+other = "Br🤖ken B🤖tnet：セキュリティ研究、オープンソースのインフラ、Tor"
+
+[donate_network]
+other = "{name} ネットワーク"
+
+[donate_qr]
+other = "{name} で寄付するための QR コード"
+
+[donate_address]
+other = "{name} アドレス"
+
+[copy_currency_address]
+other = "{name} アドレスをコピー"
+
+[nfo_tooltip]
+other = "NFO · 琥珀色とシアンのテキストモード"

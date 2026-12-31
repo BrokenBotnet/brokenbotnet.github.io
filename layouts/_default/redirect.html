@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   {{- $canonical := .Params.redirectTo | absURL -}}
   {{- $destination := $canonical -}}
-  {{- if strings.HasPrefix .RelPermalink "/nojs/" -}}
+  {{- if partial "is-nojs.html" . -}}
     {{- $destination = printf "/nojs%s" .Params.redirectTo | absURL -}}
   {{- end -}}
   <meta http-equiv="refresh" content="2; url={{ $destination }}">

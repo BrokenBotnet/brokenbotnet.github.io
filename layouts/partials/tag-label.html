@@ -1,2 +1,4 @@
 {{- $label := printf "%v" . -}}
-{{- if eq (lower $label) "bsd" -}}BSD{{- else if eq (lower $label) "sunos" -}}SunOS{{- else -}}{{ $label }}{{- end -}}
+{{- $lower := lower $label -}}
+{{- $translated := dict "tags" "tags" "diversity" "tag_diversity" "networking" "tag_networking" "infrastructure" "tag_infrastructure" "operations" "tag_operations" "cryptography" "tag_cryptography" "monitoring" "tag_monitoring" "health-checks" "tag_health_checks" "self-hosting" "tag_self_hosting" "privacy" "tag_privacy" "exit-relay" "tag_exit_relay" "abuse-handling" "tag_abuse_handling" "open-source" "tag_open_source" "automation" "tag_automation" "security" "tag_security" "backups" "tag_backups" "onion-service" "tag_onion_service" -}}
+{{- if eq $lower "bsd" -}}BSD{{- else if eq $lower "sunos" -}}SunOS{{- else if eq $lower "tor" -}}Tor{{- else if eq $lower "linux" -}}Linux{{- else if eq $lower "docker" -}}Docker{{- else if eq $lower "relay" -}}{{ i18n "tag_relay" }}{{- else if isset $translated $lower -}}{{ i18n (index $translated $lower) }}{{- else -}}{{ $label }}{{- end -}}

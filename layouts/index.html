@@ -1,9 +1,10 @@
 {{ define "main" }}
   {{ $stats := hugo.Data.project_stats }}
-  {{ $isNoJS := strings.HasPrefix .RelPermalink "/nojs/" }}
+  {{ $isNoJS := partial "is-nojs.html" . }}
   {{ $homeContent := .Content }}
   {{ if $isNoJS }}
-    {{ $homeContent = replace $homeContent `href="/whoami/"` `href="/nojs/whoami/"` | safeHTML }}
+    {{ $profile := site.GetPage "/whoami" }}
+    {{ $homeContent = replace $homeContent (printf `href="%s"` ($profile.OutputFormats.Get "HTML").RelPermalink) (printf `href="%s"` (partial "page-url.html" (dict "page" $profile "nojs" true))) | safeHTML }}
   {{ end }}
   <header class="intro">{{ $homeContent }}</header>
   {{ $posts := where (where site.RegularPages.ByDate.Reverse "Section" "posts") "Params.unlisted" "ne" true }}
@@ -12,7 +13,7 @@
   {{ end }}
   <section class="recent-writing" id="writing" aria-labelledby="recent-writing-title">
     <div class="section-heading">
-      <h2 id="recent-writing-title">Recent Writing</h2>
+      <h2 id="recent-writing-title">{{ i18n "recent_writing" }}</h2>
       {{ partial "view-options.html" . }}
     </div>
     <ol class="post-list post-list--recent">
@@ -20,12 +21,12 @@
         <li>{{ partial "post-list-card.html" (dict "page" . "showTags" false "nojs" $isNoJS) }}</li>
       {{ end }}
     </ol>
-    <a class="archive-link" href="{{ partial "page-url.html" (dict "page" (.Site.GetPage "/posts") "nojs" $isNoJS) }}">All writing →</a>
+    <a class="archive-link" href="{{ partial "page-url.html" (dict "page" (.Site.GetPage "/posts") "nojs" $isNoJS) }}">{{ i18n "all_writing" }} →</a>
   </section>
   <section id="projects" class="featured-projects" aria-labelledby="featured-projects-title">
     <div class="section-heading">
-      <h2 id="featured-projects-title">Active Projects</h2>
-      <span class="section-heading__meta">Open source</span>
+      <h2 id="featured-projects-title">{{ i18n "active_projects" }}</h2>
+      <span class="section-heading__meta">{{ i18n "open_source" }}</span>
     </div>
     <div class="project-grid">
       {{ range sort hugo.Data.projects.projects "sidebar_weight" }}
@@ -33,9 +34,15 @@
       {{ end }}
     </div>
     {{ $verified := partial "site-time.html" $stats.verified_at }}
-    <p class="project-stats-verified">Project statistics last verified <time datetime="{{ partial "timestamp.html" $verified }}">{{ $verified.Format "2 January 2006" }}</time>.</p>
+    <p class="project-stats-verified">{{ i18n "project_stats" }} <time datetime="{{ partial "timestamp.html" $verified }}">{{ partial "date-display.html" $verified }}</time>.</p>
   </section>
 
+{{ $englishPosts := 0 }}
+{{ range hugo.Sites }}{{ if eq .Language.Lang "en" }}{{ $englishPosts = len (where (where .RegularPages "Section" "posts") "Params.unlisted" "ne" true) }}{{ end }}{{ end }}
+{{ $localPosts := len (where (where site.RegularPages "Section" "posts") "Params.unlisted" "ne" true) }}
+{{ if and (ne site.Language.Lang "en") (or .IsHome (eq .Section "posts")) (lt $localPosts $englishPosts) }}
+    <p class="translation-coverage">{{ i18n "translation_notice" }} <a href="{{ if $isNoJS }}/nojs/posts/{{ else }}/posts/{{ end }}" lang="en">{{ i18n "en_archive" }}</a></p>
+  {{ end }}
 {{ end }}
 
 {{ define "aside" }}{{ partial "posts-strip.html" . }}{{ end }}

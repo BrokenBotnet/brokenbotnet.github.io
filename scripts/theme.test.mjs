@@ -34,10 +34,12 @@ function fixture({ stored = {}, blocked = false, defaultTheme = "brokenbotnet", 
     querySelectorAll: selector => selector.includes("accent") ? accents : selector.includes("typeface") ? typefaces : inputs,
     querySelector: (selector) => selector === "summary" ? summary : selector.includes("reset-colors") ? reset : selector.includes("background-relays") ? (backgroundAvailable ? background : null) : label
   };
+  const languageSummary = { focus() { this.focused = true; } };
+  const languages = { open: true, addEventListener: (name, fn) => register("languages:" + name, fn), contains: target => target === languageSummary, querySelector: () => languageSummary };
   const document = {
     documentElement: root,
     querySelectorAll: (selector) => selector.includes("site-theme") ? metas : [],
-    querySelector: (selector) => selector.includes("theme-color") ? color : selector.includes("switcher") ? picker : scheme,
+    querySelector: (selector) => selector === ".language-picker" ? languages : selector.includes("theme-color") ? color : selector.includes("switcher") ? picker : scheme,
     addEventListener: register,
     dispatchEvent: (event) => fire(event.type, event)
   };
@@ -50,7 +52,7 @@ function fixture({ stored = {}, blocked = false, defaultTheme = "brokenbotnet", 
   const context = vm.createContext({ document, window, localStorage, clearTimeout, setTimeout, HTMLInputElement: Input,
     CustomEvent: class { constructor(type) { this.type = type; } } });
   const run = (name) => vm.runInContext(source(name), context);
-  return { light, root, color, scheme, inputs, accents, typefaces, background, summary, picker, label, storage, fire, run };
+  return { light, root, color, scheme, inputs, accents, typefaces, background, summary, picker, languages, languageSummary, label, storage, fire, run };
 }
 
 test("hover previews restore the selected palette without writing preferences", async () => {
@@ -158,6 +160,18 @@ test("preferences save independently; Escape and outside-click dismiss the choos
   assert.equal(f.picker.open, true);
   f.fire("click", { target: {} });
   assert.equal(f.picker.open, false);
+});
+
+test("language picker closes on Escape and outside click, and restores keyboard focus", () => {
+  const f = fixture(); f.run("boot"); f.run("theme");
+  f.fire("languages:keydown", { key: "Escape" });
+  assert.equal(f.languages.open, false);
+  assert.equal(f.languageSummary.focused, true);
+  f.languages.open = true;
+  f.fire("click", { target: f.languageSummary });
+  assert.equal(f.languages.open, true);
+  f.fire("click", { target: {} });
+  assert.equal(f.languages.open, false);
 });
 
 test("module failures use a static fallback and bounded event-driven retries", async () => {
@@ -351,4 +365,11 @@ test("choosing the current system palette explicitly turns Auto off", () => {
   f.fire("light:change");
   assert.equal(f.root.dataset.theme, "brokenbotnet");
   assert.equal(f.root.dataset.system, "off");
+});
+
+test("mobile header navigation rules do not reorganize the nine-language picker", () => {
+  const navCss = readFileSync(new URL("../static/css/theme-switcher.css", import.meta.url), "utf8");
+  const journalCss = readFileSync(new URL("../static/css/journal.css", import.meta.url), "utf8");
+  assert.doesNotMatch(navCss, /\.main-nav\s+ul:has\(>\s*li:nth-child\(7\)\)/, "scope the seven-item header rule to the direct nav list");
+  assert.match(journalCss, /\.main-nav\s+\.language-switcher\s+ul\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*2\.75rem\)/, "language picker needs three fixed, 44px columns");
 });

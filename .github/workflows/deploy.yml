@@ -63,10 +63,17 @@ jobs:
           node --test scripts/fetch-project-stats.test.mjs
 
       - name: Build production site
-        run: hugo --gc --minify --panicOnWarning
+        run: hugo --gc --minify --panicOnWarning --printI18nWarnings
 
       - name: Audit client-side injection surfaces
-        run: node scripts/audit-client-security.mjs
+        run: |
+          node --test scripts/html-tokenizer.test.mjs
+          node scripts/audit-client-security.mjs
+
+      - name: Audit multilingual routes and signed files
+        run: |
+          node scripts/audit-i18n-output.mjs --require-complete
+          node scripts/audit-translation-sources.mjs --require-complete
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

@@ -1,28 +1,28 @@
 {{ define "main" }}
-  {{ $isNoJS := strings.HasPrefix .RelPermalink "/nojs/" }}
+  {{ $isNoJS := partial "is-nojs.html" . }}
   <article class="post h-entry">
     <header class="content__header post__header">
-      <p class="eyebrow">{{ if eq .Section "posts" }}Field Note{{ else }}Identity File{{ end }}</p>
+      <p class="eyebrow">{{ if eq .Section "posts" }}{{ i18n "field_note" }}{{ else }}{{ i18n "identity_file" }}{{ end }}</p>
       <h1 class="p-name">{{ .Title }}</h1>
       {{ if eq .Section "posts" }}
       {{ $published := partial "site-time.html" .Date }}
       {{ $modified := partial "site-time.html" .Lastmod }}
       <p class="post__meta">
-        <time class="dt-published" datetime="{{ partial "timestamp.html" .Date }}">{{ $published.Format "2 January 2006" }}</time>
+        <time class="dt-published" datetime="{{ partial "timestamp.html" .Date }}">{{ partial "date-display.html" $published }}</time>
         {{ if $modified.After $published }}
         <span aria-hidden="true">·</span>
-        <span>Updated <time class="dt-updated" datetime="{{ partial "timestamp.html" .Lastmod }}">{{ $modified.Format "2 January 2006" }}</time></span>
+        <span>{{ i18n "updated" }} <time class="dt-updated" datetime="{{ partial "timestamp.html" .Lastmod }}">{{ partial "date-display.html" $modified }}</time></span>
         {{ end }}
         <span aria-hidden="true">·</span>
-        <span>{{ .ReadingTime }} Min Read</span>
+        <span>{{ i18n "min_read" .ReadingTime }}</span>
       </p>
       {{ end }}
     </header>
-    {{ if and (eq .Section "posts") (not $isNoJS) }}<button type="button" data-focus-mode class="focus-button" aria-pressed="false">{{ partial "ui-icon.html" "focus" }}Focus mode</button>{{ end }}
+    {{ if and (eq .Section "posts") (not $isNoJS) }}<button type="button" data-focus-mode class="focus-button" aria-pressed="false">{{ partial "ui-icon.html" "focus" }}{{ i18n "focus_mode" }}</button>{{ end }}
     <div class="content__body e-content">{{ .Content }}</div>
     {{ with .GetTerms "tags" }}
-    <footer class="post__tags" aria-label="Tags">
-      <span>Tags:</span>
+    <footer class="post__tags" aria-label="{{ i18n "tags" }}">
+      <span>{{ i18n "tags" }}</span>
       {{ range . }}<a href="{{ partial "page-url.html" (dict "page" . "nojs" $isNoJS) }}">#{{ partial "tag-label.html" .LinkTitle }}</a>{{ end }}
     </footer>
     {{ end }}
@@ -31,16 +31,16 @@
       {{ $previous := .PrevInSection }}
       {{ $next := .NextInSection }}
       {{ if or $previous $next }}
-      <nav class="post-nav" aria-label="More writing">
+      <nav class="post-nav" aria-label="{{ i18n "more_writing" }}">
         {{ with $previous }}
         <a class="post-nav__item post-nav__item--previous" href="{{ partial "page-url.html" (dict "page" . "nojs" $isNoJS) }}">
-          <span class="post-nav__label"><span class="post-nav__arrow" aria-hidden="true">&larr;</span> Previous Article</span>
+          <span class="post-nav__label"><span class="post-nav__arrow" aria-hidden="true">&larr;</span> {{ i18n "previous" }}</span>
           <strong>{{ .Title }}</strong>
         </a>
         {{ end }}
         {{ with $next }}
         <a class="post-nav__item post-nav__item--next" href="{{ partial "page-url.html" (dict "page" . "nojs" $isNoJS) }}">
-          <span class="post-nav__label">Next Article <span class="post-nav__arrow" aria-hidden="true">&rarr;</span></span>
+          <span class="post-nav__label">{{ i18n "next" }} <span class="post-nav__arrow" aria-hidden="true">&rarr;</span></span>
           <strong>{{ .Title }}</strong>
         </a>
         {{ end }}
@@ -50,7 +50,7 @@
       {{ $related := where (.Site.RegularPages.Related .) "Section" "posts" | first 3 }}
       {{ with $related }}
       <section class="related-posts" aria-labelledby="related-posts-title">
-        <h2 id="related-posts-title">Related Writing</h2>
+        <h2 id="related-posts-title">{{ i18n "related" }}</h2>
         <ul>
           {{ range . }}
           <li><a href="{{ partial "page-url.html" (dict "page" . "nojs" $isNoJS) }}">{{ .Title }}</a></li>
@@ -63,11 +63,11 @@
 {{ end }}
 
 {{ define "aside" }}
-  {{ $isNoJS := strings.HasPrefix .RelPermalink "/nojs/" }}
+  {{ $isNoJS := partial "is-nojs.html" . }}
   {{ if ne .Section "posts" }}
     {{ with .Fragments.Headings }}
-    <section class="reading-links" aria-label="Page sections">
-      <h3>On this page</h3>
+    <section class="reading-links" aria-label="{{ i18n "page_sections" }}">
+      <h3>{{ i18n "on_page" }}</h3>
       {{ $.TableOfContents }}
     </section>
     {{ end }}
@@ -76,8 +76,8 @@
     <summary>
       <span class="aside__summary-text">{{ .Description }}</span>
       <span class="aside__summary-action" aria-hidden="true">
-        <span class="aside__summary-action--more">Read More</span>
-        <span class="aside__summary-action--less">Show Less</span>
+        <span class="aside__summary-action--more">{{ i18n "read_more" }}</span>
+        <span class="aside__summary-action--less">{{ i18n "show_less" }}</span>
       </span>
     </summary>
   </details>
@@ -85,9 +85,9 @@
   {{ if and (eq .Section "posts") .Params.toc .TableOfContents }}
   <div id="contents" class="toc{{ if $isNoJS }} toc--nojs{{ else }} toc--enhanced{{ end }}"{{ if not $isNoJS }} data-toc{{ end }}>
     <div class="toc__header">
-      <p class="toc__title">On This Page</p>
+      <p class="toc__title">{{ i18n "on_page" }}</p>
       {{ if not $isNoJS }}
-      <button class="toc__toggle" type="button" data-toc-toggle aria-expanded="false">View All</button>
+      <button class="toc__toggle" type="button" data-toc-toggle aria-expanded="false">{{ i18n "view_all" }}</button>
       {{ end }}
     </div>
     <div class="toc__viewport"{{ if not $isNoJS }} data-toc-viewport{{ end }}>

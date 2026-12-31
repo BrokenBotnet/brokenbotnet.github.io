@@ -1,0 +1,668 @@
+[home]
+other = "首页"
+
+[whoami]
+other = "个人简介"
+
+[writing]
+other = "文章"
+
+[relays]
+other = "中继"
+
+[donate]
+other = "捐助"
+
+[languages]
+other = "语言"
+
+[language_home]
+other = "此语言的首页"
+
+[skip_content]
+other = "跳转到正文"
+
+[about_navigation]
+other = "简介与页面导航"
+
+[back_top]
+other = "返回顶部"
+
+[recent_writing]
+other = "最新文章"
+
+[all_writing]
+other = "所有文章"
+
+[active_projects]
+other = "进行中的项目"
+
+[open_source]
+other = "开源"
+
+[index]
+other = "目录"
+
+[field_note]
+other = "实践记录"
+
+[identity_file]
+other = "个人简介"
+
+[updated]
+other = "更新于"
+
+[min_read]
+other = "阅读约需 {{ .Count }} 分钟"
+
+[focus_mode]
+other = "专注模式"
+
+[tags]
+other = "标签"
+
+[previous]
+other = "上一篇"
+
+[next]
+other = "下一篇"
+
+[related]
+other = "相关文章"
+
+[on_page]
+other = "本页目录"
+
+[read_more]
+other = "阅读全文"
+
+[show_less]
+other = "收起"
+
+[view_all]
+other = "查看全部"
+
+[more_profiles]
+other = "更多个人主页"
+
+[layout]
+other = "版式"
+
+[gallery]
+other = "画廊"
+
+[list]
+other = "列表"
+
+[browse_tags]
+other = "按标签浏览"
+
+[search_writing]
+other = "搜索文章"
+
+[filter_tag]
+other = "按标签筛选"
+
+[all_tags]
+other = "所有标签"
+
+[search_placeholder]
+other = "标题、摘要或标签"
+
+[project_stats]
+other = "项目统计最近核实于"
+
+[en_archive]
+other = "阅读完整的英文文章档案"
+
+[translation_notice]
+other = "译文将逐篇添加，其他文章仍可在英文版中阅读。"
+
+[nojs_notice]
+other = "JavaScript 已禁用。立即打开无 JavaScript 版本。"
+
+
+[nojs_disabled]
+other = "JavaScript 已禁用。5 秒后自动跳转。"
+
+[nojs_version]
+other = "无 JavaScript 版本"
+
+[primary_nav]
+other = "主导航"
+
+[footer_nav]
+other = "页脚导航"
+
+[built_with]
+other = "构建工具："
+
+[standard]
+other = "标准版"
+
+[source]
+other = "源码"
+
+[primary]
+other = "主镜像"
+
+[fallback]
+other = "备用镜像"
+
+[verify]
+other = "验证"
+
+[more_writing]
+other = "更多文章"
+
+[full_archive]
+other = "英文完整档案"
+
+[network_support]
+other = "支持网络"
+
+[donation_methods]
+other = "捐助方式"
+
+[copy_address]
+other = "复制地址"
+
+[open_wallet]
+other = "打开钱包"
+
+[check_first]
+other = "发送前请核对！"
+
+[crypto_notice]
+other = "加密货币交易不可撤销。转账前请确认网络，核对完整地址与二维码中的内容是否一致。"
+
+[support_ecosystem]
+other = "支持更广泛的生态"
+
+[orgs_support]
+other = "我支持的组织"
+
+[org_notice]
+other = "这些组织帮助保护隐私、数字权利、安全通信、新闻自由、匿名性，以及获取可信开源工具的机会。你可以通过它们的官方捐助页面直接提供支持。"
+
+[donate_directly]
+other = "直接捐助"
+
+[contrib_costs]
+other = "捐助有助于承担持续的基础设施和开发成本。"
+
+[public_relays]
+other = "公共 Tor 中继与网桥"
+
+[server_costs]
+other = "服务器与带宽费用"
+
+[monitoring]
+other = "监控与维护"
+
+[oss_dev]
+other = "开源开发"
+
+
+[about_description]
+other = "独立安全研究者、Linux 爱好者、隐私倡导者，也是 Shinobi Relays 和公共 Tor 基础设施的运营者。"
+
+[tor-guard-relay_kind]
+other = "开源容器"
+
+[shinobi-relays_kind]
+other = "隐私基础设施"
+
+[tor-guard-relay_desc]
+other = "经过加固的多模式 Tor 容器，支持守卫、中间中继、出口与 obfs4 网桥，配有运维诊断和自动发布功能。"
+
+[shinobi-relays_desc]
+other = "公开展示我所运营的 Tor 网桥和中继的透明度仪表板，将实时共识状态与配置中的节点角色分开展示。"
+
+[nodes]
+other = "节点"
+
+[platforms]
+other = "平台"
+
+[countries]
+other = "国家和地区"
+
+[registry_pulls]
+other = "镜像拉取次数"
+
+[latest_release]
+other = "最新版本"
+
+[project_details]
+other = "项目详情"
+
+[public_relays_label]
+other = "个公共中继"
+
+[bridges_label]
+other = "个网桥"
+
+[as_label]
+other = "个自治系统"
+
+[builds]
+other = "构建记录"
+
+[dashboard]
+other = "实时仪表板"
+
+[release_notes]
+other = "发行说明"
+
+[appearance]
+other = "外观"
+
+[theme_reset]
+other = "重置颜色"
+
+[accent]
+other = "强调色"
+
+[presets]
+other = "预设"
+
+[reading_font]
+other = "阅读字体"
+
+[crt]
+other = "CRT 扫描线"
+
+[background_relays]
+other = "背景中继动画"
+
+[reduce_motion]
+other = "减少动画"
+
+[narrow_column]
+other = "缩窄阅读栏"
+
+[auto]
+other = "自动"
+
+[light]
+other = "浅色"
+
+[dark]
+other = "深色"
+
+[not_found]
+other = "未找到页面"
+
+[broken_link]
+other = "链接似乎已失效。如果你在找一篇文章，可以按标签浏览文章档案。"
+
+[browse_writing]
+other = "浏览文章"
+
+[back_home]
+other = "返回首页"
+
+[snowflake_heading]
+other = "帮助绕过审查"
+
+[snowflake_copy]
+other = "启用 Snowflake，帮助他人通过 Tor 保护隐私并访问网络。共享连接时请保持此标签页打开。"
+
+[pinned]
+other = "置顶"
+
+[read_story]
+other = "阅读文章"
+
+[donate-bitcoin]
+other = "使用比特币支持中继网络和持续的开源工作。"
+
+[donate-monero]
+other = "使用门罗币支持中继网络和持续的开源工作。"
+
+[donate-tor]
+other = "隐私保护与抵抗审查。"
+
+[donate-tails]
+other = "便携式隐私与匿名工具。"
+
+[donate-whonix]
+other = "隐私、安全与匿名性。"
+
+[donate-qubes]
+other = "通过隔离实现安全性。"
+
+[donate-grapheneos]
+other = "注重隐私与安全的移动操作系统。"
+
+[donate-signal]
+other = "安全私密的通信。"
+
+[donate-eff]
+other = "数字世界中的公民自由。"
+
+[donate-fpf]
+other = "新闻自由、记者和保密消息来源的保护。"
+
+[donate-riseup]
+other = "为致力于社会变革的人们提供自主通信服务。"
+
+[donate-privacy-guides]
+other = "独立的隐私教育与指南。"
+
+
+[snowflake_title]
+other = "在此浏览器中运行 Tor Snowflake 代理"
+
+[quick_nav]
+other = "快捷导航"
+
+[close_search]
+other = "关闭搜索"
+
+[close_contents]
+other = "关闭目录"
+
+[article_one]
+other = "{count} 篇文章"
+
+[article_many]
+other = "{count} 篇文章"
+
+[search_empty]
+other = "未找到文章。请尝试其他标题或标签。"
+
+[rss_feed]
+other = "RSS 订阅"
+
+[primary_tooltip]
+other = "使用 Tor 浏览器打开主 onion 镜像"
+
+[fallback_tooltip]
+other = "使用 Tor 浏览器打开备用 onion 镜像"
+
+[verify_tooltip]
+other = "验证已签名的 onion 镜像列表"
+
+[canary_tooltip]
+other = "阅读已签名的警示声明（warrant canary）"
+
+[canary]
+other = "警示声明"
+
+[source_tooltip]
+other = "此站点在 GitHub 上的源代码"
+
+[legend_tooltip]
+other = "中继颜色与 Tor 路径示例"
+
+[legend_title]
+other = "中继颜色"
+
+[legend_bridge]
+other = "网桥"
+
+[legend_middle]
+other = "中间中继"
+
+[legend_guard]
+other = "入口守卫"
+
+[legend_exit]
+other = "出口中继"
+
+[legend_hint]
+other = "仅为示意。在节点附近悬停或轻触可查看路径；位置、距离和活动情况并不代表实时 Tor 网络。"
+
+[legend_route]
+other = "网页访问路径：入口守卫或网桥 → 中间中继 → 出口中继。Onion 服务始终位于 Tor 网络内部，不使用出口中继。"
+
+[display_mode]
+other = "显示模式"
+
+[accent_default]
+other = "默认"
+
+[accent_mint]
+other = "薄荷绿"
+
+[accent_sky]
+other = "天蓝"
+
+[accent_violet]
+other = "紫色"
+
+[accent_rose]
+other = "玫红"
+
+[accent_coral]
+other = "珊瑚色"
+
+[accent_gold]
+other = "金色"
+
+[type_theme]
+other = "主题字体"
+
+[type_sans]
+other = "无衬线"
+
+[type_serif]
+other = "衬线"
+
+[type_mono]
+other = "等宽"
+
+[current_theme]
+other = "更改配色主题。当前主题：{theme}"
+
+[copy]
+other = "复制"
+
+[copied]
+other = "已复制"
+
+[copy_failed]
+other = "复制失败"
+
+[copy_code]
+other = "将代码复制到剪贴板"
+
+[image_preview]
+other = "图片预览"
+
+[open_image]
+other = "打开图片"
+
+[close_image]
+other = "关闭图片预览"
+
+[close]
+other = "关闭"
+
+[image_controls]
+other = "图片控件"
+
+[previous_image]
+other = "上一张图片"
+
+[next_image]
+other = "下一张图片"
+
+[zoom_out]
+other = "缩小"
+
+[zoom_in]
+other = "放大"
+
+[reset_zoom]
+other = "重置缩放"
+
+[link_section]
+other = "链接到此章节"
+
+[scroll_table]
+other = "可滚动的数据表"
+
+[opens_tab]
+other = "在新标签页中打开"
+
+[profile_links]
+other = "主要个人资料与联系方式"
+
+[other_profiles]
+other = "更多社交资料"
+
+[read_article]
+other = "阅读"
+
+[page_sections]
+other = "页面章节"
+
+[pgp_download]
+other = "下载我的 OpenPGP 公钥"
+
+[pgp_public]
+other = "OpenPGP 公钥"
+
+[contact_email]
+other = "电子邮件"
+
+[hugo_generator]
+other = "Hugo 静态网站生成器"
+
+[risotto_github]
+other = "GitHub 上的 risotto 主题"
+
+[nfo_end]
+other = "文件结束"
+
+[donation_safety]
+other = "捐助安全提示"
+
+[image_actions]
+other = "图片预览操作"
+
+[image_full]
+other = "打开原始分辨率图片"
+
+[image_return]
+other = "返回插图"
+
+[project_badges]
+other = "Tor Guard Relay 的构建、版本、平台和镜像仓库徽章"
+
+[project_links]
+other = "Tor Guard Relay 项目状态与链接"
+
+[project_build]
+other = "Tor Guard Relay 构建工作流"
+
+[project_release]
+other = "Tor Guard Relay 最新版本"
+
+[project_platforms]
+other = "Tor Guard Relay 容器平台"
+
+[project_registry]
+other = "Docker Hub 上的 Tor Guard Relay"
+
+[workflow]
+other = "工作流"
+
+[release]
+other = "版本"
+
+[tag_diversity]
+other = "多样性"
+
+[tag_networking]
+other = "网络"
+
+[tag_infrastructure]
+other = "基础设施"
+
+[tag_operations]
+other = "运维"
+
+[tag_cryptography]
+other = "密码学"
+
+[tag_monitoring]
+other = "监控"
+
+[tag_health_checks]
+other = "健康检查"
+
+[tag_self_hosting]
+other = "自托管"
+
+[tag_privacy]
+other = "隐私"
+
+[tag_exit_relay]
+other = "出口中继"
+
+[tag_abuse_handling]
+other = "滥用处理"
+
+[tag_open_source]
+other = "开源"
+
+[tag_automation]
+other = "自动化"
+
+[tag_security]
+other = "安全"
+
+[tag_backups]
+other = "备份"
+
+[tag_onion_service]
+other = "Onion 服务"
+
+[tag_relay]
+other = "中继"
+
+[nojs_open_link]
+other = "立即打开无 JavaScript 版本。"
+
+[profile_art]
+other = "rE-Bo0t.bx1 的个人头像"
+
+[play_illustration]
+other = "播放 {name} 插图动画"
+
+[node_sync]
+other = "Bitcoin 和 Monero 节点同步命令"
+
+[donate_to]
+other = "直接向 {name} 捐助"
+
+[supporter_badge]
+other = "{name} 的支持者徽章"
+
+[rss_title]
+other = "{site} 的{title}"
+
+[rss_description]
+other = "{site} 中{title}的最新内容"
+
+[site_image_alt]
+other = "Br🤖ken B🤖tnet：安全研究、开源基础设施与 Tor"
+
+[donate_network]
+other = "{name} 网络"
+
+[donate_qr]
+other = "{name} 捐赠二维码"
+
+[donate_address]
+other = "{name} 地址"
+
+[copy_currency_address]
+other = "复制 {name} 地址"
+
+[nfo_tooltip]
+other = "NFO · 琥珀色和青色的文本模式"

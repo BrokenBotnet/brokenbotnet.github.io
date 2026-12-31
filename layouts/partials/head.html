@@ -1,13 +1,15 @@
-{{- $description := .Description | default .Site.Params.description -}}
+{{- $description := .Description | default .Site.Home.Description | default .Site.Params.description -}}
 {{- $seoPageTitle := .Params.seo_title | default .Title -}}
-{{- if eq .Kind "term" -}}
+{{- if eq .Kind "404" -}}
+  {{- $seoPageTitle = printf "404 %s" (i18n "not_found") -}}
+{{- else if in (slice "taxonomy" "term") .Kind -}}
   {{- $seoPageTitle = partial "tag-label.html" .Title -}}
 {{- end -}}
 {{- $title := .Site.Title -}}
 {{- $socialTitle := .Site.Title -}}
 {{- if not .IsHome -}}
   {{- $title = printf "%s | %s" $seoPageTitle .Site.Title -}}
-  {{- $socialTitle = .Title -}}
+  {{- $socialTitle = cond (in (slice "404" "taxonomy" "term") .Kind) $seoPageTitle .Title -}}
 {{- end -}}
 {{- $social := partial "social-image.html" . -}}
 {{- $socialImage := $social.url -}}
@@ -16,7 +18,7 @@
 {{- $socialImageHeight := $social.height -}}
 {{- $isTaxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
 {{- $isArticle := and .IsPage (eq .Section "posts") -}}
-{{- $isNoJS := strings.HasPrefix .RelPermalink "/nojs/" -}}
+{{- $isNoJS := partial "is-nojs.html" . -}}
 {{- $isScriptFree := or $isNoJS (eq .Kind "404") -}}
 {{- $isOnionBuild := strings.Contains site.BaseURL ".onion" -}}
 {{- $canonical := .Permalink -}}
@@ -62,6 +64,13 @@
 
 <title>{{ $title }}</title>
 <link rel="canonical" href="{{ $canonical }}">
+{{- range .AllTranslations }}
+  {{- $lang := .Language.Locale }}
+  {{- with .OutputFormats.Get "HTML" }}
+<link rel="alternate" hreflang="{{ $lang }}" href="{{ .Permalink }}">
+{{- if eq $lang "en-GB" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}
+  {{- end }}
+{{- end }}
 {{- if .IsHome }}
   {{- range where .Site.Params.socialLinks "icon" "mastodon" }}
 <link rel="me" href="{{ .url }}">
@@ -151,7 +160,7 @@
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{{ index (dict "en" "en_GB" "ja" "ja_JP" "zh-hans" "zh_CN" "nl" "nl_NL" "ar" "ar_PS" "de" "de_DE" "uk" "uk_UA" "ru" "ru_RU" "tr" "tr_TR") site.Language.Lang }}">
 <meta property="og:image" content="{{ $socialImage }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="{{ $socialImageWidth }}">
@@ -167,9 +176,9 @@
 {{ if $isArticle }}
   {{ with .Date }}<meta property="article:published_time" content="{{ partial "timestamp.html" . }}">{{ end }}
   {{ with .Lastmod }}<meta property="article:modified_time" content="{{ partial "timestamp.html" . }}">{{ end }}
-  <meta property="article:author" content="{{ "whoami/" | absURL }}">
-  <meta property="article:section" content="Writing">
-  {{ range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end }}
+  <meta property="article:author" content="{{ (site.GetPage "/whoami").Permalink }}">
+  <meta property="article:section" content="{{ i18n "writing" }}">
+  {{ range .Params.tags }}<meta property="article:tag" content="{{ partial "tag-label.html" . }}">{{ end }}
 {{ end }}
 
 {{- if not $isScriptFree -}}

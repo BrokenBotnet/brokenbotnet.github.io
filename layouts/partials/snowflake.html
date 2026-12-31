@@ -1,20 +1,20 @@
 {{- $isOnionBuild := strings.Contains site.BaseURL ".onion" -}}
-{{- $isNoJS := strings.HasPrefix .RelPermalink "/nojs/" -}}
+{{- $isNoJS := partial "is-nojs.html" . -}}
 
 {{- if and (not $isOnionBuild) (not $isNoJS) -}}
 <section class="aside__snowflake" aria-labelledby="snowflake-title">
   <div>
-    <h3 id="snowflake-title">{{ partial "ui-icon.html" "snowflake" }}Help bypass censorship</h3>
-    <p>Turn on Snowflake to help people browse privately with Tor. Keep this tab open while you share your connection.</p>
+    <h3 id="snowflake-title">{{ partial "ui-icon.html" "snowflake" }}{{ i18n "snowflake_heading" }}</h3>
+    <p>{{ i18n "snowflake_copy" }}</p>
   </div>
-  <div class="aside__snowflake-viewport">
+  <div class="aside__snowflake-viewport" dir="ltr">
     <iframe
       src="https://embed-snowflake.torproject.org/"
       width="320"
       height="240"
       loading="lazy"
       referrerpolicy="no-referrer"
-      title="Run a Tor Snowflake proxy from this browser">
+      title="{{ i18n "snowflake_title" }}">
     </iframe>
   </div>
 </section>

@@ -2,10 +2,10 @@
 {{- $date := (partial "site-time.html" $post.Date).Format "2006-01-02" -}}
 {{- $showTags := .showTags -}}
 {{- $isNoJS := .nojs | default false -}}
-<a class="post-list__card{{ if $showTags }} post-list__card--with-tags{{ end }}" href="{{ partial "page-url.html" (dict "page" $post "nojs" $isNoJS) }}" aria-label="Read {{ $post.Title }}">
+<a class="post-list__card{{ if $showTags }} post-list__card--with-tags{{ end }}" href="{{ partial "page-url.html" (dict "page" $post "nojs" $isNoJS) }}" aria-label="{{ i18n "read_article" }} {{ $post.Title }}">
   <span class="post-list__meta">
-    <time datetime="{{ $date }}">{{ $date }}</time>
-    <span>{{ $post.ReadingTime }} min read</span>
+    <time datetime="{{ $date }}">{{ if eq site.Language.Lang "en" }}{{ $date }}{{ else }}{{ partial "date-display.html" (partial "site-time.html" $post.Date) }}{{ end }}</time>
+    <span>{{ i18n "min_read" $post.ReadingTime }}</span>
   </span>
   <span class="post-list__title">{{ $post.Title }}</span>
   {{ with $post.Params.thumbnail }}
@@ -32,7 +32,7 @@
   {{ with $post.Summary }}<p>{{ . | plainify }}</p>{{ end }}
   {{ if $showTags }}
     {{ with $post.Params.tags }}
-    <span class="post-list__tags" role="group" aria-label="Tags">
+    <span class="post-list__tags" role="group" aria-label="{{ i18n "tags" }}">
       {{ range first 3 . }}<span>#{{ partial "tag-label.html" . }}</span>{{ end }}
     </span>
     {{ end }}
