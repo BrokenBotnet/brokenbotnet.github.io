@@ -23,7 +23,9 @@ for (const file of (await walk(root)).filter((file) => file.endsWith(".html"))) 
   assert(tags.some((tag) => tag.name === "img" && hasClass(tag, "theme-switcher__icon--raster") &&
     attributeValue(tag, "src") === "/icons/palette.png"), `${file}: missing local PNG image fallback`);
   const relative = path.relative(root, file).split(path.sep).join("/");
-  const scriptFree = relative.startsWith("nojs/") || relative === "404.html";
+  const languagePrefix = relative.match(/^(?:ja|zh-hans|nl|ar|de|uk|ru|tr)\//)?.[0] || "";
+  const inner = relative.slice(languagePrefix.length);
+  const scriptFree = inner.startsWith("nojs/") || inner === "404.html";
   const redirects = tags.filter(tag => tag.name === "meta" && attributeValue(tag, "http-equiv") === "refresh");
   assert.equal(redirects.length, scriptFree ? 0 : 1, `${file}: unexpected redirect count`);
   if (relative === "404.html") {
@@ -37,7 +39,7 @@ for (const file of (await walk(root)).filter((file) => file.endsWith(".html"))) 
     }
   }
   if (!scriptFree) {
-    const target = "/nojs/" + relative.replace(/index\.html$/, "");
+    const target = "/" + languagePrefix + "nojs/" + inner.replace(/index\.html$/, "");
     const link = tags.find(tag => tag.name === "a" && hasClass(tag, "nojs-notice__link"));
     assert(link && attributeValue(link, "href") === target, `${file}: incorrect manual No-JS link`);
     const parent = tags[tags.indexOf(redirects[0]) - 1];

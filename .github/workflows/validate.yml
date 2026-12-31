@@ -42,13 +42,18 @@ jobs:
           node --test scripts/fetch-project-stats.test.mjs
 
       - name: Validate appearance preferences and fallback behavior
-        run: node --test scripts/theme.test.mjs
+        run: node --test scripts/theme.test.mjs scripts/html-tokenizer.test.mjs
 
       - name: Build production site
-        run: hugo --gc --minify --panicOnWarning
+        run: hugo --gc --minify --panicOnWarning --printI18nWarnings
 
       - name: Audit client-side injection surfaces
         run: node scripts/audit-client-security.mjs
+
+      - name: Audit multilingual routes and signed files
+        run: |
+          node scripts/audit-i18n-output.mjs --require-complete
+          node scripts/audit-translation-sources.mjs --require-complete
 
       - name: Audit script-free appearance controls
         run: node scripts/audit-theme-output.mjs

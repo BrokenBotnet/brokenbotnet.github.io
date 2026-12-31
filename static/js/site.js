@@ -31,8 +31,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (value.startsWith("~")) {
         const isHomeTerminal = terminal.classList.contains("terminal-prompt--home");
         if (isHomeTerminal) {
-          const currentHome = document.createElement("span");
-          currentHome.className = "prompt__home-current";
+          const currentHome = document.createElement("a");
+            currentHome.href = homeLink;
+            currentHome.setAttribute("aria-label", terminal.dataset.homeLabel || "Home");
+          currentHome.className = "prompt__home-link prompt__home-current";
           currentHome.textContent = "~";
           currentHome.setAttribute("aria-current", "page");
           path.append(currentHome);
@@ -41,8 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
           home.className = "prompt__home-link";
           home.href = homeLink;
           home.textContent = "~";
-          home.setAttribute("aria-label", "Go to Home");
-          home.title = "Home";
+          home.setAttribute("aria-label", terminal.dataset.homeLabel || "Home");
+          home.title = terminal.dataset.homeLabel || "Home";
           path.append(home);
         }
 
@@ -67,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
         link.className = "prompt__cwd-link";
         link.href = pathLink;
         link.textContent = "writing";
-        link.setAttribute("aria-label", "Open Writing archive");
+        link.setAttribute("aria-label", terminal.dataset.writingLabel || "Writing");
         if (pathCurrent) link.setAttribute("aria-current", "page");
         path.append(link);
         return;

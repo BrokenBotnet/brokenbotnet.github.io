@@ -1,7 +1,9 @@
 baseURL = "https://brokenbotnet.com/"
 title = "Br🤖ken B🤖tnet"
-locale = "en-us"
+locale = "en-gb"
 defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+disableDefaultSiteRedirect = true
 theme = "risotto"
 enableRobotsTXT = true
 enableGitInfo = true
@@ -181,3 +183,115 @@ timeZone = "Asia/Tokyo"
 [sitemap]
   changeFreq = "monthly"
   priority = 0.5
+
+[languages.en]
+  label = "English"
+  locale = "en-GB"
+  weight = 1
+
+[languages.ja]
+  label = "日本語"
+  locale = "ja-JP"
+  weight = 7
+  hasCJKLanguage = true
+  [languages.ja.permalinks]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+  [languages.ja.outputs]
+    home = ["HTML", "RSS", "NOJS"]
+    section = ["HTML", "RSS", "NOJS"]
+    page = ["HTML", "NOJS"]
+    taxonomy = ["HTML", "RSS", "NOJS"]
+    term = ["HTML", "RSS", "NOJS"]
+
+[languages.zh-hans]
+  label = "简体中文"
+  locale = "zh-Hans-CN"
+  weight = 8
+  hasCJKLanguage = true
+  [languages.zh-hans.permalinks]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+  [languages.zh-hans.outputs]
+    home = ["HTML", "RSS", "NOJS"]
+    section = ["HTML", "RSS", "NOJS"]
+    page = ["HTML", "NOJS"]
+    taxonomy = ["HTML", "RSS", "NOJS"]
+    term = ["HTML", "RSS", "NOJS"]
+
+[languages.nl]
+  label = "Nederlands"
+  locale = "nl-NL"
+  weight = 2
+  [languages.nl.permalinks]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+  [languages.nl.outputs]
+    home = ["HTML", "RSS", "NOJS"]
+    section = ["HTML", "RSS", "NOJS"]
+    page = ["HTML", "NOJS"]
+    taxonomy = ["HTML", "RSS", "NOJS"]
+    term = ["HTML", "RSS", "NOJS"]
+
+[languages.ar]
+  label = "العربية"
+  locale = "ar-PS"
+  direction = "rtl"
+  weight = 9
+  [languages.ar.permalinks]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+  [languages.ar.outputs]
+    home = ["HTML", "RSS", "NOJS"]
+    section = ["HTML", "RSS", "NOJS"]
+    page = ["HTML", "NOJS"]
+    taxonomy = ["HTML", "RSS", "NOJS"]
+    term = ["HTML", "RSS", "NOJS"]
+
+[languages.de]
+  label = "Deutsch"
+  locale = "de-DE"
+  weight = 3
+  [languages.de.permalinks]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+  [languages.de.outputs]
+    home = ["HTML", "RSS", "NOJS"]
+    section = ["HTML", "RSS", "NOJS"]
+    page = ["HTML", "NOJS"]
+    taxonomy = ["HTML", "RSS", "NOJS"]
+    term = ["HTML", "RSS", "NOJS"]
+
+[languages.uk]
+  label = "Українська"
+  locale = "uk-UA"
+  weight = 4
+  [languages.uk.permalinks]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+  [languages.uk.outputs]
+    home = ["HTML", "RSS", "NOJS"]
+    section = ["HTML", "RSS", "NOJS"]
+    page = ["HTML", "NOJS"]
+    taxonomy = ["HTML", "RSS", "NOJS"]
+    term = ["HTML", "RSS", "NOJS"]
+
+[languages.ru]
+  label = "Русский"
+  locale = "ru-RU"
+  weight = 5
+  [languages.ru.permalinks]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+  [languages.ru.outputs]
+    home = ["HTML", "RSS", "NOJS"]
+    section = ["HTML", "RSS", "NOJS"]
+    page = ["HTML", "NOJS"]
+    taxonomy = ["HTML", "RSS", "NOJS"]
+    term = ["HTML", "RSS", "NOJS"]
+
+[languages.tr]
+  label = "Türkçe"
+  locale = "tr-TR"
+  weight = 6
+  [languages.tr.permalinks]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+  [languages.tr.outputs]
+    home = ["HTML", "RSS", "NOJS"]
+    section = ["HTML", "RSS", "NOJS"]
+    page = ["HTML", "NOJS"]
+    taxonomy = ["HTML", "RSS", "NOJS"]
+    term = ["HTML", "RSS", "NOJS"]

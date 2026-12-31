@@ -5,9 +5,9 @@
   {{- end -}}
 {{- end -}}
 
-{{- $profileURL := "whoami/" | absURL -}}
+{{- $profileURL := (site.GetPage "/whoami").Permalink -}}
 {{- $personID := printf "%s#person" $profileURL -}}
-{{- $websiteID := printf "%s#website" .Site.BaseURL -}}
+{{- $websiteID := printf "%s#website" .Site.Home.Permalink -}}
 {{- $person := dict
   "@type" "Person"
   "@id" $personID
@@ -21,9 +21,9 @@
   "@id" $websiteID
   "name" .Site.Title
   "alternateName" (slice "Broken Botnet" "brokenbotnet.com")
-  "description" .Site.Params.description
-  "url" .Site.BaseURL
-  "inLanguage" .Site.Language.Lang
+  "description" (.Site.Home.Description | default .Site.Params.description)
+  "url" .Site.Home.Permalink
+  "inLanguage" .Site.Language.Locale
   "author" (dict "@id" $personID)
 -}}
 
@@ -33,7 +33,7 @@
     "@graph" (slice $website $person)
   -}}
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
-{{- else if eq .RelPermalink "/whoami/" -}}
+{{- else if eq .Path "/whoami" -}}
   {{- $profile := dict
     "@type" "ProfilePage"
     "@id" (printf "%s#profile" .Permalink)
@@ -41,7 +41,7 @@
     "description" (.Description | default .Site.Params.description)
     "url" .Permalink
     "dateModified" (partial "timestamp.html" .Lastmod)
-    "inLanguage" .Site.Language.Lang
+    "inLanguage" .Site.Language.Locale
     "isPartOf" (dict "@id" $websiteID)
     "mainEntity" (dict "@id" $personID)
   -}}
@@ -59,6 +59,10 @@
     "height" $social.height
     "caption" $social.alt
   -}}
+  {{- $keywords := slice -}}
+  {{- range .Params.tags -}}
+    {{- $keywords = $keywords | append (partial "tag-label.html" .) -}}
+  {{- end -}}
   {{- $article := dict
     "@type" "BlogPosting"
     "@id" (printf "%s#article" .Permalink)
@@ -66,23 +70,23 @@
     "description" (.Description | default .Site.Params.description)
     "datePublished" (partial "timestamp.html" .Date)
     "dateModified" (partial "timestamp.html" .Lastmod)
-    "inLanguage" .Site.Language.Lang
+    "inLanguage" .Site.Language.Locale
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
     "url" .Permalink
     "image" $image
     "author" (dict "@id" $personID)
     "publisher" (dict "@id" $personID)
     "isPartOf" (dict "@id" $websiteID)
-    "articleSection" "Writing"
-    "keywords" (.Params.tags | default (slice))
+    "articleSection" (i18n "writing")
+    "keywords" $keywords
     "wordCount" .WordCount
   -}}
   {{- $breadcrumbs := dict
     "@type" "BreadcrumbList"
     "@id" (printf "%s#breadcrumb" .Permalink)
     "itemListElement" (slice
-      (dict "@type" "ListItem" "position" 1 "name" "Home" "item" .Site.BaseURL)
-      (dict "@type" "ListItem" "position" 2 "name" "Writing" "item" ("posts/" | absURL))
+      (dict "@type" "ListItem" "position" 1 "name" (i18n "home") "item" .Site.Home.Permalink)
+      (dict "@type" "ListItem" "position" 2 "name" (i18n "writing") "item" (site.GetPage "/posts").Permalink)
       (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)
     )
   -}}

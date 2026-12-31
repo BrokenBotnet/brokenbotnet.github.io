@@ -1,34 +1,35 @@
-{{ if not (strings.HasPrefix .RelPermalink "/nojs/") }}
+{{ if not (partial "is-nojs.html" .) }}
 {{ $article := and .IsPage (eq .Section "posts") }}
-<nav class="quick-nav" aria-label="Quick navigation">
-  <a href="{{ if .IsHome }}#top{{ else }}/{{ end }}" aria-label="Home" title="Home"><i data-lucide="house"></i></a>
-  <a href="{{ if .IsHome }}#writing{{ else }}/posts/{{ end }}" {{ if and .IsBranch (eq .Section "posts") }}aria-current="page"{{ end }} aria-label="Writing" title="Writing"><i data-lucide="book-open"></i></a>
-  <a href="{{ if .IsHome }}#projects{{ else }}/#projects{{ end }}" aria-label="Active projects" title="Active projects"><i data-lucide="code-2"></i></a>
+<nav class="quick-nav" aria-label="{{ i18n "quick_nav" }}">
+  <a href="{{ if .IsHome }}#top{{ else }}{{ site.Home.RelPermalink }}{{ end }}" aria-label="{{ i18n "home" }}" title="{{ i18n "home" }}"><i data-lucide="house"></i></a>
+  <a href="{{ if .IsHome }}#writing{{ else }}{{ (site.GetPage "/posts").RelPermalink }}{{ end }}" {{ if and .IsBranch (eq .Section "posts") }}aria-current="page"{{ end }} aria-label="{{ i18n "writing" }}" title="{{ i18n "writing" }}"><i data-lucide="book-open"></i></a>
+  <a href="{{ if .IsHome }}#projects{{ else }}{{ site.Home.RelPermalink }}#projects{{ end }}" aria-label="{{ i18n "active_projects" }}" title="{{ i18n "active_projects" }}"><i data-lucide="code-2"></i></a>
   {{ if $article }}
-    {{ if and .Params.toc .TableOfContents }}<button type="button" data-open-contents title="On this page" aria-label="On this page"><i data-lucide="list"></i></button>{{ end }}
-    <button type="button" data-focus-mode aria-pressed="false" aria-label="Focus mode" title="Focus mode"><i data-lucide="focus"></i></button>
+    {{ if and .Params.toc .TableOfContents }}<button type="button" data-open-contents title="{{ i18n "on_page" }}" aria-label="{{ i18n "on_page" }}"><i data-lucide="list"></i></button>{{ end }}
+    <button type="button" data-focus-mode aria-pressed="false" aria-label="{{ i18n "focus_mode" }}" title="{{ i18n "focus_mode" }}"><i data-lucide="focus"></i></button>
   {{ end }}
-  <button type="button" data-open-search aria-keyshortcuts="/" title="Search writing (/)" aria-label="Search writing"><i data-lucide="search"></i></button>
+  <button type="button" data-open-search aria-keyshortcuts="/" title="{{ i18n "search_writing" }} (/)" aria-label="{{ i18n "search_writing" }}"><i data-lucide="search"></i></button>
 </nav>
 <dialog class="finder" aria-labelledby="finder-title">
   <div class="finder__header">
-    <label for="find-writing" id="finder-title">Search writing</label>
-    <button aria-label="Close search"><i data-lucide="x"></i></button>
+    <label for="find-writing" id="finder-title">{{ i18n "search_writing" }}</label>
+    <button aria-label="{{ i18n "close_search" }}"><i data-lucide="x"></i></button>
   </div>
-  <input id="find-writing" autofocus type="search" autocomplete="off" placeholder="Title, summary or tag" maxlength="120">
-  <p role="status"></p>
+  <input id="find-writing" autofocus type="search" autocomplete="off" placeholder="{{ i18n "search_placeholder" }}" maxlength="120">
+  <p role="status" data-one="{{ i18n "article_one" }}" data-many="{{ i18n "article_many" }}" data-empty="{{ i18n "search_empty" }}"></p>
   <div class="finder__results">
     {{ range where (where site.RegularPages.ByDate.Reverse "Section" "posts") "Params.unlisted" "ne" true }}
-      <a href="{{ .RelPermalink }}" data-keywords="{{ .Summary | plainify }} {{ .Description }} {{ delimit .Params.tags " " }}">
+      {{ $localizedTags := slice }}{{ range (.Params.tags | default (slice)) }}{{ $localizedTags = $localizedTags | append (partial "tag-label.html" .) }}{{ end }}
+      <a href="{{ .RelPermalink }}" data-keywords="{{ .Summary | plainify }} {{ .Description }} {{ delimit .Params.tags " " }} {{ delimit $localizedTags " " }}">
         {{ with resources.Get .Params.thumbnail }}{{ $thumb := .Fill "100x100 Center webp q80" }}<img loading="lazy" width="48" height="48" src="{{ $thumb.RelPermalink }}" alt="">{{ end }}
-        <span>{{ .Title }}<small>{{ .Date.Format "2 Jan 2006" }} · {{ .ReadingTime }} min read</small></span>
+        <span>{{ .Title }}<small>{{ partial "date-display.html" .Date }} · {{ i18n "min_read" .ReadingTime }}</small></span>
       </a>
     {{ end }}
   </div>
 </dialog>
 {{ if and $article .Params.toc .TableOfContents }}
 <dialog class="finder outline" aria-labelledby="outline-title">
-  <div class="finder__header"><strong id="outline-title">On this page</strong><button aria-label="Close contents"><i data-lucide="x"></i></button></div>
+  <div class="finder__header"><strong id="outline-title">{{ i18n "on_page" }}</strong><button aria-label="{{ i18n "close_contents" }}"><i data-lucide="x"></i></button></div>
   <div class="outline-links"></div>
 </dialog>
 {{ end }}

@@ -1,0 +1,665 @@
+[home]
+other = "Главная"
+
+[whoami]
+other = "Обо мне"
+
+[writing]
+other = "Статьи"
+
+[relays]
+other = "Ретрансляторы"
+
+[donate]
+other = "Поддержать"
+
+[languages]
+other = "Языки"
+
+[language_home]
+other = "Главная страница на этом языке"
+
+[skip_content]
+other = "Перейти к содержимому"
+
+[about_navigation]
+other = "Об авторе и навигация"
+
+[back_top]
+other = "Наверх"
+
+[recent_writing]
+other = "Последние статьи"
+
+[all_writing]
+other = "Все статьи"
+
+[active_projects]
+other = "Текущие проекты"
+
+[open_source]
+other = "Открытый исходный код"
+
+[index]
+other = "Оглавление"
+
+[field_note]
+other = "Заметка из практики"
+
+[identity_file]
+other = "Данные автора"
+
+[updated]
+other = "Обновлено"
+
+[min_read]
+other = "{{ .Count }} мин на чтение"
+
+[focus_mode]
+other = "Режим чтения"
+
+[tags]
+other = "Теги"
+
+[previous]
+other = "Предыдущая статья"
+
+[next]
+other = "Следующая статья"
+
+[related]
+other = "Похожие статьи"
+
+[on_page]
+other = "На этой странице"
+
+[read_more]
+other = "Читать далее"
+
+[show_less]
+other = "Свернуть"
+
+[view_all]
+other = "Показать все"
+
+[more_profiles]
+other = "Другие профили"
+
+[layout]
+other = "Вид"
+
+[gallery]
+other = "Галерея"
+
+[list]
+other = "Список"
+
+[browse_tags]
+other = "Просмотр по тегам"
+
+[search_writing]
+other = "Поиск по статьям"
+
+[filter_tag]
+other = "Фильтр по тегам"
+
+[all_tags]
+other = "Все теги"
+
+[search_placeholder]
+other = "Название, краткое описание или тег"
+
+[project_stats]
+other = "Последняя проверка статистики проекта"
+
+[en_archive]
+other = "Читать полный архив на английском"
+
+[translation_notice]
+other = "Переводы добавляются постепенно; остальные статьи доступны на английском."
+
+[nojs_notice]
+other = "JavaScript отключён. Откройте версию без JavaScript."
+
+[nojs_disabled]
+other = "JavaScript отключён. Перенаправление через 5 секунд."
+
+[nojs_version]
+other = "Версия без JavaScript"
+
+[primary_nav]
+other = "Основная навигация"
+
+[footer_nav]
+other = "Навигация в нижней части страницы"
+
+[built_with]
+other = "Создано с помощью"
+
+[standard]
+other = "Обычная версия"
+
+[source]
+other = "Исходный код"
+
+[primary]
+other = "Основное"
+
+[fallback]
+other = "Резервное"
+
+[verify]
+other = "Проверить"
+
+[more_writing]
+other = "Другие статьи"
+
+[full_archive]
+other = "Полный архив на английском"
+
+[network_support]
+other = "Поддержать сеть"
+
+[donation_methods]
+other = "Способы пожертвования"
+
+[copy_address]
+other = "Копировать адрес"
+
+[open_wallet]
+other = "Открыть кошелёк"
+
+[check_first]
+other = "Проверьте перед отправкой!"
+
+[crypto_notice]
+other = "Криптовалютные транзакции необратимы. Перед отправкой средств проверьте сеть и сверьте полный адрес с данными QR-кода."
+
+[support_ecosystem]
+other = "Поддержка других проектов"
+
+[orgs_support]
+other = "Организации, которые я поддерживаю"
+
+[org_notice]
+other = "Эти организации помогают защищать приватность, цифровые права, безопасность общения, свободу прессы, анонимность и доступ к надёжным инструментам с открытым исходным кодом. Вы можете поддержать их напрямую на официальных страницах пожертвований."
+
+[donate_directly]
+other = "Пожертвовать напрямую"
+
+[contrib_costs]
+other = "Пожертвования помогают покрывать регулярные расходы на инфраструктуру и разработку."
+
+[public_relays]
+other = "Публичные ретрансляторы и мосты Tor"
+
+[server_costs]
+other = "Расходы на серверы и трафик"
+
+[monitoring]
+other = "Мониторинг и обслуживание"
+
+[oss_dev]
+other = "Разработка открытого ПО"
+
+[about_description]
+other = "Независимый исследователь информационной безопасности, энтузиаст Linux, сторонник приватности и оператор Shinobi Relays и публичной инфраструктуры Tor."
+
+[tor-guard-relay_kind]
+other = "Контейнер с открытым исходным кодом"
+
+[shinobi-relays_kind]
+other = "Инфраструктура приватности"
+
+[tor-guard-relay_desc]
+other = "Защищённый контейнер Tor с несколькими режимами работы: входные, промежуточные и выходные ретрансляторы, мосты obfs4, диагностика и автоматизация релизов."
+
+[shinobi-relays_desc]
+other = "Публичная панель для моих мостов и ретрансляторов Tor, где фактическое состояние по консенсусу показано отдельно от настроенных ролей."
+
+[nodes]
+other = "Узлы"
+
+[platforms]
+other = "Платформы"
+
+[countries]
+other = "Страны"
+
+[registry_pulls]
+other = "Загрузки образов"
+
+[latest_release]
+other = "Последний релиз"
+
+[project_details]
+other = "Подробнее о проекте"
+
+[public_relays_label]
+other = "публичных ретрансляторов"
+
+[bridges_label]
+other = "мостов"
+
+[as_label]
+other = "автономных систем"
+
+[builds]
+other = "Сборки"
+
+[dashboard]
+other = "Панель в реальном времени"
+
+[release_notes]
+other = "Примечания к релизу"
+
+[appearance]
+other = "Внешний вид"
+
+[theme_reset]
+other = "Сбросить цвета"
+
+[accent]
+other = "Акцентный цвет"
+
+[presets]
+other = "Готовые темы"
+
+[reading_font]
+other = "Шрифт для чтения"
+
+[crt]
+other = "Строки развёртки ЭЛТ"
+
+[background_relays]
+other = "Ретрансляторы на заднем плане"
+
+[reduce_motion]
+other = "Уменьшить анимацию"
+
+[narrow_column]
+other = "Узкая колонка текста"
+
+[auto]
+other = "Авто"
+
+[light]
+other = "Светлая"
+
+[dark]
+other = "Тёмная"
+
+[not_found]
+other = "Страница не найдена"
+
+[broken_link]
+other = "Похоже, ссылка не работает. Если вы искали статью, попробуйте просмотреть архив по тегам."
+
+[browse_writing]
+other = "Просмотр статей"
+
+[back_home]
+other = "На главную"
+
+[snowflake_heading]
+other = "Помогите обойти цензуру"
+
+[snowflake_copy]
+other = "Включите Snowflake, чтобы помочь людям безопаснее пользоваться интернетом через Tor. Не закрывайте эту вкладку, пока делитесь подключением."
+
+[pinned]
+other = "Закреплено"
+
+[read_story]
+other = "Читать историю"
+
+[donate-bitcoin]
+other = "Поддержите сеть ретрансляторов и разработку открытого ПО с помощью Bitcoin."
+
+[donate-monero]
+other = "Поддержите сеть ретрансляторов и разработку открытого ПО с помощью Monero."
+
+[donate-tor]
+other = "Приватность и противодействие цензуре."
+
+[donate-tails]
+other = "Переносимые инструменты приватности и анонимности."
+
+[donate-whonix]
+other = "Приватность, безопасность и анонимность."
+
+[donate-qubes]
+other = "Безопасность через изоляцию."
+
+[donate-grapheneos]
+other = "Приватная и безопасная мобильная ОС."
+
+[donate-signal]
+other = "Приватное и безопасное общение."
+
+[donate-eff]
+other = "Гражданские свободы в цифровом мире."
+
+[donate-fpf]
+other = "Свобода прессы, защита журналистов и конфиденциальных источников."
+
+[donate-riseup]
+other = "Независимые средства общения для людей, стремящихся к общественным переменам."
+
+[donate-privacy-guides]
+other = "Независимое просвещение и рекомендации по приватности."
+
+[snowflake_title]
+other = "Запустить прокси Tor Snowflake из этого браузера"
+
+[quick_nav]
+other = "Быстрая навигация"
+
+[close_search]
+other = "Закрыть поиск"
+
+[close_contents]
+other = "Закрыть оглавление"
+
+[article_one]
+other = "{count} статья"
+
+[article_many]
+other = "Статей: {count}"
+
+[search_empty]
+other = "Статьи не найдены. Попробуйте другое название или тег."
+
+[rss_feed]
+other = "RSS-лента"
+
+[primary_tooltip]
+other = "Основное onion-зеркало в Tor Browser"
+
+[fallback_tooltip]
+other = "Резервное onion-зеркало в Tor Browser"
+
+[verify_tooltip]
+other = "Проверить подписанный список onion-зеркал"
+
+[canary_tooltip]
+other = "Читать подписанное заявление warrant canary"
+
+[canary]
+other = "Canary"
+
+[source_tooltip]
+other = "Исходный код сайта на GitHub"
+
+[legend_tooltip]
+other = "Цвета ретрансляторов и примеры маршрутов Tor"
+
+[legend_title]
+other = "Цвета ретрансляторов"
+
+[legend_bridge]
+other = "Мост"
+
+[legend_middle]
+other = "Промежуточный"
+
+[legend_guard]
+other = "Входной (Guard)"
+
+[legend_exit]
+other = "Выходной"
+
+[legend_hint]
+other = "Схема условная. Наведите курсор или коснитесь области рядом с узлом, чтобы проследить маршрут; координаты, расстояния и активность не отражают реальную сеть Tor."
+
+[legend_route]
+other = "Цепочка в интернет: Guard или мост → промежуточный → выходной узел. Onion-сервисы остаются внутри сети Tor и не используют выходные узлы."
+
+[display_mode]
+other = "Режим отображения"
+
+[accent_default]
+other = "По умолчанию"
+
+[accent_mint]
+other = "Мятный"
+
+[accent_sky]
+other = "Небесный"
+
+[accent_violet]
+other = "Фиолетовый"
+
+[accent_rose]
+other = "Розовый"
+
+[accent_coral]
+other = "Коралловый"
+
+[accent_gold]
+other = "Золотой"
+
+[type_theme]
+other = "Шрифт темы"
+
+[type_sans]
+other = "Без засечек"
+
+[type_serif]
+other = "С засечками"
+
+[type_mono]
+other = "Моноширинный"
+
+[current_theme]
+other = "Изменить цветовую тему. Текущая тема: {theme}"
+
+[copy]
+other = "Копировать"
+
+[copied]
+other = "Скопировано"
+
+[copy_failed]
+other = "Не удалось скопировать"
+
+[copy_code]
+other = "Копировать код в буфер обмена"
+
+[image_preview]
+other = "Просмотр изображения"
+
+[open_image]
+other = "Открыть изображение"
+
+[close_image]
+other = "Закрыть просмотр изображения"
+
+[close]
+other = "Закрыть"
+
+[image_controls]
+other = "Управление изображением"
+
+[previous_image]
+other = "Предыдущее изображение"
+
+[next_image]
+other = "Следующее изображение"
+
+[zoom_out]
+other = "Уменьшить"
+
+[zoom_in]
+other = "Увеличить"
+
+[reset_zoom]
+other = "Сбросить масштаб"
+
+[link_section]
+other = "Ссылка на раздел"
+
+[scroll_table]
+other = "Прокручиваемая таблица"
+
+[opens_tab]
+other = "открывается в новой вкладке"
+
+[profile_links]
+other = "Основные профили и контакты"
+
+[other_profiles]
+other = "Другие социальные профили"
+
+[read_article]
+other = "Читать"
+
+[page_sections]
+other = "Разделы страницы"
+
+[pgp_download]
+other = "Скачать мой ключ OpenPGP"
+
+[pgp_public]
+other = "Открытый ключ OpenPGP"
+
+[contact_email]
+other = "Электронная почта"
+
+[hugo_generator]
+other = "Генератор статических сайтов Hugo"
+
+[risotto_github]
+other = "Тема risotto на GitHub"
+
+[nfo_end]
+other = "КОНЕЦ ФАЙЛА"
+
+[donation_safety]
+other = "Рекомендации по безопасным пожертвованиям"
+
+[image_actions]
+other = "Действия при просмотре изображения"
+
+[image_full]
+other = "Открыть оригинал в полном разрешении"
+
+[image_return]
+other = "Вернуться к иллюстрации"
+
+[project_badges]
+other = "Значки сборки, релиза, платформ и реестра Tor Guard Relay"
+
+[project_links]
+other = "Статус проекта Tor Guard Relay и ссылки"
+
+[project_build]
+other = "Процесс сборки Tor Guard Relay"
+
+[project_release]
+other = "Последний релиз Tor Guard Relay"
+
+[project_platforms]
+other = "Платформы контейнера Tor Guard Relay"
+
+[project_registry]
+other = "Tor Guard Relay на Docker Hub"
+
+[workflow]
+other = "Рабочий процесс"
+
+[release]
+other = "Релиз"
+
+[tag_diversity]
+other = "разнообразие"
+
+[tag_networking]
+other = "сети"
+
+[tag_infrastructure]
+other = "инфраструктура"
+
+[tag_operations]
+other = "эксплуатация"
+
+[tag_cryptography]
+other = "криптография"
+
+[tag_monitoring]
+other = "мониторинг"
+
+[tag_health_checks]
+other = "проверки состояния"
+
+[tag_self_hosting]
+other = "свой хостинг"
+
+[tag_privacy]
+other = "приватность"
+
+[tag_exit_relay]
+other = "выходной ретранслятор"
+
+[tag_abuse_handling]
+other = "работа с жалобами"
+
+[tag_open_source]
+other = "открытый исходный код"
+
+[tag_automation]
+other = "автоматизация"
+
+[tag_security]
+other = "безопасность"
+
+[tag_backups]
+other = "резервные копии"
+
+[tag_onion_service]
+other = "onion-сервис"
+
+[tag_relay]
+other = "ретранслятор"
+
+[nojs_open_link]
+other = "Открыть версию без JavaScript."
+
+[profile_art]
+other = "Изображение профиля rE-Bo0t.bx1"
+
+[play_illustration]
+other = "Воспроизвести иллюстрацию {name}"
+
+[node_sync]
+other = "Команды синхронизации узлов Bitcoin и Monero"
+
+[donate_to]
+other = "Пожертвовать напрямую: {name}"
+
+[supporter_badge]
+other = "Значок поддержки {name}"
+
+[rss_title]
+other = "{title} на {site}"
+
+[rss_description]
+other = "Последние материалы раздела {title} на {site}"
+
+[site_image_alt]
+other = "Br🤖ken B🤖tnet: исследования безопасности, открытая инфраструктура и Tor"
+
+[donate_network]
+other = "Сеть {name}"
+
+[donate_qr]
+other = "QR-код для пожертвования в {name}"
+
+[donate_address]
+other = "Адрес {name}"
+
+[copy_currency_address]
+other = "Скопировать адрес {name}"
+
+[nfo_tooltip]
+other = "NFO · Текстовый режим в янтарных и бирюзовых тонах"

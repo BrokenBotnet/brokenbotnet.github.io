@@ -1,6 +1,6 @@
 {{- $destination := .Destination -}}
 {{- $external := or (strings.HasPrefix $destination "https://") (strings.HasPrefix $destination "http://") -}}
-{{- $isNoJS := strings.HasPrefix .Page.RelPermalink "/nojs/" -}}
+{{- $isNoJS := partial "is-nojs.html" .Page -}}
 {{- if findRE "^https://relays[.]brokenbotnet[.]com/#[0-9A-Fa-f]{8}$" $destination -}}
   {{- $dashboard := "https://relays.brokenbotnet.com" -}}
   {{- if and hugo.IsServer (in (slice "127.0.0.1" "localhost" "::1") (urls.Parse .Page.Site.BaseURL).Hostname) -}}
@@ -8,12 +8,33 @@
   {{- end -}}
   {{- $destination = printf "%s%s#%s" $dashboard (cond $isNoJS "/nojs/" "/") (urls.Parse $destination).Fragment -}}
 {{- end -}}
+{{- $targetLocale := "" -}}
+{{- if and (ne site.Language.Lang "en") (strings.HasPrefix $destination "/") (not (strings.HasPrefix $destination "//")) -}}
+  {{- $parsed := urls.Parse $destination -}}
+  {{- $target := "" -}}
+  {{- if findRE "^/[0-9]{4}/[0-9]{2}/[0-9]{2}/[^/]+/$" $parsed.Path -}}
+    {{- $target = printf "/posts/%s" (path.Base $parsed.Path) -}}
+  {{- else if in (slice "/whoami/" "/donate/" "/posts/") $parsed.Path -}}
+    {{- $target = $parsed.Path -}}
+  {{- end -}}
+  {{- if $target -}}
+    {{- $targetLocale = "en-GB" -}}
+    {{- with site.GetPage $target -}}
+      {{- if or (not $parsed.Fragment) (in .Fragments.Identifiers $parsed.Fragment) -}}
+        {{- $destination = .RelPermalink -}}
+        {{- with $parsed.RawQuery -}}{{- $destination = printf "%s?%s" $destination . -}}{{- end -}}
+        {{- with $parsed.Fragment -}}{{- $destination = printf "%s#%s" $destination . -}}{{- end -}}
+        {{- $targetLocale = .Language.Locale -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- $isStaticFile := and (strings.HasPrefix $destination "/") (os.FileExists (printf "static%s" $destination)) -}}
 {{- $isInternalPage := and
   (strings.HasPrefix $destination "/")
   (not (strings.HasPrefix $destination "//"))
   (not $isStaticFile)
-  (not (strings.HasPrefix $destination "/nojs/"))
+  (not (findRE "^/(?:[a-z]{2}(?:-[a-z]+)?/)?nojs/" $destination))
   (not (strings.HasPrefix $destination "/images/"))
   (not (strings.HasPrefix $destination "/fonts/"))
   (not (strings.HasPrefix $destination "/icons/"))
@@ -22,6 +43,10 @@
   (not (strings.HasPrefix $destination "/.well-known/"))
 -}}
 {{- if and $isNoJS $isInternalPage -}}
-  {{- $destination = printf "/nojs%s" $destination -}}
+  {{- if findRE "^/(ja|zh-hans|nl|ar|de|uk|ru|tr)/" $destination -}}
+    {{- $destination = replaceRE "^/(ja|zh-hans|nl|ar|de|uk|ru|tr)/" "/$1/nojs/" $destination -}}
+  {{- else -}}
+    {{- $destination = printf "/nojs%s" $destination -}}
+  {{- end -}}
 {{- end -}}
-<a href="{{ $destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} class="external-link" target="_blank" rel="noopener noreferrer" aria-label="{{ .PlainText }} (opens in a new tab)"{{ end }}>{{ .Text | safeHTML }}</a>{{- "" -}}
+<a href="{{ $destination | safeURL }}"{{ with $targetLocale }} hreflang="{{ . }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} class="external-link" target="_blank" rel="noopener noreferrer" aria-label="{{ .PlainText }} ({{ i18n "opens_tab" }})"{{ end }}>{{ .Text | safeHTML }}</a>{{- "" -}}

@@ -11,23 +11,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const normalizeFilterValue = (value) => value
     .normalize("NFKC")
     .trim()
-    .toLocaleLowerCase("en-US")
-    .slice(0, 120);
+    .toLocaleLowerCase(document.documentElement.lang || "en-GB");
 
   const updateArchive = () => {
-    const query = normalizeFilterValue(queryInput.value);
+    const query = normalizeFilterValue(queryInput.value).slice(0, 120);
     const tag = normalizeFilterValue(tagSelect.value);
     let visible = 0;
 
     posts.forEach((post) => {
-      const matchesQuery = !query || post.dataset.search.includes(query);
+      const matchesQuery = !query || normalizeFilterValue(post.dataset.search || "").includes(query);
       const tags = post.dataset.tags ? post.dataset.tags.split(",") : [];
       const matchesTag = !tag || tags.includes(tag);
       post.hidden = !(matchesQuery && matchesTag);
       if (!post.hidden) visible += 1;
     });
 
-    status.textContent = `${visible} ${visible === 1 ? "article" : "articles"} shown`;
+    status.textContent = (visible === 1 ? status.dataset.one : status.dataset.many).replace("{count}", new Intl.NumberFormat(document.documentElement.lang || "en-GB").format(visible));
   };
 
   queryInput.addEventListener("input", updateArchive);

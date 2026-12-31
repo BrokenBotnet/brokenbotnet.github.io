@@ -5,20 +5,22 @@
       {{- if not $logo }}{{ errorf "About image not found: %s" . }}{{ end -}}
       {{- $logo1x := $logo.Fill "68x68 Center webp q82" -}}
       {{- $logo2x := $logo.Fill "136x136 Center webp q82" -}}
-      <img class="about__logo" src="{{ $logo1x.RelPermalink }}" srcset="{{ $logo1x.RelPermalink }} 1x, {{ $logo2x.RelPermalink }} 2x" width="68" height="68" alt="{{ $.Site.Params.about.logo_alt | default "rE-Bo0t.bx1 profile artwork" }}" loading="lazy" decoding="async">
+      <img class="about__logo" src="{{ $logo1x.RelPermalink }}" srcset="{{ $logo1x.RelPermalink }} 1x, {{ $logo2x.RelPermalink }} 2x" width="68" height="68" alt="{{ i18n "profile_art" }}" loading="lazy" decoding="async">
     {{ end }}
     <div>
       <h2 class="about__title">{{ .title }}</h2>
-      {{ with .description }}<p class="about__description">{{ . | markdownify }}</p>{{ end }}
+      {{ with .description }}<p class="about__description">{{ i18n "about_description" | markdownify }}</p>{{ end }}
     </div>
   </div>
 {{ end }}
 
-<ul class="aside__social-links aside__social-links--primary" aria-label="Primary profiles and contact links">
+<ul class="aside__social-links aside__social-links--primary" aria-label="{{ i18n "profile_links" }}">
   {{ range where .Site.Params.socialLinks "primary" true }}
     {{- $isMail := strings.HasPrefix .url "mailto:" -}}
+    {{- $label := .title -}}
+    {{- if eq .icon "openpgp" -}}{{- $label = i18n "pgp_public" -}}{{- else if eq .icon "mail" -}}{{- $label = i18n "contact_email" -}}{{- end -}}
     <li>
-      <a href="{{ .url }}" aria-label="{{ .title }}" title="{{ .title }}"{{ if not $isMail }} target="_blank" rel="me noopener noreferrer"{{ end }}>
+      <a href="{{ .url }}" aria-label="{{ $label }}" title="{{ $label }}"{{ if not $isMail }} target="_blank" rel="me noopener noreferrer"{{ end }}>
         <span class="social-icon social-icon--{{ .icon }}" aria-hidden="true"></span>
       </a>
     </li>
@@ -28,8 +30,8 @@
 {{ $secondaryProfiles := where .Site.Params.socialLinks "primary" false }}
 {{ with $secondaryProfiles }}
 <details class="aside__more-profiles">
-  <summary><span>More Profiles</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
-  <ul class="aside__social-links aside__social-links--secondary" aria-label="More social profiles">
+  <summary><span>{{ i18n "more_profiles" }}</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+  <ul class="aside__social-links aside__social-links--secondary" aria-label="{{ i18n "other_profiles" }}">
     {{ range . }}
       <li>
         <a href="{{ .url }}" aria-label="{{ .title }}" title="{{ .title }}" target="_blank" rel="me noopener noreferrer">

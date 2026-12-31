@@ -1,0 +1,7 @@
+flag-icons v7.10.0 (MIT)
+Upstream: https://github.com/lipis/flag-icons/tree/a5c42303493da4afb43613011795c7910e115e0e/flags/1x1
+Five original SVGs are vendored here. Their 96x96 PNG copies were generated locally with @resvg/resvg-js 2.6.2; no remote image requests at runtime.
+
+German flag: original SVG from the same pinned upstream; local 96x96 PNG generated from the matching black/red/gold bands.
+
+Ukrainian, Russian and Turkish flags: original SVGs from the same pinned upstream; 96x96 PNGs rendered locally with supersampling using the pinned geometry.

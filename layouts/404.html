@@ -5,18 +5,18 @@
     <header class="error-bar">
       <span class="error-lights" aria-hidden="true"><i></i><i></i><i></i></span>
       <span>route-trace.log</span>
-      <a data-script-free="false" href="{{ partial "page-url.html" (dict "page" site.Home "nojs" true) }}">No-JS site <span aria-hidden="true">→</span></a>
-      <a data-script-free="true" href="{{ "index.xml" | relURL }}">RSS feed <span aria-hidden="true">→</span></a>
+      <a data-script-free="false" href="{{ partial "page-url.html" (dict "page" site.Home "nojs" true) }}">{{ i18n "nojs_version" }} <span aria-hidden="true">→</span></a>
+      <a data-script-free="true" href="{{ (site.Home.OutputFormats.Get "RSS").RelPermalink }}">{{ i18n "rss_feed" }} <span aria-hidden="true">→</span></a>
     </header>
 
     <div class="error-hero">
       <div class="error-message">
-        <h1 id="error-title"><span class="error-code">404</span> Page not found</h1>
-        <p>Looks like a broken link. If you came here for a post, try browsing the archive by tag.</p>
+        <h1 id="error-title"><span class="error-code">404</span> {{ i18n "not_found" }}</h1>
+        <p>{{ i18n "broken_link" }}</p>
         {{ range $nojs := slice false true }}
           <div class="error-actions" data-script-free="{{ $nojs }}">
-            <a class="button-link" href="{{ partial "page-url.html" (dict "page" $archive "nojs" $nojs) }}">Browse writing <span aria-hidden="true">→</span></a>
-            <a class="button-link button-link--secondary" href="{{ partial "page-url.html" (dict "page" site.Home "nojs" $nojs) }}">Back home</a>
+            <a class="button-link" href="{{ partial "page-url.html" (dict "page" $archive "nojs" $nojs) }}">{{ i18n "browse_writing" }} <span aria-hidden="true">→</span></a>
+            <a class="button-link button-link--secondary" href="{{ partial "page-url.html" (dict "page" site.Home "nojs" $nojs) }}">{{ i18n "back_home" }}</a>
           </div>
         {{ end }}
       </div>
@@ -37,7 +37,7 @@
     </div>
 
     <section class="error-recent" aria-labelledby="recent-title">
-      <h2 id="recent-title">Recent writing</h2>
+      <h2 id="recent-title">{{ i18n "recent_writing" }}</h2>
       <ul>
         {{ range first 3 $posts }}
           {{- $post := . -}}

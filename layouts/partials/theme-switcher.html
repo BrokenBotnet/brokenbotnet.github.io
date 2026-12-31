@@ -1,7 +1,7 @@
 {{- $default := site.Params.theme.palette | default "brokenbotnet" -}}
-{{- $scriptFree := or (strings.HasPrefix .RelPermalink "/nojs/") (eq .Kind "404") -}}
-<details class="theme-switcher" data-theme-switcher>
-  <summary aria-label="Change color theme" title="Appearance"><span class="theme-switcher__label">
+{{- $scriptFree := or (partial "is-nojs.html" .) (eq .Kind "404") -}}
+<details name="header-preferences" class="theme-switcher" data-theme-switcher>
+  <summary aria-label="{{ i18n "appearance" }}" title="{{ i18n "appearance" }}"><span class="theme-switcher__label">
     <img class="theme-switcher__icon theme-switcher__icon--raster" src="{{ "icons/palette.png" | relURL }}" width="23" height="23" alt="" aria-hidden="true">
     {{ if not $scriptFree }}
     <svg class="theme-switcher__icon lucide lucide-palette" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -13,17 +13,17 @@
     </svg>
     {{ end }}
   </span></summary>
-  <div class="theme-switcher__choices" role="group" aria-label="Appearance">
+  <div class="theme-switcher__choices" role="group" aria-label="{{ i18n "appearance" }}">
     <div class="appearance-heading">
-      <strong>Appearance</strong>
-      {{ if not $scriptFree }}<button type="button" data-reset-colors title="Restore the default theme and accent">Reset colors</button>{{ end }}
+      <strong>{{ i18n "appearance" }}</strong>
+      {{ if not $scriptFree }}<button type="button" data-reset-colors title="{{ i18n "theme_reset" }}">{{ i18n "theme_reset" }}</button>{{ end }}
     </div>
-    {{ $modes := dict "daylight" "Light" "brokenbotnet" "Dark" "amoled" "AMOLED" }}
-    <div class="appearance-modes" role="group" aria-label="Display mode">
+    {{ $modes := dict "daylight" (i18n "light") "brokenbotnet" (i18n "dark") "amoled" "AMOLED" }}
+    <div class="appearance-modes" role="group" aria-label="{{ i18n "display_mode" }}">
       {{ if not $scriptFree }}
-      <label title="Follow system theme">
+      <label title="{{ i18n "auto" }}">
         <input type="radio" name="color-theme" value="system" id="theme-system">
-        <span class="mode-symbol mode-symbol--system" aria-hidden="true"></span>Auto
+        <span class="mode-symbol mode-symbol--system" aria-hidden="true"></span>{{ i18n "auto" }}
       </label>
       {{ end }}
       {{ range slice "daylight" "brokenbotnet" "amoled" }}
@@ -33,40 +33,40 @@
       </label>
       {{ end }}
     </div>
-    <div class="appearance-accents" role="group" aria-label="Accent color">
-      <strong>Accent</strong>
+    <div class="appearance-accents" role="group" aria-label="{{ i18n "accent" }}">
+      <strong>{{ i18n "accent" }}</strong>
       {{ range slice "Default" "Mint" "Sky" "Violet" "Rose" "Coral" "Gold" }}
-      <label title="{{ . }}">
-        <input type="radio" name="accent" value="{{ lower . }}" aria-label="{{ . }} accent"{{ if eq . "Default" }} checked{{ end }}>
+      <label title="{{ i18n (printf "accent_%s" (lower .)) }}">
+        <input type="radio" name="accent" value="{{ lower . }}" aria-label="{{ i18n (printf "accent_%s" (lower .)) }}"{{ if eq . "Default" }} checked{{ end }}>
         <span class="accent-dot accent-dot--{{ lower . }}" aria-hidden="true"></span>
-        <span class="accent-name" aria-hidden="true">{{ . }}</span>
+        <span class="accent-name" aria-hidden="true">{{ i18n (printf "accent_%s" (lower .)) }}</span>
       </label>
       {{ end }}
     </div>
-    <strong>Presets</strong>
-    <div class="palette-options" role="group" aria-label="Theme presets">
+    <strong>{{ i18n "presets" }}</strong>
+    <div class="palette-options" role="group" aria-label="{{ i18n "presets" }}">
       {{ range hugo.Data.themes }}
       {{ if not (isset $modes .id) }}
-      <label title="{{ if eq .id "nfo" }}NFO · Text mode in amber and cyan{{ else }}{{ .label }}{{ end }}">
+      <label title="{{ if eq .id "nfo" }}{{ i18n "nfo_tooltip" }}{{ else }}{{ .label }}{{ end }}">
         <input id="theme-{{ .id }}" type="radio" name="color-theme" value="{{ .id }}"{{ if eq $default .id }} checked{{ end }}>
         <span class="theme-swatch theme-swatch--{{ .id }}" aria-hidden="true"></span>{{ if eq .id "gruvbox-dark" }}Gruvbox{{ else }}{{ .label }}{{ end }}
       </label>
       {{ end }}
       {{ end }}
     </div>
-    <div class="appearance-type" role="group" aria-label="Reading font">
-      <strong>Reading font</strong>
+    <div class="appearance-type" role="group" aria-label="{{ i18n "reading_font" }}">
+      <strong>{{ i18n "reading_font" }}</strong>
       {{ range slice "Theme" "Sans" "Serif" "Mono" }}
-      <label><input type="radio" name="typeface" value="{{ lower . }}"{{ if eq . "Theme" }} checked{{ end }}>{{ . }}</label>
+      <label><input type="radio" name="typeface" value="{{ lower . }}"{{ if eq . "Theme" }} checked{{ end }}>{{ i18n (printf "type_%s" (lower .)) }}</label>
       {{ end }}
     </div>
     <div class="display-options">
-      <label class="scanline-option"><input type="checkbox" name="scanlines">CRT scanlines</label>
+      <label class="scanline-option"><input type="checkbox" name="scanlines">{{ i18n "crt" }}</label>
       {{ if not $scriptFree }}
-      <label class="theme-switcher__background" for="appearance-network"><input id="appearance-network" type="checkbox" name="background-relays" checked>Background relays</label>
-      <label><input type="checkbox" name="reduce-motion">Reduce motion</label>
+      <label class="theme-switcher__background" for="appearance-network"><input id="appearance-network" type="checkbox" name="background-relays" checked>{{ i18n "background_relays" }}</label>
+      <label><input type="checkbox" name="reduce-motion">{{ i18n "reduce_motion" }}</label>
       {{ end }}
-      <label><input type="checkbox" name="narrow-reading">Narrow reading column</label>
+      <label><input type="checkbox" name="narrow-reading">{{ i18n "narrow_column" }}</label>
     </div>
   </div>
 </details>

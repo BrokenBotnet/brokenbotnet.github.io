@@ -1,0 +1,32 @@
+{{- $current := . -}}
+{{- $nojs := or (partial "is-nojs.html" .) (eq .Kind "404") -}}
+<details name="header-preferences" class="language-picker">
+  <summary aria-label="{{ i18n "languages" }}" title="{{ i18n "languages" }}">
+    <img class="language-picker__icon language-picker__icon--raster" src="{{ "icons/languages.png" | relURL }}" width="24" height="24" alt="" aria-hidden="true">
+    {{ if not $nojs }}
+    <svg class="language-picker__icon language-picker__icon--vector" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+    {{ end }}
+  </summary>
+  <nav class="language-switcher" aria-label="{{ i18n "languages" }}">
+  <ul dir="ltr">
+    {{- range hugo.Sites -}}
+      {{- $target := .Home -}}
+      {{- $exact := false -}}
+      {{- $lang := .Language.Lang -}}
+      {{- $flag := index (dict "en" "gb" "ja" "jp" "zh-hans" "cn" "nl" "nl" "ar" "ps" "de" "de" "uk" "ua" "ru" "ru" "tr" "tr") $lang -}}
+      {{- range $current.AllTranslations -}}
+        {{- if eq .Language.Lang $lang -}}
+          {{- $target = . -}}
+          {{- $exact = true -}}
+        {{- end -}}
+      {{- end -}}
+      <li>{{ if eq $lang $current.Language.Lang }}
+        <span lang="{{ .Language.Locale }}" role="img" aria-label="{{ .Language.Label }}" title="{{ .Language.Label }}" aria-current="true">{{ partial "language-flag.html" $flag }}</span>
+      {{ else }}
+        {{- $label := .Language.Label -}}{{- if not $exact -}}{{- $label = printf "%s (%s)" $label (i18n "language_home") -}}{{- end -}}
+        <a href="{{ partial "page-url.html" (dict "page" $target "nojs" $nojs) }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" aria-label="{{ $label }}" title="{{ $label }}">{{ partial "language-flag.html" $flag }}</a>
+      {{ end }}</li>
+    {{- end -}}
+  </ul>
+  </nav>
+</details>

@@ -3,7 +3,7 @@
 {{- if eq $key "release" -}}
   <code>{{ $stats.tor_guard_relay.release }}</code>
 {{- else if eq $key "docker-pulls" -}}
-  {{- $stats.tor_guard_relay.docker_pulls_formatted -}}
+  {{- lang.FormatNumber 0 $stats.tor_guard_relay.docker_pulls -}}
 {{- else if eq $key "nodes" -}}
   {{- $stats.shinobi_relays.nodes -}}
 {{- else if eq $key "public-relays" -}}
@@ -21,7 +21,7 @@
 {{- else if eq $key "ipv6-enabled" -}}
   {{- $stats.shinobi_relays.ipv6_enabled -}}
 {{- else if eq $key "verified-date" -}}
-  {{- time.Format "2 January 2006" (partial "site-time.html" $stats.verified_at) -}}
+  {{- partial "date-display.html" (partial "site-time.html" $stats.verified_at) -}}
 {{- else -}}
   {{- errorf "Unknown project-stat key: %s" $key -}}
 {{- end -}}

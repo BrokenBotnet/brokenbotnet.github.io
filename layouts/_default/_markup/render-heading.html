@@ -1,1 +1,1 @@
-<h{{ .Level }} id="{{ .Anchor | safeURL }}">{{ .Text | safeHTML }}<a class="heading-anchor" href="#{{ .Anchor | safeURL }}" aria-label="Link to this section: {{ .PlainText }}" title="Link to this section"><span aria-hidden="true">#</span></a></h{{ .Level }}>
+<h{{ .Level }} id="{{ .Anchor | safeURL }}">{{ .Text | safeHTML }}<a class="heading-anchor" href="#{{ .Anchor | safeURL }}" aria-label="{{ i18n "link_section" }}: {{ .PlainText }}" title="{{ i18n "link_section" }}"><span aria-hidden="true">#</span></a></h{{ .Level }}>

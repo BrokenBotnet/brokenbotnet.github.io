@@ -1,0 +1,665 @@
+[home]
+other = "Ana sayfa"
+
+[whoami]
+other = "Ben kimim?"
+
+[writing]
+other = "Yazılar"
+
+[relays]
+other = "Aktarıcılar"
+
+[donate]
+other = "Bağış"
+
+[languages]
+other = "Diller"
+
+[language_home]
+other = "Bu dildeki ana sayfa"
+
+[skip_content]
+other = "İçeriğe geç"
+
+[about_navigation]
+other = "Hakkında ve sayfa gezinme bağlantıları"
+
+[back_top]
+other = "Başa dön"
+
+[recent_writing]
+other = "Son yazılar"
+
+[all_writing]
+other = "Tüm yazılar"
+
+[active_projects]
+other = "Etkin projeler"
+
+[open_source]
+other = "Açık kaynak"
+
+[index]
+other = "Dizin"
+
+[field_note]
+other = "Saha notu"
+
+[identity_file]
+other = "Kimlik dosyası"
+
+[updated]
+other = "Güncellendi"
+
+[min_read]
+other = "{{ .Count }} dk okuma süresi"
+
+[focus_mode]
+other = "Odak modu"
+
+[tags]
+other = "Etiketler"
+
+[previous]
+other = "Önceki yazı"
+
+[next]
+other = "Sonraki yazı"
+
+[related]
+other = "İlgili yazılar"
+
+[on_page]
+other = "Bu sayfada"
+
+[read_more]
+other = "Devamını oku"
+
+[show_less]
+other = "Daha az göster"
+
+[view_all]
+other = "Tümünü gör"
+
+[more_profiles]
+other = "Diğer profiller"
+
+[layout]
+other = "Düzen"
+
+[gallery]
+other = "Galeri"
+
+[list]
+other = "Liste"
+
+[browse_tags]
+other = "Etiketlere göre göz at"
+
+[search_writing]
+other = "Yazılarda ara"
+
+[filter_tag]
+other = "Etikete göre filtrele"
+
+[all_tags]
+other = "Tüm etiketler"
+
+[search_placeholder]
+other = "Başlık, özet veya etiket"
+
+[project_stats]
+other = "Proje istatistiklerinin son doğrulandığı tarih"
+
+[en_archive]
+other = "İngilizce arşivin tamamını oku"
+
+[translation_notice]
+other = "Çeviriler tek tek ekleniyor; diğer yazıları İngilizce okuyabilirsiniz."
+
+[nojs_notice]
+other = "JavaScript devre dışı. JavaScript kullanmayan sürümü şimdi açın."
+
+[nojs_disabled]
+other = "JavaScript devre dışı. 5 saniye içinde yönlendirileceksiniz."
+
+[nojs_version]
+other = "JavaScript kullanmayan sürüm"
+
+[primary_nav]
+other = "Ana gezinme"
+
+[footer_nav]
+other = "Alt bilgi gezinme bağlantıları"
+
+[built_with]
+other = "Kullanılan araçlar"
+
+[standard]
+other = "Standart"
+
+[source]
+other = "Kaynak"
+
+[primary]
+other = "Birincil"
+
+[fallback]
+other = "Yedek"
+
+[verify]
+other = "Doğrula"
+
+[more_writing]
+other = "Diğer yazılar"
+
+[full_archive]
+other = "İngilizce arşivin tamamı"
+
+[network_support]
+other = "Ağa destek olun"
+
+[donation_methods]
+other = "Bağış yöntemleri"
+
+[copy_address]
+other = "Adresi kopyala"
+
+[open_wallet]
+other = "Cüzdanı aç"
+
+[check_first]
+other = "Göndermeden önce kontrol edin!"
+
+[crypto_notice]
+other = "Kripto para işlemleri geri alınamaz. Para göndermeden önce ağı doğrulayın ve adresin tamamını QR kodunun içeriğiyle karşılaştırın."
+
+[support_ecosystem]
+other = "Daha geniş ekosisteme destek"
+
+[orgs_support]
+other = "Desteklediğim kuruluşlar"
+
+[org_notice]
+other = "Bu kuruluşlar gizliliği, dijital hakları, güvenli iletişimi, basın özgürlüğünü, anonimliği ve güvenilir açık kaynak araçlarına erişimi korumaya yardımcı oluyor. Resmî bağış sayfaları üzerinden doğrudan destek olabilirsiniz."
+
+[donate_directly]
+other = "Doğrudan bağış yap"
+
+[contrib_costs]
+other = "Katkılar sürekli altyapı ve geliştirme giderlerini karşılamaya yardımcı olur."
+
+[public_relays]
+other = "Herkese açık Tor aktarıcıları ve köprüleri"
+
+[server_costs]
+other = "Sunucu ve bant genişliği giderleri"
+
+[monitoring]
+other = "İzleme ve bakım"
+
+[oss_dev]
+other = "Açık kaynak geliştirme"
+
+[about_description]
+other = "Bağımsız güvenlik araştırmacısı, Linux meraklısı, gizlilik savunucusu ve Shinobi Relays ile herkese açık Tor altyapısının işletmecisi."
+
+[tor-guard-relay_kind]
+other = "Açık kaynak konteyner"
+
+[shinobi-relays_kind]
+other = "Gizlilik altyapısı"
+
+[tor-guard-relay_desc]
+other = "Giriş, orta ve çıkış aktarıcılarının yanı sıra obfs4 köprülerini destekleyen; işletmeci tanılama araçları ve otomatik sürümleri olan, güvenliği sıkılaştırılmış Tor konteyneri."
+
+[shinobi-relays_desc]
+other = "İşlettiğim Tor köprüleri ve aktarıcıları için herkese açık bir şeffaflık panosu. Anlık konsensüs durumu, yapılandırılmış rollerden ayrı tutuluyor."
+
+[nodes]
+other = "Düğümler"
+
+[platforms]
+other = "Platformlar"
+
+[countries]
+other = "Ülkeler"
+
+[registry_pulls]
+other = "İmaj indirmeleri"
+
+[latest_release]
+other = "Son sürüm"
+
+[project_details]
+other = "Proje ayrıntıları"
+
+[public_relays_label]
+other = "herkese açık aktarıcı"
+
+[bridges_label]
+other = "köprü"
+
+[as_label]
+other = "otonom sistem"
+
+[builds]
+other = "Derlemeler"
+
+[dashboard]
+other = "Canlı pano"
+
+[release_notes]
+other = "Sürüm notları"
+
+[appearance]
+other = "Görünüm"
+
+[theme_reset]
+other = "Renkleri sıfırla"
+
+[accent]
+other = "Vurgu rengi"
+
+[presets]
+other = "Hazır ayarlar"
+
+[reading_font]
+other = "Okuma yazı tipi"
+
+[crt]
+other = "CRT tarama çizgileri"
+
+[background_relays]
+other = "Arka plandaki aktarıcılar"
+
+[reduce_motion]
+other = "Hareketi azalt"
+
+[narrow_column]
+other = "Dar okuma sütunu"
+
+[auto]
+other = "Otomatik"
+
+[light]
+other = "Açık"
+
+[dark]
+other = "Koyu"
+
+[not_found]
+other = "Sayfa bulunamadı"
+
+[broken_link]
+other = "Bağlantı bozuk görünüyor. Bir yazı için geldiyseniz arşivi etiketlere göre incelemeyi deneyin."
+
+[browse_writing]
+other = "Yazılara göz at"
+
+[back_home]
+other = "Ana sayfaya dön"
+
+[snowflake_heading]
+other = "Sansürü aşmaya yardım edin"
+
+[snowflake_copy]
+other = "İnsanların Tor ile gizlilik içinde internette dolaşabilmelerine yardım etmek için Snowflake'i açın. Bağlantınızı paylaşırken bu sekmeyi açık tutun."
+
+[pinned]
+other = "Sabitlendi"
+
+[read_story]
+other = "Yazıyı oku"
+
+[donate-bitcoin]
+other = "Aktarıcı filosunu ve açık kaynak çalışmalarını Bitcoin ile destekleyin."
+
+[donate-monero]
+other = "Aktarıcı filosunu ve açık kaynak çalışmalarını Monero ile destekleyin."
+
+[donate-tor]
+other = "Gizlilik ve sansüre karşı direnç."
+
+[donate-tails]
+other = "Taşınabilir gizlilik ve anonimlik araçları."
+
+[donate-whonix]
+other = "Gizlilik, güvenlik ve anonimlik."
+
+[donate-qubes]
+other = "Bölümlere ayırarak güvenlik sağlama."
+
+[donate-grapheneos]
+other = "Gizlilik ve güvenliği gözeten mobil işletim sistemi."
+
+[donate-signal]
+other = "Gizli ve güvenli iletişim."
+
+[donate-eff]
+other = "Dijital dünyada temel hak ve özgürlükler."
+
+[donate-fpf]
+other = "Basın özgürlüğü, gazeteciler ve gizli kaynaklar."
+
+[donate-riseup]
+other = "Toplumsal değişim için çalışanlara bağımsız iletişim araçları."
+
+[donate-privacy-guides]
+other = "Bağımsız gizlilik eğitimi ve rehberliği."
+
+[snowflake_title]
+other = "Bu tarayıcıdan bir Tor Snowflake vekil sunucusu çalıştır"
+
+[quick_nav]
+other = "Hızlı gezinme"
+
+[close_search]
+other = "Aramayı kapat"
+
+[close_contents]
+other = "İçindekileri kapat"
+
+[article_one]
+other = "{count} yazı"
+
+[article_many]
+other = "{count} yazı"
+
+[search_empty]
+other = "Yazı bulunamadı. Başka bir başlık veya etiket deneyin."
+
+[rss_feed]
+other = "RSS akışı"
+
+[primary_tooltip]
+other = "Tor Browser'da birincil onion yansıması"
+
+[fallback_tooltip]
+other = "Tor Browser'da yedek onion yansıması"
+
+[verify_tooltip]
+other = "Onion yansımalarının imzalı listesini doğrula"
+
+[canary_tooltip]
+other = "İmzalı warrant canary bildirimini oku"
+
+[canary]
+other = "Canary bildirimi"
+
+[source_tooltip]
+other = "Bu sitenin GitHub'daki kaynak kodu"
+
+[legend_tooltip]
+other = "Aktarıcı renkleri ve örnek Tor yolları"
+
+[legend_title]
+other = "Aktarıcı renkleri"
+
+[legend_bridge]
+other = "Köprü"
+
+[legend_middle]
+other = "Orta"
+
+[legend_guard]
+other = "Giriş"
+
+[legend_exit]
+other = "Çıkış"
+
+[legend_hint]
+other = "Yalnızca görsel örnektir. Bir yolu izlemek için imleci düğümün yakınına getirin veya dokunun. Konumlar, mesafeler ve etkinlik canlı Tor ağını göstermez."
+
+[legend_route]
+other = "Web devresi: Giriş veya Köprü → Orta → Çıkış. Onion hizmetleri Tor ağının içinde kalır ve çıkış aktarıcısı kullanmaz."
+
+[display_mode]
+other = "Görüntüleme modu"
+
+[accent_default]
+other = "Varsayılan"
+
+[accent_mint]
+other = "Nane yeşili"
+
+[accent_sky]
+other = "Gök mavisi"
+
+[accent_violet]
+other = "Mor"
+
+[accent_rose]
+other = "Gül pembesi"
+
+[accent_coral]
+other = "Mercan"
+
+[accent_gold]
+other = "Altın"
+
+[type_theme]
+other = "Tema"
+
+[type_sans]
+other = "Tırnaksız"
+
+[type_serif]
+other = "Tırnaklı"
+
+[type_mono]
+other = "Eş aralıklı"
+
+[current_theme]
+other = "Renk temasını değiştir. Geçerli tema: {theme}"
+
+[copy]
+other = "Kopyala"
+
+[copied]
+other = "Kopyalandı"
+
+[copy_failed]
+other = "Kopyalanamadı"
+
+[copy_code]
+other = "Kodu panoya kopyala"
+
+[image_preview]
+other = "Görsel önizlemesi"
+
+[open_image]
+other = "Görseli aç"
+
+[close_image]
+other = "Görsel önizlemesini kapat"
+
+[close]
+other = "Kapat"
+
+[image_controls]
+other = "Görsel denetimleri"
+
+[previous_image]
+other = "Önceki görsel"
+
+[next_image]
+other = "Sonraki görsel"
+
+[zoom_out]
+other = "Uzaklaştır"
+
+[zoom_in]
+other = "Yakınlaştır"
+
+[reset_zoom]
+other = "Yakınlaştırmayı sıfırla"
+
+[link_section]
+other = "Bu bölüme bağlantı"
+
+[scroll_table]
+other = "Kaydırılabilir veri tablosu"
+
+[opens_tab]
+other = "yeni sekmede açılır"
+
+[profile_links]
+other = "Ana profiller ve iletişim bağlantıları"
+
+[other_profiles]
+other = "Diğer sosyal medya profilleri"
+
+[read_article]
+other = "Oku"
+
+[page_sections]
+other = "Sayfa bölümleri"
+
+[pgp_download]
+other = "OpenPGP anahtarımı indir"
+
+[pgp_public]
+other = "OpenPGP açık anahtarı"
+
+[contact_email]
+other = "E-posta"
+
+[hugo_generator]
+other = "Hugo statik site üreteci"
+
+[risotto_github]
+other = "GitHub'da risotto teması"
+
+[nfo_end]
+other = "DOSYA SONU"
+
+[donation_safety]
+other = "Bağış güvenliği notu"
+
+[image_actions]
+other = "Görsel önizleme işlemleri"
+
+[image_full]
+other = "Tam çözünürlüklü dosyayı aç"
+
+[image_return]
+other = "Görsele dön"
+
+[project_badges]
+other = "Tor Guard Relay derleme, sürüm, platform ve imaj deposu rozetleri"
+
+[project_links]
+other = "Tor Guard Relay proje durumu ve bağlantıları"
+
+[project_build]
+other = "Tor Guard Relay derleme iş akışı"
+
+[project_release]
+other = "En yeni Tor Guard Relay sürümü"
+
+[project_platforms]
+other = "Tor Guard Relay konteyner platformları"
+
+[project_registry]
+other = "Docker Hub'da Tor Guard Relay"
+
+[workflow]
+other = "İş akışı"
+
+[release]
+other = "Sürüm"
+
+[tag_diversity]
+other = "çeşitlilik"
+
+[tag_networking]
+other = "ağ"
+
+[tag_infrastructure]
+other = "altyapı"
+
+[tag_operations]
+other = "işletim"
+
+[tag_cryptography]
+other = "kriptografi"
+
+[tag_monitoring]
+other = "izleme"
+
+[tag_health_checks]
+other = "sağlık kontrolleri"
+
+[tag_self_hosting]
+other = "kendi sunucunda barındırma"
+
+[tag_privacy]
+other = "gizlilik"
+
+[tag_exit_relay]
+other = "çıkış aktarıcısı"
+
+[tag_abuse_handling]
+other = "kötüye kullanım yönetimi"
+
+[tag_open_source]
+other = "açık kaynak"
+
+[tag_automation]
+other = "otomasyon"
+
+[tag_security]
+other = "güvenlik"
+
+[tag_backups]
+other = "yedekler"
+
+[tag_onion_service]
+other = "onion hizmeti"
+
+[tag_relay]
+other = "aktarıcı"
+
+[nojs_open_link]
+other = "JavaScript kullanmayan sürümü şimdi açın."
+
+[profile_art]
+other = "rE-Bo0t.bx1 profil çizimi"
+
+[play_illustration]
+other = "{name} çizimini oynat"
+
+[node_sync]
+other = "Bitcoin ve Monero düğüm eşitleme komutları"
+
+[donate_to]
+other = "Doğrudan {name} için bağış yap"
+
+[supporter_badge]
+other = "{name} destekçi rozeti"
+
+[rss_title]
+other = "{site} — {title}"
+
+[rss_description]
+other = "{site} sitesindeki {title} bölümünün son içerikleri"
+
+[site_image_alt]
+other = "Br🤖ken B🤖tnet: güvenlik araştırmaları, açık kaynak altyapısı ve Tor"
+
+[donate_network]
+other = "{name} ağı"
+
+[donate_qr]
+other = "{name} bağışı için QR kodu"
+
+[donate_address]
+other = "{name} adresi"
+
+[copy_currency_address]
+other = "{name} adresini kopyala"
+
+[nfo_tooltip]
+other = "NFO · Kehribar ve camgöbeği renklerinde metin modu"
