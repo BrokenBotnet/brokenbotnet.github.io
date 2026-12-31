@@ -136,6 +136,37 @@ for (const filename of ["onion-mirror.txt", "canary.txt", "0xB3BD6196E1CFBFB4.as
 }
 assert.equal(new URL(redirectMap["spoofed-abuse-reports"]).pathname, "/2026/12/29/spoofed-abuse-reports/");
 assert(!Object.values(redirectMap).some(url => /^\/(?:ja|zh-hans|nl|ar|de|uk|ru|tr)\//.test(new URL(url).pathname)));
+const configuredZone = (await readFile("hugo.toml", "utf8")).match(/^\s*timeZone\s*=\s*"([^"]+)"/m)?.[1];
+assert(configuredZone, "Missing site time zone");
+const offsetFormatter = new Intl.DateTimeFormat("en", { timeZone: configuredZone, timeZoneName: "longOffset" });
+const hasConfiguredOffset = value => {
+  if (!Number.isFinite(Date.parse(value))) return false;
+  const expected = offsetFormatter.formatToParts(new Date(value)).find(part => part.type === "timeZoneName")?.value;
+  const actual = value.match(/(?:Z|[+-]\d{2}:\d{2})$/)?.[0];
+  return actual === "Z" ? expected === "GMT" : actual && expected === (actual === "+00:00" ? "GMT" : "GMT" + actual);
+};
+const sitemapIndex = (await readFile(path.join(root, "sitemap.xml"), "utf8")).replaceAll("&#43;", "+");
+const sitemapEntries = [...sitemapIndex.matchAll(/<sitemap>([\s\S]*?)<\/sitemap>/g)];
+assert.equal(sitemapEntries.length, languages.size, "Missing or duplicate language sitemaps");
+const sitemapPaths = sitemapEntries.map(([, entry]) => {
+  const match = entry.match(/<loc>([^<]+)<\/loc>/);
+  assert(match, "Sitemap index entry missing location");
+  const dates = [...entry.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)];
+  assert.equal(dates.length, 1, match[1] + ": missing sitemap modification date");
+  assert(dates.every(([, date]) => hasConfiguredOffset(date)), match[1] + ": sitemap index date has inconsistent offset");
+  return new URL(match[1]).pathname;
+});
+assert.deepEqual(sitemapPaths.sort(), [...languages.keys()].map(lang => "/" + (lang || "en") + "/sitemap.xml").sort(), "Incorrect language sitemap index targets");
+for (const sitemapPath of sitemapPaths) {
+  const languageSitemap = (await readFile(path.join(root, sitemapPath.slice(1)), "utf8")).replaceAll("&#43;", "+");
+  assert.match(languageSitemap, /<urlset\b/, sitemapPath);
+  for (const [, date] of languageSitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+    assert(hasConfiguredOffset(date), sitemapPath + ": page modification date has inconsistent offset");
+  }
+  for (const [, loc] of languageSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    assert(!/(?:^|\/)(?:tags|nojs)(?:\/|$)/.test(new URL(loc).pathname), sitemapPath + ": unexpected duplicate or unlisted route " + loc);
+  }
+}
 const translationSections = text => new Map([...text.matchAll(/^\[([^\]]+)\]\s*\n([\s\S]*?)(?=^\[|$(?![\s\S]))/gm)].map(match => [match[1], [...match[2].matchAll(/\{[a-z][\w-]*\}/g)].map(token => token[0]).sort()]));
 const englishSections = translationSections(await readFile("i18n/en.toml", "utf8"));
 assert(englishSections.size > 0, "English catalog is empty");
