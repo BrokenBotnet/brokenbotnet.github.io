@@ -187,7 +187,7 @@ jobs:
 
           html5validator \
             --root public \
-            --ignore-re 'CSS:.*color-scheme.*Property.*doesn.t exist|Attribute "loading" not allowed on element "iframe"|Bad value "onion-location" for attribute "http-equiv" on element "meta"'
+            --ignore-re 'CSS:.*color-scheme.*Property.*doesn.t exist|Attribute "loading" not allowed on element "iframe"|Bad value "onion-location" for attribute "http-equiv" on element "meta"|Attribute "name" not allowed on element "details" at this point\.'
 
       - name: Audit external-link security
         shell: bash

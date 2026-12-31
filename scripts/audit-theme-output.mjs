@@ -16,6 +16,14 @@ for (const file of (await walk(root)).filter((file) => file.endsWith(".html"))) 
   pages++;
   const switchers = tags.filter((tag) => !tag.closing && hasClass(tag, "theme-switcher"));
   assert.equal(switchers.length, 1, `${file}: duplicate appearance controls`);
+  const languagePickers = tags.filter((tag) => !tag.closing && hasClass(tag, "language-picker"));
+  assert.equal(languagePickers.length, 1, file + ": missing or duplicate language picker");
+  const namedDetails = tags.filter((tag) => !tag.closing && tag.name === "details" && attributeValue(tag, "name") != null);
+  assert.equal(namedDetails.length, 2, file + ": unexpected named disclosure group");
+  for (const picker of [switchers[0], languagePickers[0]]) {
+    assert.equal(picker.name, "details", file);
+    assert.equal(attributeValue(picker, "name"), "header-preferences", file + ": missing native picker exclusivity");
+  }
   const headerStart = tags.findIndex((tag) => !tag.closing && hasClass(tag, "page__header"));
   const headerEnd = tags.findIndex((tag, index) => index > headerStart && tag.closing && tag.name === "header");
   const switcherIndex = tags.indexOf(switchers[0]);
