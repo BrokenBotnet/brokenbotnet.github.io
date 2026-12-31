@@ -64,6 +64,11 @@ for (const [language, locale] of languages) {
       }
       const heading = tags.find(t => t.name === "h1" && !t.closing);
       assert(heading, url + ": missing page heading");
+      const skip = tags.find(t => t.name === "a" && hasClass(t, "skip-link"));
+      const main = tags.filter(t => t.name === "main" && !t.closing && attributeValue(t, "id") === "main-content");
+      assert(skip && attributeValue(skip, "href") === "#main-content", url + ": missing skip-to-content link");
+      assert.equal(main.length, 1, url + ": missing or duplicate main landmark");
+      assert.equal(attributeValue(main[0], "tabindex"), "-1", url + ": skip link must be able to focus the landmark");
       const alternatives = tags.filter(t => t.name === "link" && attributeValue(t, "rel") === "alternate" && attributeValue(t, "hreflang"));
       for (const [other, otherLocale] of languages) {
         const alt = alternatives.find(t => attributeValue(t, "hreflang") === otherLocale);
@@ -76,6 +81,13 @@ for (const [language, locale] of languages) {
       if (nojs && route === "") {
         const profileHref = prefix(language, true) + "whoami/";
         assert(tags.some(t => t.name === "a" && attributeValue(t, "href") === profileHref && !attributeValue(t, "data-nav")), url + ": homepage profile link lost No-JS mode");
+      }
+      if (!nojs && articleRoutes.includes(route)) {
+        const terminal = tags.find(t => !t.closing && hasClass(t, "terminal-prompt--sequence"));
+        const finalCommand = attributeValue(terminal, "data-terminal-final-command") || "";
+        const reservedLine = attributeValue(terminal, "data-terminal-measure") || "";
+        assert(finalCommand.startsWith("less ") && finalCommand.endsWith(".md"), url + ": missing article command");
+        assert(reservedLine.includes("~/writing$ ]") && reservedLine.endsWith(finalCommand + "_"), url + ": terminal must reserve the complete final command before typing");
       }
       const homeLink = tags.find(t => t.name === "a" && hasClass(t, "prompt__home-link"));
       assert(homeLink && attributeValue(homeLink, "href") === prefix(language, nojs), url + ": terminal home link missing or incorrect");
@@ -95,7 +107,12 @@ for (const [language, locale] of languages) {
       const flags = pickerTags.filter(t => t.name === "img" && hasClass(t, "language-switcher__flag"));
       assert.equal(flags.length, languages.size, url);
       assert(flags.every(t => attributeValue(t, "width") === "24" && attributeValue(t, "height") === "24"), url + ": flags must use square dimensions");
-      assert(pickerTags.filter(t => !t.closing && (t.name === "a" || (t.name === "span" && attributeValue(t, "aria-current") === "true"))).every(t => attributeValue(t, "aria-label") && attributeValue(t, "title")), url + ": inaccessible flag button");
+      const flagControls = pickerTags.filter(t => !t.closing && (t.name === "a" || (t.name === "span" && attributeValue(t, "aria-current") === "true")));
+      assert.equal(flagControls.length, languages.size, url + ": missing flag controls");
+      assert(flagControls.every(t => attributeValue(t, "aria-label")), url + ": inaccessible flag control");
+      const activeFlag = flagControls.find(t => attributeValue(t, "aria-current") === "true");
+      assert(activeFlag && attributeValue(activeFlag, "tabindex") === "0", url + ": active flag needs keyboard focus");
+      assert.equal(pickerTags.filter(t => !t.closing && hasClass(t, "language-switcher__name")).length, languages.size, url + ": missing native-language hover labels");
       assert.deepEqual(flags.map(t => attributeValue(t, "src")), ["gb", "nl", "de", "ua", "ru", "tr", "jp", "cn", "ps"].map(flag => "/icons/flags/" + flag + ".png"), url + ": unexpected flag order");
       for (const flag of ["gb", "jp", "cn", "nl", "ps", "de", "ua", "ru", "tr"]) {
         assert(flags.some(t => attributeValue(t, "src") === "/icons/flags/" + flag + ".png"), url);

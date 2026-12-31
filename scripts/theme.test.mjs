@@ -373,3 +373,39 @@ test("mobile header navigation rules do not reorganize the nine-language picker"
   assert.doesNotMatch(navCss, /\.main-nav\s+ul:has\(>\s*li:nth-child\(7\)\)/, "scope the seven-item header rule to the direct nav list");
   assert.match(journalCss, /\.main-nav\s+\.language-switcher\s+ul\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*2\.75rem\)/, "language picker needs three fixed, 44px columns");
 });
+
+test("terminal typing reserves the full desktop line and never breaks the filename", () => {
+  const journal = readFileSync(new URL("../static/css/journal.css", import.meta.url), "utf8");
+  assert.match(journal, /\.terminal-prompt--sequence::before\s*\{[^}]*content:\s*attr\(data-terminal-measure\)[^}]*visibility:\s*hidden/);
+  assert.match(journal, /\.terminal-prompt--sequence\s+\.prompt__command--context\s*\{[^}]*flex:\s*0 0 auto;[^}]*white-space:\s*nowrap/);
+  assert.match(journal, /\.terminal-prompt--sequence\[data-terminal-skip-cd-on-phone\] \.prompt__line\s*\{[^}]*grid-template-columns:\s*max-content 1fr/);
+});
+
+test("language flags expose names on hover and focus without animating script-free mode", () => {
+  const template = readFileSync(new URL("../layouts/partials/language-switcher.html", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../static/css/journal.css", import.meta.url), "utf8");
+  assert.match(template, /aria-current="true" tabindex="0"/);
+  assert.match(template, /class="language-switcher__name" aria-hidden="true"/);
+  assert.match(css, /:focus > \.language-switcher__name\s*\{\s*display: block/);
+  assert.match(css, /:hover > \.language-switcher__name\s*\{\s*display: block/);
+  assert.match(css, /html\.js:not\(\[data-reduce-motion="on"\]\) \.language-picker\[open\]/);
+});
+
+test("appearance switch tracks and accent names use logical inline positioning", () => {
+  const css = readFileSync(new URL("../static/css/theme-switcher.css", import.meta.url), "utf8");
+  assert.match(css, /\.display-options input\s*\{[^}]*margin-inline-start:auto/);
+  assert.match(css, /\.display-options input::before\s*\{[^}]*inset-inline-start:/);
+  assert.match(css, /\.display-options input:checked::before\s*\{\s*inset-inline-start:/);
+  assert.doesNotMatch(css, /\.display-options input:checked::before\s*\{[^}]*translateX/);
+  assert.match(css, /\.accent-name\s*\{[^}]*inset-inline-end:/);
+});
+
+test("localized typography keeps system font fallbacks and visible keyboard focus", () => {
+  const css = readFileSync(new URL("../static/css/journal.css", import.meta.url), "utf8");
+  assert.match(css, /html:lang\(ja\)\s*\{[^}]*"Noto Sans JP"/);
+  assert.match(css, /html:lang\(zh-Hans\)\s*\{[^}]*"Noto Sans SC"/);
+  assert.match(css, /html\[dir="rtl"\]\s*\{[^}]*"Noto Sans Arabic"/);
+  assert.match(css, /line-break:\s*strict/);
+  assert.match(css, /html\[dir="rtl"\] \.content__body blockquote\s*\{[^}]*border-inline-start:/);
+  assert.match(css, /\.page__footer \.footer__links a:focus-visible,[\s\S]*?outline:\s*2px solid/);
+});

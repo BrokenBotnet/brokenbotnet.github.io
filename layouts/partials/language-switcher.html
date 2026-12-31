@@ -21,10 +21,10 @@
         {{- end -}}
       {{- end -}}
       <li>{{ if eq $lang $current.Language.Lang }}
-        <span lang="{{ .Language.Locale }}" role="img" aria-label="{{ .Language.Label }}" title="{{ .Language.Label }}" aria-current="true">{{ partial "language-flag.html" $flag }}</span>
+        <span lang="{{ .Language.Locale }}" role="img" aria-label="{{ .Language.Label }}" aria-current="true" tabindex="0">{{ partial "language-flag.html" $flag }}<span class="language-switcher__name" aria-hidden="true">{{ .Language.Label }}</span></span>
       {{ else }}
         {{- $label := .Language.Label -}}{{- if not $exact -}}{{- $label = printf "%s (%s)" $label (i18n "language_home") -}}{{- end -}}
-        <a href="{{ partial "page-url.html" (dict "page" $target "nojs" $nojs) }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" aria-label="{{ $label }}" title="{{ $label }}">{{ partial "language-flag.html" $flag }}</a>
+        <a href="{{ partial "page-url.html" (dict "page" $target "nojs" $nojs) }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" aria-label="{{ $label }}">{{ partial "language-flag.html" $flag }}<span class="language-switcher__name" aria-hidden="true">{{ .Language.Label }}</span></a>
       {{ end }}</li>
     {{- end -}}
   </ul>
